@@ -21,9 +21,14 @@ const {
     BienDoiNhanKhauCollection,
     NopTienCollection,
     MaintenanceStaffCollection,
-    FeedbackCollection,
-    ResidentProfileCollection
+    FeedbackCollection
 } = require('./config');
+const {
+    authenticateResident, startResidentSession, ensureCuDan, getResidentProfile, updateResidentProfile
+} = require('./resident-accounts');
+const {
+    findResidentPayments, loadResidentFeeActivity, recordResidentPayment, findResidentFeedback, submitResidentFeedback
+} = require('./resident-activity');
 
 const app = express();
 
@@ -60,15 +65,12 @@ app.use((req, res, next) => {
     next();
 });
 
-// Home route
 app.get("/", async (req, res) => {
     try {
-        // If user is logged in, show dashboard
         if (req.session.userId) {
-            // Redirect to admin dashboard
-            return res.redirect("/admin/dashboard");
+            const dashboard = req.session.role === 'cudan' ? '/cudan/dashboard' : '/admin/dashboard';
+            return res.redirect(dashboard);
         } else {
-            // Not logged in, show home page
             res.render("home");
         }
     } catch (error) {
@@ -77,7 +79,6 @@ app.get("/", async (req, res) => {
     }
 });
 
-// Login page
 app.get("/login", (req, res) => {
     res.render("login");
 });
@@ -100,7 +101,6 @@ app.get("/api/login", (req, res) => {
     }
 });
 
-// In src/index.js
 app.post("/login", async (req, res) => {
     try {
         const { username, password } = req.body;
@@ -130,16 +130,19 @@ app.post("/login", async (req, res) => {
             return res.redirect("/topho/dashboard");
         } 
         else if(username === "cudan1" && password === "123456789") {
-            // Tổ trưởng/Tổ phó account
             req.session.name = "cudan";
             req.session.role = "cudan";
             req.session.userId = "10";
             
             return res.redirect("/cudan/dashboard");
         } 
-        else {
-            return res.render("login", { error: "Tài khoản hoặc mật khẩu không chính xác" });
+        const residentUser = await authenticateResident(username, password);
+        if (residentUser) {
+            await startResidentSession(req, residentUser);
+            return res.redirect('/cudan/dashboard');
         }
+
+        return res.render("login", { error: "Tài khoản hoặc mật khẩu không chính xác" });
     } catch (error) {
         console.error("Login error:", error);
         res.status(500).render("login", { error: "Login error" });
@@ -154,7 +157,18 @@ app.post("/api/login", async (req, res) => {
         user = { id: "1", name: "admin", role: "admin" };
     } else if (username === "totruong" && password === "123456789") {
         user = { id: "3", name: "toquan", role: "toquan" };
-    } // v.v...
+    } else {
+        try {
+            const residentUser = await authenticateResident(username, password);
+            if (residentUser) {
+                await startResidentSession(req, residentUser);
+                user = { id: residentUser.id, name: residentUser.name, role: residentUser.role };
+            }
+        } catch (error) {
+            console.error("API login error:", error);
+            return res.status(500).json({ error: "Login error" });
+        }
+    }
 
     if (user) {
         const token = jwt.sign(user, SECRET, { expiresIn: '1h' });
@@ -3951,29 +3965,10 @@ app.get("/api/cudan/dashboard", ensureAuthenticated, ensureCuDan, async (req, re
             exp: Math.floor(Date.now() / 1000) + (24 * 60 * 60)
         }, SECRET);
 
-        // Thông tin cá nhân cư dân
-        const residentInfo = {
-            name: req.session.name,
-            apartment: "A0101" // Trong thực tế sẽ lấy từ database
-        };
-        
-        // Lấy tất cả khoản thu
-        const allFees = await KhoanThuCollection.find().sort({ hanThanhToan: -1 });
-        
-        // Lấy các khoản đã thanh toán của cư dân
-        const paidFees = await NopTienCollection.find({
-            tenNguoiNop: req.session.name,
-            canHo: "A0101"
-        }).populate('khoanThu').sort({ ngayNop: -1 });
-        
-        // Tính các khoản chưa thanh toán
-        const unpaidFeesList = allFees.filter(fee => {
-            return !paidFees.some(paid => 
-                paid.khoanThu && paid.khoanThu._id.toString() === fee._id.toString()
-            );
-        });
-        
-        // Format upcomingFees để hiển thị
+        const residentInfo = { name: req.session.name, apartment: req.residentApartment };
+        const { fees: allFees, payments: paidFees, unpaidFees: unpaidFeesList }
+            = await loadResidentFeeActivity(req, { hanThanhToan: -1 });
+
         const upcomingFees = unpaidFeesList.map(fee => ({
             _id: fee._id,
             name: fee.tenKhoanThu,
@@ -3985,7 +3980,6 @@ app.get("/api/cudan/dashboard", ensureAuthenticated, ensureCuDan, async (req, re
             isOverdue: fee.hanThanhToan && new Date(fee.hanThanhToan) < new Date()
         }));
         
-        // Format recentPayments để hiển thị
         const recentPayments = paidFees.slice(0, 5).map(payment => ({
             _id: payment._id,
             name: payment.khoanThu ? payment.khoanThu.tenKhoanThu : 'Không xác định',
@@ -4001,7 +3995,6 @@ app.get("/api/cudan/dashboard", ensureAuthenticated, ensureCuDan, async (req, re
                               payment.phuongThucThanhToan === 'qr' ? 'Quét mã QR' : payment.phuongThucThanhToan
         }));
         
-        // Thống kê
         const totalFees = allFees.length;
         const paidFeesCount = paidFees.length;
         const unpaidFeesCount = unpaidFeesList.length;
@@ -4019,7 +4012,7 @@ app.get("/api/cudan/dashboard", ensureAuthenticated, ensureCuDan, async (req, re
                     id: req.session.userId,
                     name: req.session.name,
                     role: req.session.role,
-                    apartment: "A0101"
+                    apartment: req.residentApartment
                 }
             },
             data: {
@@ -4056,7 +4049,6 @@ app.get("/api/cudan/dashboard", ensureAuthenticated, ensureCuDan, async (req, re
     }
 });
 
-// API lấy danh sách khoản thu chưa thanh toán (cho trang thanh toán)
 app.get("/api/cudan/khoan-thu", ensureAuthenticated, ensureCuDan, async (req, res) => {
     try {
         const token = jwt.sign({
@@ -4067,23 +4059,8 @@ app.get("/api/cudan/khoan-thu", ensureAuthenticated, ensureCuDan, async (req, re
             exp: Math.floor(Date.now() / 1000) + (24 * 60 * 60)
         }, SECRET);
 
-        // Lấy tất cả khoản thu
-        const allFees = await KhoanThuCollection.find().sort({ ngayTao: -1 });
-        
-        // Lấy các khoản đã thanh toán của user
-        const userPayments = await NopTienCollection.find({ 
-            tenNguoiNop: req.session.name,
-            canHo: "A0101"
-        });
-        
-        // Lọc ra các khoản chưa thanh toán
-        const unpaidKhoanThuList = allFees.filter(khoanThu => {
-            return !userPayments.some(payment => 
-                payment.khoanThu && payment.khoanThu.toString() === khoanThu._id.toString()
-            );
-        });
+        const { unpaidFees: unpaidKhoanThuList } = await loadResidentFeeActivity(req, { ngayTao: -1 });
 
-        // Format data
         const formattedKhoanThu = unpaidKhoanThuList.map(khoanThu => ({
             _id: khoanThu._id,
             maKhoanThu: khoanThu.maKhoanThu,
@@ -4122,7 +4099,7 @@ app.get("/api/cudan/khoan-thu", ensureAuthenticated, ensureCuDan, async (req, re
                 },
                 userInfo: {
                     name: req.session.name,
-                    apartment: "A0101"
+                    apartment: req.residentApartment
                 }
             }
         });
@@ -4136,69 +4113,9 @@ app.get("/api/cudan/khoan-thu", ensureAuthenticated, ensureCuDan, async (req, re
     }
 });
 
-// API thanh toán khoản thu
 app.post("/api/cudan/khoan-thu/thanh-toan", ensureAuthenticated, ensureCuDan, async (req, res) => {
     try {
-        const { tenKhoanThu, ngayNop, paymentMethod } = req.body;
-        
-        if (!tenKhoanThu || !ngayNop) {
-            return res.status(400).json({
-                success: false,
-                error: "Vui lòng điền đầy đủ thông tin bắt buộc"
-            });
-        }
-        
-        // Get khoản thu details
-        const khoanThu = await KhoanThuCollection.findById(tenKhoanThu);
-        if (!khoanThu) {
-            return res.status(404).json({
-                success: false,
-                error: "Không tìm thấy khoản thu"
-            });
-        }
-        
-        // Check if already paid
-        const existingPayment = await NopTienCollection.findOne({ 
-            khoanThu: tenKhoanThu,
-            tenNguoiNop: req.session.name,
-            canHo: "A0101"
-        });
-        
-        if (existingPayment) {
-            return res.status(400).json({
-                success: false,
-                error: "Bạn đã thanh toán khoản phí này rồi"
-            });
-        }
-        
-        // Parse payment date
-        let paymentDate;
-        if (ngayNop.includes('/')) {
-            const [day, month, year] = ngayNop.split('/');
-            paymentDate = new Date(year, month - 1, day);
-        } else {
-            paymentDate = new Date(ngayNop);
-        }
-        
-        // Determine payment status
-        let paymentStatus = 'on-time';
-        if (khoanThu.hanThanhToan && paymentDate > khoanThu.hanThanhToan) {
-            paymentStatus = 'late';
-        }
-        
-        // Create payment record
-        const newPayment = new NopTienCollection({
-            khoanThu: tenKhoanThu,
-            tenNguoiNop: req.session.name,
-            ngayNop: paymentDate,
-            soTien: khoanThu.soTien,
-            phuongThucThanhToan: paymentMethod || "cash",
-            nguoiThu: "self-service",
-            canHo: "A0101",
-            trangThai: paymentStatus
-        });
-        
-        await newPayment.save();
+        const { fee: khoanThu, payment: newPayment } = await recordResidentPayment(req);
         
         const token = jwt.sign({
             userId: req.session.userId,
@@ -4225,12 +4142,14 @@ app.post("/api/cudan/khoan-thu/thanh-toan", ensureAuthenticated, ensureCuDan, as
                     ngayNopFormatted: new Date(newPayment.ngayNop).toLocaleDateString('vi-VN'),
                     phuongThucThanhToan: newPayment.phuongThucThanhToan,
                     trangThai: newPayment.trangThai,
-                    trangThaiText: paymentStatus === 'on-time' ? 'Đúng hạn' : 'Trễ hạn'
+                    trangThaiText: newPayment.trangThai === 'on-time' ? 'Đúng hạn' : 'Trễ hạn'
                 }
             }
         });
         
     } catch (error) {
+        if (error.status) return res.status(error.status).json({ success: false, error: error.message });
+
         console.error("Error processing payment:", error);
         res.status(500).json({
             success: false,
@@ -4239,7 +4158,6 @@ app.post("/api/cudan/khoan-thu/thanh-toan", ensureAuthenticated, ensureCuDan, as
     }
 });
 
-// API lấy thông tin cá nhân và lịch sử thanh toán
 app.get("/api/cudan/thong-tin", ensureAuthenticated, ensureCuDan, async (req, res) => {
     try {
         const token = jwt.sign({
@@ -4250,29 +4168,9 @@ app.get("/api/cudan/thong-tin", ensureAuthenticated, ensureCuDan, async (req, re
             exp: Math.floor(Date.now() / 1000) + (24 * 60 * 60)
         }, SECRET);
 
-        // Tìm thông tin cá nhân
-        let residentInfo = await ResidentProfileCollection.findOne({ userId: req.session.userId });
-        
-        // Nếu không có, tạo thông tin mặc định
-        if (!residentInfo) {
-            residentInfo = {
-                name: req.session.name,
-                apartment: "A0101",
-                dateOfBirth: "01/01/1990",
-                phone: "0909123456",
-                email: "cudan@example.com",
-                idNumber: "001234567890",
-                moveInDate: "01/01/2023"
-            };
-        }
-        
-        // Lịch sử thanh toán
-        const payments = await NopTienCollection.find({ 
-            tenNguoiNop: req.session.name,
-            canHo: "A0101"
-        }).populate('khoanThu').sort({ ngayNop: -1 });
-        
-        // Format payment data
+        const residentInfo = await getResidentProfile(req);
+        const payments = await findResidentPayments(req);
+
         const formattedPayments = payments.map(payment => ({
             _id: payment._id,
             khoanThu: payment.khoanThu ? {
@@ -4296,13 +4194,11 @@ app.get("/api/cudan/thong-tin", ensureAuthenticated, ensureCuDan, async (req, re
             nguoiThu: payment.nguoiThu
         }));
 
-        // Thống kê thanh toán
         const totalPayments = payments.length;
         const totalAmount = payments.reduce((sum, p) => sum + p.soTien, 0);
         const onTimePayments = payments.filter(p => p.trangThai === 'on-time').length;
         const latePayments = payments.filter(p => p.trangThai === 'late').length;
         
-        // Thanh toán theo tháng (6 tháng gần nhất)
         const monthlyPayments = [];
         const today = new Date();
         
@@ -4356,41 +4252,9 @@ app.get("/api/cudan/thong-tin", ensureAuthenticated, ensureCuDan, async (req, re
     }
 });
 
-// API cập nhật thông tin cá nhân
 app.post("/api/cudan/capnhat-thongtin", ensureAuthenticated, ensureCuDan, async (req, res) => {
     try {
-        const { name, dateOfBirth, phone, email, idNumber, password } = req.body;
-        
-        // Tìm hoặc tạo hồ sơ cư dân
-        let residentProfile = await ResidentProfileCollection.findOne({ userId: req.session.userId });
-        
-        if (!residentProfile) {
-            residentProfile = new ResidentProfileCollection({
-                userId: req.session.userId,
-                name: req.session.name,
-                apartment: "A0101",
-                dateOfBirth: "01/01/1990",
-                phone: "0909123456",
-                email: "cudan@example.com",
-                idNumber: "001234567890",
-                moveInDate: "01/01/2023"
-            });
-        }
-        
-        // Cập nhật thông tin
-        if (name) residentProfile.name = name;
-        if (dateOfBirth) residentProfile.dateOfBirth = dateOfBirth;
-        if (phone) residentProfile.phone = phone;
-        if (email) residentProfile.email = email;
-        if (idNumber) residentProfile.idNumber = idNumber;
-        residentProfile.updatedAt = new Date();
-        
-        await residentProfile.save();
-        
-        // Cập nhật tên trong session nếu có thay đổi
-        if (name) {
-            req.session.name = name;
-        }
+        const residentProfile = await updateResidentProfile(req);
         
         const token = jwt.sign({
             userId: req.session.userId,
@@ -4419,6 +4283,8 @@ app.post("/api/cudan/capnhat-thongtin", ensureAuthenticated, ensureCuDan, async 
         });
         
     } catch (error) {
+        if (error.status) return res.status(error.status).json({ success: false, error: error.message });
+
         console.error("Error updating resident information:", error);
         res.status(500).json({
             success: false,
@@ -4427,7 +4293,6 @@ app.post("/api/cudan/capnhat-thongtin", ensureAuthenticated, ensureCuDan, async 
     }
 });
 
-// API lấy danh sách phản ánh của cư dân
 app.get("/api/cudan/feedback", ensureAuthenticated, ensureCuDan, async (req, res) => {
     try {
         const token = jwt.sign({
@@ -4438,12 +4303,8 @@ app.get("/api/cudan/feedback", ensureAuthenticated, ensureCuDan, async (req, res
             exp: Math.floor(Date.now() / 1000) + (24 * 60 * 60)
         }, SECRET);
 
-        // Lấy danh sách phản ánh của cư dân này
-        const feedbackList = await FeedbackCollection.find({ 
-            resident: req.session.name
-        }).sort({ createdAt: -1 });
+        const feedbackList = await findResidentFeedback(req);
 
-        // Format feedback data
         const formattedFeedback = feedbackList.map(feedback => ({
             _id: feedback._id,
             title: feedback.title,
@@ -4507,7 +4368,6 @@ app.get("/api/cudan/feedback", ensureAuthenticated, ensureCuDan, async (req, res
             })()
         }));
 
-        // Thống kê phản ánh
         const totalFeedback = feedbackList.length;
         const pendingCount = feedbackList.filter(f => f.status === 'pending').length;
         const inProgressCount = feedbackList.filter(f => f.status === 'in-progress').length;
@@ -4535,7 +4395,7 @@ app.get("/api/cudan/feedback", ensureAuthenticated, ensureCuDan, async (req, res
                 },
                 userInfo: {
                     name: req.session.name,
-                    apartment: "A0101"
+                    apartment: req.residentApartment
                 }
             }
         });
@@ -4549,29 +4409,9 @@ app.get("/api/cudan/feedback", ensureAuthenticated, ensureCuDan, async (req, res
     }
 });
 
-// API gửi phản ánh mới
 app.post("/api/cudan/feedback/submit", ensureAuthenticated, ensureCuDan, async (req, res) => {
     try {
-        const { title, category, description } = req.body;
-        
-        if (!title || !category || !description) {
-            return res.status(400).json({
-                success: false,
-                error: "Vui lòng điền đầy đủ thông tin bắt buộc"
-            });
-        }
-        
-        // Tạo phản ánh mới
-        const newFeedback = new FeedbackCollection({
-            resident: req.session.name,
-            apartment: "A0101",
-            title: title,
-            description: description,
-            category: category,
-            status: 'pending'
-        });
-        
-        await newFeedback.save();
+        const newFeedback = await submitResidentFeedback(req);
         
         const token = jwt.sign({
             userId: req.session.userId,
@@ -4605,6 +4445,8 @@ app.post("/api/cudan/feedback/submit", ensureAuthenticated, ensureCuDan, async (
         });
         
     } catch (error) {
+        if (error.status) return res.status(error.status).json({ success: false, error: error.message });
+
         console.error("Error submitting feedback:", error);
         res.status(500).json({
             success: false,
@@ -5066,44 +4908,12 @@ app.get("/topho/dashboard", ensureAuthenticated, ensureToPho, async (req, res) =
     }
 });
 
-function ensureCuDan(req, res, next) {
-    if (req.session.role === 'cudan') {
-        return next();
-    }
-    res.status(403).send("Access Denied: Resident privileges required");
-}
-// Cập nhật route trang chủ cư dân để lấy dữ liệu lịch sử thanh toán thực tế
-// Thay đổi route này trong file index.js
-
 app.get("/cudan/dashboard", ensureAuthenticated, ensureCuDan, async (req, res) => {
     try {
-        // Thông tin cá nhân cư dân
-        const residentInfo = {
-            name: req.session.name,
-            apartment: "A0101"
-        };
-        
-        // Lấy dữ liệu thực tế các khoản phí chưa thanh toán
-        // Giả sử các khoản phí sẽ được tạo trong KhoanThuCollection
-        // và các khoản đã thanh toán sẽ được lưu trong NopTienCollection
-        
-        // Lấy tất cả khoản thu
-        const allFees = await KhoanThuCollection.find().sort({ hanThanhToan: -1 });
-        
-        // Lấy tất cả khoản đã thanh toán của cư dân
-        const paidFees = await NopTienCollection.find({
-            tenNguoiNop: req.session.name,
-            canHo: "A0101" // Trong thực tế này sẽ là căn hộ của người dùng đăng nhập
-        }).populate('khoanThu').sort({ ngayNop: -1 });
-        
-        // Tính các khoản chưa thanh toán bằng cách lọc ra các khoản thu chưa có trong paidFees
-        const unpaidFeesList = allFees.filter(fee => {
-            return !paidFees.some(paid => 
-                paid.khoanThu && paid.khoanThu._id.toString() === fee._id.toString()
-            );
-        });
-        
-        // Format upcomingFees để hiển thị
+        const residentInfo = { name: req.session.name, apartment: req.residentApartment };
+        const { fees: allFees, payments: paidFees, unpaidFees: unpaidFeesList }
+            = await loadResidentFeeActivity(req, { hanThanhToan: -1 });
+
         const upcomingFees = unpaidFeesList.map(fee => ({
             id: fee._id,
             name: fee.tenKhoanThu,
@@ -5111,7 +4921,6 @@ app.get("/cudan/dashboard", ensureAuthenticated, ensureCuDan, async (req, res) =
             dueDate: fee.hanThanhToan
         }));
         
-        // Format recentPayments để hiển thị
         const recentPayments = paidFees.map(payment => ({
             id: payment._id,
             name: payment.khoanThu ? payment.khoanThu.tenKhoanThu : 'Không xác định',
@@ -5120,52 +4929,6 @@ app.get("/cudan/dashboard", ensureAuthenticated, ensureCuDan, async (req, res) =
             status: payment.trangThai
         }));
         
-        // Nếu không có dữ liệu thực, dùng dữ liệu mẫu
-        if (recentPayments.length === 0) {
-            recentPayments.push(
-                {
-                    id: "recent1",
-                    name: "Phí quản lý tháng 04/2023",
-                    amount: 500000,
-                    paymentDate: new Date('2023-04-15'),
-                    status: 'on-time' 
-                },
-                {
-                    id: "recent2",
-                    name: "Phí gửi xe tháng 04/2023",
-                    amount: 200000,
-                    paymentDate: new Date('2023-04-15'),
-                    status: 'on-time'
-                },
-                {
-                    id: "recent3",
-                    name: "Phí dịch vụ quý 1/2023",
-                    amount: 1500000,
-                    paymentDate: new Date('2023-03-10'),
-                    status: 'on-time'
-                }
-            );
-        }
-        
-        // Nếu không có khoản phí chưa thanh toán, dùng dữ liệu mẫu
-        if (upcomingFees.length === 0) {
-            upcomingFees.push(
-                {
-                    id: "upcoming1",
-                    name: "Phí quản lý tháng 05/2023",
-                    amount: 500000,
-                    dueDate: new Date('2023-05-31')
-                },
-                {
-                    id: "upcoming2",
-                    name: "Phí gửi xe tháng 05/2023",
-                    amount: 200000,
-                    dueDate: new Date('2023-05-31')
-                }
-            );
-        }
-        
-        // Tính toán thống kê
         const totalFees = allFees.length; 
         const paidFeesCount = paidFees.length;
         const unpaidFeesCount = unpaidFeesList.length;
@@ -5175,7 +4938,7 @@ app.get("/cudan/dashboard", ensureAuthenticated, ensureCuDan, async (req, res) =
                 name: req.session.name,
                 role: req.session.role,
                 id: req.session.userId,
-                apartment: "A0101"
+                apartment: req.residentApartment
             },
             residentInfo,
             totalFees,
@@ -5190,190 +4953,45 @@ app.get("/cudan/dashboard", ensureAuthenticated, ensureCuDan, async (req, res) =
     }
 });
 
-// Trang khoản thu (thanh toán)
-app.get("/cudan/khoan-thu", ensureAuthenticated, ensureCuDan, async (req, res) => {
+async function renderResidentPaymentForm(req, res, error) {
     try {
-        // Get all khoản thu for dropdown, sorted by newest first
-        const khoanThuList = await KhoanThuCollection.find().sort({ ngayTao: -1 });
-        
-        // Get user's previous payments to identify which fees have already been paid
-        const userPayments = await NopTienCollection.find({ 
-            tenNguoiNop: req.session.name,
-            canHo: "A0101" // This would be dynamic based on the user's apartment
-        });
-        
-        // Filter out fees that have already been paid
-        const unpaidKhoanThuList = khoanThuList.filter(khoanThu => {
-            return !userPayments.some(payment => 
-                payment.khoanThu && payment.khoanThu.toString() === khoanThu._id.toString()
-            );
-        });
-        
-        res.render("cudan-khoan-thu", { 
-            khoanThuList: unpaidKhoanThuList,
+        const { unpaidFees } = await loadResidentFeeActivity(req, { ngayTao: -1 });
+        return res.render("cudan-khoan-thu", {
+            error,
+            khoanThuList: unpaidFees,
             user: {
                 name: req.session.name,
                 role: req.session.role,
-                id: req.session.userId
+                id: req.session.userId,
+                apartment: req.residentApartment
             }
         });
-    } catch (error) {
-        console.error("Error loading thu phí form:", error);
-        res.status(500).send("Error loading thu phí form");
+    } catch (loadError) {
+        console.error("Error loading thu phí form:", loadError);
+        return res.status(500).send("Error loading thu phí form");
     }
-});
-// Sửa lại route xử lý thanh toán trong file index.js
+}
 
-// Xử lý thanh toán khoản thu
+app.get("/cudan/khoan-thu", ensureAuthenticated, ensureCuDan, (req, res) => {
+    return renderResidentPaymentForm(req, res);
+});
+
 app.post("/cudan/khoan-thu/thanh-toan", ensureAuthenticated, ensureCuDan, async (req, res) => {
     try {
-        const { tenKhoanThu, ngayNop, paymentMethod } = req.body;
-        
-        // Validate inputs
-        if (!tenKhoanThu || !ngayNop) {
-            // Get khoản thu list for re-rendering the form
-            const khoanThuList = await KhoanThuCollection.find().sort({ ngayTao: -1 });
-            
-            return res.render("cudan-khoan-thu", { 
-                error: "Vui lòng điền đầy đủ thông tin bắt buộc",
-                khoanThuList,
-                user: {
-                    name: req.session.name,
-                    role: req.session.role,
-                    id: req.session.userId
-                }
-            });
-        }
-        
-        // Get the khoản thu details
-        const khoanThu = await KhoanThuCollection.findById(tenKhoanThu);
-        if (!khoanThu) {
-            const khoanThuList = await KhoanThuCollection.find().sort({ ngayTao: -1 });
-            return res.render("cudan-khoan-thu", { 
-                error: "Không tìm thấy khoản thu",
-                khoanThuList,
-                user: {
-                    name: req.session.name,
-                    role: req.session.role,
-                    id: req.session.userId
-                }
-            });
-        }
-        
-        // Check if this user already paid for this khoản thu
-        const existingPayment = await NopTienCollection.findOne({ 
-            khoanThu: tenKhoanThu,
-            tenNguoiNop: req.session.name,
-            canHo: "A0101" // This would be dynamic based on the user's apartment
-        });
-        
-        if (existingPayment) {
-            const khoanThuList = await KhoanThuCollection.find().sort({ ngayTao: -1 });
-            return res.render("cudan-khoan-thu", { 
-                error: "Bạn đã thanh toán khoản phí này!",
-                khoanThuList,
-                user: {
-                    name: req.session.name,
-                    role: req.session.role,
-                    id: req.session.userId
-                }
-            });
-        }
-        
-        // Parse date properly
-        let paymentDate;
-        if (ngayNop.includes('/')) {
-            const [day, month, year] = ngayNop.split('/');
-            paymentDate = new Date(year, month - 1, day);
-        } else {
-            paymentDate = new Date(ngayNop);
-        }
-        
-        // Determine payment status
-        let paymentStatus = 'on-time';
-        if (khoanThu.hanThanhToan && paymentDate > khoanThu.hanThanhToan) {
-            paymentStatus = 'late';
-        }
-        
-        // Create new payment record
-        const newPayment = new NopTienCollection({
-            khoanThu: tenKhoanThu,
-            tenNguoiNop: req.session.name,
-            ngayNop: paymentDate,
-            soTien: khoanThu.soTien,
-            phuongThucThanhToan: paymentMethod || "cash",
-            nguoiThu: "self-service", // Marked as self-service since the user is paying themselves
-            canHo: "A0101", // This would be dynamic based on the user's apartment
-            trangThai: paymentStatus
-        });
-        
-        await newPayment.save();
-        
-        // Đổi điều hướng từ /cudan/lich-su thành /cudan/thong-tin
-        // Cập nhật thông báo thành công
-        req.session.paymentSuccess = `Thanh toán khoản phí ${khoanThu.tenKhoanThu} thành công!`;
-        res.redirect("/cudan/thong-tin");
+        const { fee } = await recordResidentPayment(req);
+        req.session.paymentSuccess = "Thanh toán khoản phí " + fee.tenKhoanThu + " thành công!";
+        return res.redirect("/cudan/thong-tin");
     } catch (error) {
-        console.error("Error processing payment:", error);
-        const khoanThuList = await KhoanThuCollection.find().sort({ ngayTao: -1 });
-        res.render("cudan-khoan-thu", { 
-            error: "Lỗi khi xử lý thanh toán: " + error.message,
-            khoanThuList,
-            user: {
-                name: req.session.name,
-                role: req.session.role,
-                id: req.session.userId
-            }
-        });
+        if (!error.status) console.error("Error processing payment:", error);
+        return renderResidentPaymentForm(req, res, error.status ? error.message : "Lỗi khi xử lý thanh toán.");
     }
 });
+
 app.post("/cudan/capnhat-thongtin", ensureAuthenticated, ensureCuDan, async (req, res) => {
     try {
-        const { name, dateOfBirth, phone, email, idNumber, password } = req.body;
-        
-        // Tìm hoặc tạo hồ sơ cư dân
-        let residentProfile = await ResidentProfileCollection.findOne({ userId: req.session.userId });
-        
-        if (!residentProfile) {
-            // Nếu chưa có hồ sơ, tạo mới
-            residentProfile = new ResidentProfileCollection({
-                userId: req.session.userId,
-                name: req.session.name,
-                apartment: "A0101", // Giả định căn hộ
-                dateOfBirth: "01/01/1990",
-                phone: "0909123456",
-                email: "cudan@example.com",
-                idNumber: "001234567890",
-                moveInDate: "01/01/2023"
-            });
-        }
-        
-        // Cập nhật thông tin
-        residentProfile.name = name;
-        residentProfile.dateOfBirth = dateOfBirth;
-        residentProfile.phone = phone;
-        residentProfile.email = email;
-        residentProfile.idNumber = idNumber;
-        residentProfile.updatedAt = new Date();
-        
-        // Lưu cập nhật
-        await residentProfile.save();
-        
-        // Cập nhật tên trong session
-        req.session.name = name;
-        
-        // Nếu người dùng thay đổi mật khẩu
-        if (password && password.trim() !== '') {
-            // Trong thực tế, bạn sẽ mã hóa mật khẩu trước khi lưu
-            // Ví dụ: sử dụng bcrypt để hash password
-            console.log("Password changed, would encrypt and save in real app");
-
-        }
-        
-        // Đặt thông điệp thành công
+        await updateResidentProfile(req);
         req.session.profileUpdateSuccess = "Cập nhật thông tin cá nhân thành công!";
         
-        // Redirect về trang thông tin cá nhân
         res.redirect("/cudan/thong-tin");
     } catch (error) {
         console.error("Error updating resident information:", error);
@@ -5384,50 +5002,21 @@ app.post("/cudan/capnhat-thongtin", ensureAuthenticated, ensureCuDan, async (req
 
 app.get("/cudan/thong-tin", ensureAuthenticated, ensureCuDan, async (req, res) => {
     try {
-        // Tìm thông tin cá nhân từ cơ sở dữ liệu
-        let residentInfo = await ResidentProfileCollection.findOne({ userId: req.session.userId });
-        
-        // Nếu không có thông tin, tạo dữ liệu mặc định
-        if (!residentInfo) {
-            residentInfo = {
-                name: req.session.name,
-                apartment: "A0101",
-                dateOfBirth: "01/01/1990",
-                phone: "0909123456",
-                email: "cudan@example.com",
-                idNumber: "001234567890",
-                moveInDate: "01/01/2023"
-            };
-            
-            // Lưu thông tin mặc định vào cơ sở dữ liệu để lần sau có thể cập nhật
-            const newProfile = new ResidentProfileCollection({
-                userId: req.session.userId,
-                ...residentInfo
-            });
-            
-            await newProfile.save();
-        }
-        
-        // Lịch sử thanh toán
-        const payments = await NopTienCollection.find({ 
-            tenNguoiNop: req.session.name,
-            canHo: "A0101" // This would be dynamic based on the user's apartment
-        }).populate('khoanThu').sort({ ngayNop: -1 });
-        
-        // Check for success message from payment
+        const residentInfo = await getResidentProfile(req);
+        const payments = await findResidentPayments(req);
+
         const success = req.session.paymentSuccess;
-        req.session.paymentSuccess = null; // Clear the message after use
-        
-        // Check for success message from profile update
+        req.session.paymentSuccess = null;
+
         const profileUpdateSuccess = req.session.profileUpdateSuccess;
-        req.session.profileUpdateSuccess = null; // Clear the message after use
-        
-        // Check for error message from profile update
+        req.session.profileUpdateSuccess = null;
+
         const profileUpdateError = req.session.profileUpdateError;
-        req.session.profileUpdateError = null; // Clear the message after use
+        req.session.profileUpdateError = null;
         
         res.render("cudan-thong-tin", { 
             residentInfo,
+            linkedResident: Boolean(req.resident),
             payments,
             success,
             profileUpdateSuccess,
@@ -5443,89 +5032,40 @@ app.get("/cudan/thong-tin", ensureAuthenticated, ensureCuDan, async (req, res) =
         res.status(500).send("Error loading resident information: " + error.message);
     }
 });
-app.get("/cudan/feedback", ensureAuthenticated, ensureCuDan, async (req, res) => {
+async function renderResidentFeedback(req, res, notice = {}) {
     try {
-        // Get resident information
-        const residentName = req.session.name;
-        
-        // For demo, we'll use a placeholder apartment
-        // In a real app, you'd get this from your database based on the resident
-        const apartment = "A0101"; // Replace with logic to get actual apartment
-        
-        // Get feedback list for this resident
-        const feedbackList = await FeedbackCollection.find({ 
-            resident: residentName
-        }).sort({ createdAt: -1 });
-        
-        res.render("cudan-feedback", { 
+        const feedbackList = await findResidentFeedback(req);
+        return res.render("cudan-feedback", {
+            ...notice,
             feedbackList,
-            residentName,
-            apartment,
-            userName: residentName  // Fix for the error mentioned earlier
+            residentName: req.session.name,
+            apartment: req.residentApartment,
+            userName: req.session.name
         });
     } catch (error) {
-        console.error("Error loading feedback form:", error);
-        res.status(500).send("Error loading feedback form: " + error.message);
+        console.error("Error loading feedback:", error);
+        return res.status(500).send("Error loading feedback");
+    }
+}
+
+app.get("/cudan/feedback", ensureAuthenticated, ensureCuDan, (req, res) => {
+    return renderResidentFeedback(req, res);
+});
+
+app.post("/cudan/feedback/submit", ensureAuthenticated, ensureCuDan, async (req, res) => {
+    try {
+        await submitResidentFeedback(req);
+        return renderResidentFeedback(req, res, {
+            success: "Phản ánh của bạn đã được gửi thành công và sẽ được xử lý trong thời gian sớm nhất."
+        });
+    } catch (error) {
+        if (error.status) return renderResidentFeedback(req, res, { error: error.message });
+
+        console.error("Error submitting feedback:", error);
+        return res.status(500).send("Error submitting feedback");
     }
 });
 
-// Submit feedback from resident
-app.post("/cudan/feedback/submit", ensureAuthenticated, ensureCuDan, async (req, res) => {
-    try {
-        const { title, category, description } = req.body;
-        
-        // Validate required fields
-        if (!title || !category || !description) {
-            // Get feedback list for re-rendering the form
-            const residentName = req.session.name;
-            const apartment = "A0101"; // Placeholder - replace with actual logic
-            const feedbackList = await FeedbackCollection.find({ 
-                resident: residentName
-            }).sort({ createdAt: -1 });
-            
-            return res.render("cudan-feedback", { 
-                error: "Vui lòng điền đầy đủ thông tin bắt buộc",
-                feedbackList,
-                residentName,
-                apartment,
-                userName: residentName
-            });
-        }
-        
-        // Get resident information
-        const residentName = req.session.name;
-        const apartment = "A0101"; // Placeholder - replace with actual logic
-        
-        // Create new feedback
-        const newFeedback = new FeedbackCollection({
-            resident: residentName,
-            apartment,
-            title,
-            description,
-            category,
-            status: 'pending'
-        });
-        
-        await newFeedback.save();
-        
-        // Get updated feedback list
-        const feedbackList = await FeedbackCollection.find({ 
-            resident: residentName
-        }).sort({ createdAt: -1 });
-        
-        // Render with success message
-        res.render("cudan-feedback", { 
-            success: "Phản ánh của bạn đã được gửi thành công và sẽ được xử lý trong thời gian sớm nhất.",
-            feedbackList,
-            residentName,
-            apartment,
-            userName: residentName
-        });
-    } catch (error) {
-        console.error("Error submitting feedback:", error);
-        res.status(500).send("Error submitting feedback: " + error.message);
-    }
-});
 app.get("/toquan/bao-cao", ensureAuthenticated, ensureToQuan, async (req, res) => {
     try {
         const page = parseInt(req.query.page) || 1;

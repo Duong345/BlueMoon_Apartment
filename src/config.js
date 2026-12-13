@@ -1,15 +1,21 @@
 const mongoose = require('mongoose');
 
-async function connectDatabase() {
+async function connectDatabase({ initialize = true } = {}) {
     await mongoose.connect(process.env.MONGODB_URI || 'mongodb://127.0.0.1:27017/BlueMoonApartment');
     console.log('Database Connected Successfully');
-    // Initialize default data
-    await createDefaultAdmin();
+    if (initialize) await createDefaultAdmin();
 }
 const UserSchema = new mongoose.Schema({
     name: {
         type: String,
         required: true
+    },
+    username: {
+        type: String,
+        trim: true,
+        lowercase: true,
+        unique: true,
+        sparse: true
     },
     password: {
         type: String,
@@ -27,7 +33,7 @@ const UserSchema = new mongoose.Schema({
     },
     role: {
         type: String,
-        enum: ['admin'], 
+        enum: ['admin', 'cudan'],
         default: 'admin'
     },
     createdAt: {
@@ -78,12 +84,12 @@ const ApartmentSchema = new mongoose.Schema({
     }
 });
 
-// Resident Schema
 const ResidentSchema = new mongoose.Schema({
     user: {
         type: mongoose.Schema.Types.ObjectId,
         ref: 'users',
-        required: true
+        required: true,
+        unique: true
     },
     apartment: {
         type: mongoose.Schema.Types.ObjectId,
@@ -344,8 +350,15 @@ const KhoanThuSchema = new mongoose.Schema({
     }
 });
 
-// Nộp Tiền Schema
 const NopTienSchema = new mongoose.Schema({
+    residentId: {
+        type: mongoose.Schema.Types.ObjectId,
+        ref: 'residents'
+    },
+    apartmentId: {
+        type: mongoose.Schema.Types.ObjectId,
+        ref: 'apartments'
+    },
     khoanThu: {
         type: mongoose.Schema.Types.ObjectId,
         ref: 'khoanthus',
@@ -385,6 +398,17 @@ const NopTienSchema = new mongoose.Schema({
         type: String
     }
 });
+
+NopTienSchema.index(
+    { residentId: 1, apartmentId: 1, khoanThu: 1 },
+    {
+        unique: true,
+        partialFilterExpression: {
+            residentId: { $type: 'objectId' },
+            apartmentId: { $type: 'objectId' }
+        }
+    }
+);
 
 // HoKhau Schema (Household)
 const HoKhauSchema = new mongoose.Schema({
@@ -597,6 +621,14 @@ const MaintenanceStaffSchema = new mongoose.Schema({
     notes: String
 });
 const FeedbackSchema = new mongoose.Schema({
+    residentId: {
+        type: mongoose.Schema.Types.ObjectId,
+        ref: 'residents'
+    },
+    apartmentId: {
+        type: mongoose.Schema.Types.ObjectId,
+        ref: 'apartments'
+    },
     resident: {
         type: String,
         required: true
@@ -639,7 +671,8 @@ const FeedbackSchema = new mongoose.Schema({
     attachments: [String]
 });
 
-// Create model from schema
+FeedbackSchema.index({ residentId: 1, apartmentId: 1, createdAt: -1 });
+
 const FeedbackCollection = mongoose.model("feedbacks", FeedbackSchema);
 //=============================================================================
 // MODEL CREATION
@@ -684,7 +717,10 @@ async function createDefaultAdmin() {
         }
 
         // Add maintenance staff if none exist
-        const staffExists = await UserCollection.countDocuments({ position: { $ne: 'Quản lý' } });
+        const staffExists = await UserCollection.countDocuments({
+            role: 'admin',
+            position: { $ne: 'Quản lý' }
+        });
         if (staffExists === 0) {
             const maintenanceStaff = [
                 {
