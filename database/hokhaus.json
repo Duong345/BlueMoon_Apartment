@@ -1,0 +1,1302 @@
+[
+  {
+    "_id": {
+      "$oid": "000000000000000000100001"
+    },
+    "soHoKhau": "SEED-HK-001",
+    "hoTenChuHo": "Nguyễn Văn An 1",
+    "diaChi": "Căn hộ mẫu 001",
+    "khuVuc": "Khu mẫu",
+    "ngayLamHoKhau": {
+      "$date": "2023-01-01T00:00:00.000Z"
+    },
+    "ghiChu": "Dữ liệu mẫu"
+  },
+  {
+    "_id": {
+      "$oid": "000000000000000000100002"
+    },
+    "soHoKhau": "SEED-HK-002",
+    "hoTenChuHo": "Trần Văn Bình 2",
+    "diaChi": "Căn hộ mẫu 002",
+    "khuVuc": "Khu mẫu",
+    "ngayLamHoKhau": {
+      "$date": "2023-01-01T00:00:00.000Z"
+    },
+    "ghiChu": "Dữ liệu mẫu"
+  },
+  {
+    "_id": {
+      "$oid": "000000000000000000100003"
+    },
+    "soHoKhau": "SEED-HK-003",
+    "hoTenChuHo": "Lê Văn Chi 3",
+    "diaChi": "Căn hộ mẫu 003",
+    "khuVuc": "Khu mẫu",
+    "ngayLamHoKhau": {
+      "$date": "2023-01-01T00:00:00.000Z"
+    },
+    "ghiChu": "Dữ liệu mẫu"
+  },
+  {
+    "_id": {
+      "$oid": "000000000000000000100004"
+    },
+    "soHoKhau": "SEED-HK-004",
+    "hoTenChuHo": "Phạm Văn Dũng 4",
+    "diaChi": "Căn hộ mẫu 004",
+    "khuVuc": "Khu mẫu",
+    "ngayLamHoKhau": {
+      "$date": "2023-01-01T00:00:00.000Z"
+    },
+    "ghiChu": "Dữ liệu mẫu"
+  },
+  {
+    "_id": {
+      "$oid": "000000000000000000100005"
+    },
+    "soHoKhau": "SEED-HK-005",
+    "hoTenChuHo": "Hoàng Văn Giang 5",
+    "diaChi": "Căn hộ mẫu 005",
+    "khuVuc": "Khu mẫu",
+    "ngayLamHoKhau": {
+      "$date": "2023-01-01T00:00:00.000Z"
+    },
+    "ghiChu": "Dữ liệu mẫu"
+  },
+  {
+    "_id": {
+      "$oid": "000000000000000000100006"
+    },
+    "soHoKhau": "SEED-HK-006",
+    "hoTenChuHo": "Nguyễn Văn An 6",
+    "diaChi": "Căn hộ mẫu 006",
+    "khuVuc": "Khu mẫu",
+    "ngayLamHoKhau": {
+      "$date": "2023-01-01T00:00:00.000Z"
+    },
+    "ghiChu": "Dữ liệu mẫu"
+  },
+  {
+    "_id": {
+      "$oid": "000000000000000000100007"
+    },
+    "soHoKhau": "SEED-HK-007",
+    "hoTenChuHo": "Trần Văn Bình 7",
+    "diaChi": "Căn hộ mẫu 007",
+    "khuVuc": "Khu mẫu",
+    "ngayLamHoKhau": {
+      "$date": "2023-01-01T00:00:00.000Z"
+    },
+    "ghiChu": "Dữ liệu mẫu"
+  },
+  {
+    "_id": {
+      "$oid": "000000000000000000100008"
+    },
+    "soHoKhau": "SEED-HK-008",
+    "hoTenChuHo": "Lê Văn Chi 8",
+    "diaChi": "Căn hộ mẫu 008",
+    "khuVuc": "Khu mẫu",
+    "ngayLamHoKhau": {
+      "$date": "2023-01-01T00:00:00.000Z"
+    },
+    "ghiChu": "Dữ liệu mẫu"
+  },
+  {
+    "_id": {
+      "$oid": "000000000000000000100009"
+    },
+    "soHoKhau": "SEED-HK-009",
+    "hoTenChuHo": "Phạm Văn Dũng 9",
+    "diaChi": "Căn hộ mẫu 009",
+    "khuVuc": "Khu mẫu",
+    "ngayLamHoKhau": {
+      "$date": "2023-01-01T00:00:00.000Z"
+    },
+    "ghiChu": "Dữ liệu mẫu"
+  },
+  {
+    "_id": {
+      "$oid": "00000000000000000010000a"
+    },
+    "soHoKhau": "SEED-HK-010",
+    "hoTenChuHo": "Hoàng Văn Giang 10",
+    "diaChi": "Căn hộ mẫu 010",
+    "khuVuc": "Khu mẫu",
+    "ngayLamHoKhau": {
+      "$date": "2023-01-01T00:00:00.000Z"
+    },
+    "ghiChu": "Dữ liệu mẫu"
+  },
+  {
+    "_id": {
+      "$oid": "00000000000000000010000b"
+    },
+    "soHoKhau": "SEED-HK-011",
+    "hoTenChuHo": "Nguyễn Văn An 11",
+    "diaChi": "Căn hộ mẫu 011",
+    "khuVuc": "Khu mẫu",
+    "ngayLamHoKhau": {
+      "$date": "2023-01-01T00:00:00.000Z"
+    },
+    "ghiChu": "Dữ liệu mẫu"
+  },
+  {
+    "_id": {
+      "$oid": "00000000000000000010000c"
+    },
+    "soHoKhau": "SEED-HK-012",
+    "hoTenChuHo": "Trần Văn Bình 12",
+    "diaChi": "Căn hộ mẫu 012",
+    "khuVuc": "Khu mẫu",
+    "ngayLamHoKhau": {
+      "$date": "2023-01-01T00:00:00.000Z"
+    },
+    "ghiChu": "Dữ liệu mẫu"
+  },
+  {
+    "_id": {
+      "$oid": "00000000000000000010000d"
+    },
+    "soHoKhau": "SEED-HK-013",
+    "hoTenChuHo": "Lê Văn Chi 13",
+    "diaChi": "Căn hộ mẫu 013",
+    "khuVuc": "Khu mẫu",
+    "ngayLamHoKhau": {
+      "$date": "2023-01-01T00:00:00.000Z"
+    },
+    "ghiChu": "Dữ liệu mẫu"
+  },
+  {
+    "_id": {
+      "$oid": "00000000000000000010000e"
+    },
+    "soHoKhau": "SEED-HK-014",
+    "hoTenChuHo": "Phạm Văn Dũng 14",
+    "diaChi": "Căn hộ mẫu 014",
+    "khuVuc": "Khu mẫu",
+    "ngayLamHoKhau": {
+      "$date": "2023-01-01T00:00:00.000Z"
+    },
+    "ghiChu": "Dữ liệu mẫu"
+  },
+  {
+    "_id": {
+      "$oid": "00000000000000000010000f"
+    },
+    "soHoKhau": "SEED-HK-015",
+    "hoTenChuHo": "Hoàng Văn Giang 15",
+    "diaChi": "Căn hộ mẫu 015",
+    "khuVuc": "Khu mẫu",
+    "ngayLamHoKhau": {
+      "$date": "2023-01-01T00:00:00.000Z"
+    },
+    "ghiChu": "Dữ liệu mẫu"
+  },
+  {
+    "_id": {
+      "$oid": "000000000000000000100010"
+    },
+    "soHoKhau": "SEED-HK-016",
+    "hoTenChuHo": "Nguyễn Văn An 16",
+    "diaChi": "Căn hộ mẫu 016",
+    "khuVuc": "Khu mẫu",
+    "ngayLamHoKhau": {
+      "$date": "2023-01-01T00:00:00.000Z"
+    },
+    "ghiChu": "Dữ liệu mẫu"
+  },
+  {
+    "_id": {
+      "$oid": "000000000000000000100011"
+    },
+    "soHoKhau": "SEED-HK-017",
+    "hoTenChuHo": "Trần Văn Bình 17",
+    "diaChi": "Căn hộ mẫu 017",
+    "khuVuc": "Khu mẫu",
+    "ngayLamHoKhau": {
+      "$date": "2023-01-01T00:00:00.000Z"
+    },
+    "ghiChu": "Dữ liệu mẫu"
+  },
+  {
+    "_id": {
+      "$oid": "000000000000000000100012"
+    },
+    "soHoKhau": "SEED-HK-018",
+    "hoTenChuHo": "Lê Văn Chi 18",
+    "diaChi": "Căn hộ mẫu 018",
+    "khuVuc": "Khu mẫu",
+    "ngayLamHoKhau": {
+      "$date": "2023-01-01T00:00:00.000Z"
+    },
+    "ghiChu": "Dữ liệu mẫu"
+  },
+  {
+    "_id": {
+      "$oid": "000000000000000000100013"
+    },
+    "soHoKhau": "SEED-HK-019",
+    "hoTenChuHo": "Phạm Văn Dũng 19",
+    "diaChi": "Căn hộ mẫu 019",
+    "khuVuc": "Khu mẫu",
+    "ngayLamHoKhau": {
+      "$date": "2023-01-01T00:00:00.000Z"
+    },
+    "ghiChu": "Dữ liệu mẫu"
+  },
+  {
+    "_id": {
+      "$oid": "000000000000000000100014"
+    },
+    "soHoKhau": "SEED-HK-020",
+    "hoTenChuHo": "Hoàng Văn Giang 20",
+    "diaChi": "Căn hộ mẫu 020",
+    "khuVuc": "Khu mẫu",
+    "ngayLamHoKhau": {
+      "$date": "2023-01-01T00:00:00.000Z"
+    },
+    "ghiChu": "Dữ liệu mẫu"
+  },
+  {
+    "_id": {
+      "$oid": "000000000000000000100015"
+    },
+    "soHoKhau": "SEED-HK-021",
+    "hoTenChuHo": "Nguyễn Văn An 21",
+    "diaChi": "Căn hộ mẫu 021",
+    "khuVuc": "Khu mẫu",
+    "ngayLamHoKhau": {
+      "$date": "2023-01-01T00:00:00.000Z"
+    },
+    "ghiChu": "Dữ liệu mẫu"
+  },
+  {
+    "_id": {
+      "$oid": "000000000000000000100016"
+    },
+    "soHoKhau": "SEED-HK-022",
+    "hoTenChuHo": "Trần Văn Bình 22",
+    "diaChi": "Căn hộ mẫu 022",
+    "khuVuc": "Khu mẫu",
+    "ngayLamHoKhau": {
+      "$date": "2023-01-01T00:00:00.000Z"
+    },
+    "ghiChu": "Dữ liệu mẫu"
+  },
+  {
+    "_id": {
+      "$oid": "000000000000000000100017"
+    },
+    "soHoKhau": "SEED-HK-023",
+    "hoTenChuHo": "Lê Văn Chi 23",
+    "diaChi": "Căn hộ mẫu 023",
+    "khuVuc": "Khu mẫu",
+    "ngayLamHoKhau": {
+      "$date": "2023-01-01T00:00:00.000Z"
+    },
+    "ghiChu": "Dữ liệu mẫu"
+  },
+  {
+    "_id": {
+      "$oid": "000000000000000000100018"
+    },
+    "soHoKhau": "SEED-HK-024",
+    "hoTenChuHo": "Phạm Văn Dũng 24",
+    "diaChi": "Căn hộ mẫu 024",
+    "khuVuc": "Khu mẫu",
+    "ngayLamHoKhau": {
+      "$date": "2023-01-01T00:00:00.000Z"
+    },
+    "ghiChu": "Dữ liệu mẫu"
+  },
+  {
+    "_id": {
+      "$oid": "000000000000000000100019"
+    },
+    "soHoKhau": "SEED-HK-025",
+    "hoTenChuHo": "Hoàng Văn Giang 25",
+    "diaChi": "Căn hộ mẫu 025",
+    "khuVuc": "Khu mẫu",
+    "ngayLamHoKhau": {
+      "$date": "2023-01-01T00:00:00.000Z"
+    },
+    "ghiChu": "Dữ liệu mẫu"
+  },
+  {
+    "_id": {
+      "$oid": "00000000000000000010001a"
+    },
+    "soHoKhau": "SEED-HK-026",
+    "hoTenChuHo": "Nguyễn Văn An 26",
+    "diaChi": "Căn hộ mẫu 026",
+    "khuVuc": "Khu mẫu",
+    "ngayLamHoKhau": {
+      "$date": "2023-01-01T00:00:00.000Z"
+    },
+    "ghiChu": "Dữ liệu mẫu"
+  },
+  {
+    "_id": {
+      "$oid": "00000000000000000010001b"
+    },
+    "soHoKhau": "SEED-HK-027",
+    "hoTenChuHo": "Trần Văn Bình 27",
+    "diaChi": "Căn hộ mẫu 027",
+    "khuVuc": "Khu mẫu",
+    "ngayLamHoKhau": {
+      "$date": "2023-01-01T00:00:00.000Z"
+    },
+    "ghiChu": "Dữ liệu mẫu"
+  },
+  {
+    "_id": {
+      "$oid": "00000000000000000010001c"
+    },
+    "soHoKhau": "SEED-HK-028",
+    "hoTenChuHo": "Lê Văn Chi 28",
+    "diaChi": "Căn hộ mẫu 028",
+    "khuVuc": "Khu mẫu",
+    "ngayLamHoKhau": {
+      "$date": "2023-01-01T00:00:00.000Z"
+    },
+    "ghiChu": "Dữ liệu mẫu"
+  },
+  {
+    "_id": {
+      "$oid": "00000000000000000010001d"
+    },
+    "soHoKhau": "SEED-HK-029",
+    "hoTenChuHo": "Phạm Văn Dũng 29",
+    "diaChi": "Căn hộ mẫu 029",
+    "khuVuc": "Khu mẫu",
+    "ngayLamHoKhau": {
+      "$date": "2023-01-01T00:00:00.000Z"
+    },
+    "ghiChu": "Dữ liệu mẫu"
+  },
+  {
+    "_id": {
+      "$oid": "00000000000000000010001e"
+    },
+    "soHoKhau": "SEED-HK-030",
+    "hoTenChuHo": "Hoàng Văn Giang 30",
+    "diaChi": "Căn hộ mẫu 030",
+    "khuVuc": "Khu mẫu",
+    "ngayLamHoKhau": {
+      "$date": "2023-01-01T00:00:00.000Z"
+    },
+    "ghiChu": "Dữ liệu mẫu"
+  },
+  {
+    "_id": {
+      "$oid": "00000000000000000010001f"
+    },
+    "soHoKhau": "SEED-HK-031",
+    "hoTenChuHo": "Nguyễn Văn An 31",
+    "diaChi": "Căn hộ mẫu 031",
+    "khuVuc": "Khu mẫu",
+    "ngayLamHoKhau": {
+      "$date": "2023-01-01T00:00:00.000Z"
+    },
+    "ghiChu": "Dữ liệu mẫu"
+  },
+  {
+    "_id": {
+      "$oid": "000000000000000000100020"
+    },
+    "soHoKhau": "SEED-HK-032",
+    "hoTenChuHo": "Trần Văn Bình 32",
+    "diaChi": "Căn hộ mẫu 032",
+    "khuVuc": "Khu mẫu",
+    "ngayLamHoKhau": {
+      "$date": "2023-01-01T00:00:00.000Z"
+    },
+    "ghiChu": "Dữ liệu mẫu"
+  },
+  {
+    "_id": {
+      "$oid": "000000000000000000100021"
+    },
+    "soHoKhau": "SEED-HK-033",
+    "hoTenChuHo": "Lê Văn Chi 33",
+    "diaChi": "Căn hộ mẫu 033",
+    "khuVuc": "Khu mẫu",
+    "ngayLamHoKhau": {
+      "$date": "2023-01-01T00:00:00.000Z"
+    },
+    "ghiChu": "Dữ liệu mẫu"
+  },
+  {
+    "_id": {
+      "$oid": "000000000000000000100022"
+    },
+    "soHoKhau": "SEED-HK-034",
+    "hoTenChuHo": "Phạm Văn Dũng 34",
+    "diaChi": "Căn hộ mẫu 034",
+    "khuVuc": "Khu mẫu",
+    "ngayLamHoKhau": {
+      "$date": "2023-01-01T00:00:00.000Z"
+    },
+    "ghiChu": "Dữ liệu mẫu"
+  },
+  {
+    "_id": {
+      "$oid": "000000000000000000100023"
+    },
+    "soHoKhau": "SEED-HK-035",
+    "hoTenChuHo": "Hoàng Văn Giang 35",
+    "diaChi": "Căn hộ mẫu 035",
+    "khuVuc": "Khu mẫu",
+    "ngayLamHoKhau": {
+      "$date": "2023-01-01T00:00:00.000Z"
+    },
+    "ghiChu": "Dữ liệu mẫu"
+  },
+  {
+    "_id": {
+      "$oid": "000000000000000000100024"
+    },
+    "soHoKhau": "SEED-HK-036",
+    "hoTenChuHo": "Nguyễn Văn An 36",
+    "diaChi": "Căn hộ mẫu 036",
+    "khuVuc": "Khu mẫu",
+    "ngayLamHoKhau": {
+      "$date": "2023-01-01T00:00:00.000Z"
+    },
+    "ghiChu": "Dữ liệu mẫu"
+  },
+  {
+    "_id": {
+      "$oid": "000000000000000000100025"
+    },
+    "soHoKhau": "SEED-HK-037",
+    "hoTenChuHo": "Trần Văn Bình 37",
+    "diaChi": "Căn hộ mẫu 037",
+    "khuVuc": "Khu mẫu",
+    "ngayLamHoKhau": {
+      "$date": "2023-01-01T00:00:00.000Z"
+    },
+    "ghiChu": "Dữ liệu mẫu"
+  },
+  {
+    "_id": {
+      "$oid": "000000000000000000100026"
+    },
+    "soHoKhau": "SEED-HK-038",
+    "hoTenChuHo": "Lê Văn Chi 38",
+    "diaChi": "Căn hộ mẫu 038",
+    "khuVuc": "Khu mẫu",
+    "ngayLamHoKhau": {
+      "$date": "2023-01-01T00:00:00.000Z"
+    },
+    "ghiChu": "Dữ liệu mẫu"
+  },
+  {
+    "_id": {
+      "$oid": "000000000000000000100027"
+    },
+    "soHoKhau": "SEED-HK-039",
+    "hoTenChuHo": "Phạm Văn Dũng 39",
+    "diaChi": "Căn hộ mẫu 039",
+    "khuVuc": "Khu mẫu",
+    "ngayLamHoKhau": {
+      "$date": "2023-01-01T00:00:00.000Z"
+    },
+    "ghiChu": "Dữ liệu mẫu"
+  },
+  {
+    "_id": {
+      "$oid": "000000000000000000100028"
+    },
+    "soHoKhau": "SEED-HK-040",
+    "hoTenChuHo": "Hoàng Văn Giang 40",
+    "diaChi": "Căn hộ mẫu 040",
+    "khuVuc": "Khu mẫu",
+    "ngayLamHoKhau": {
+      "$date": "2023-01-01T00:00:00.000Z"
+    },
+    "ghiChu": "Dữ liệu mẫu"
+  },
+  {
+    "_id": {
+      "$oid": "000000000000000000100029"
+    },
+    "soHoKhau": "SEED-HK-041",
+    "hoTenChuHo": "Nguyễn Văn An 41",
+    "diaChi": "Căn hộ mẫu 041",
+    "khuVuc": "Khu mẫu",
+    "ngayLamHoKhau": {
+      "$date": "2023-01-01T00:00:00.000Z"
+    },
+    "ghiChu": "Dữ liệu mẫu"
+  },
+  {
+    "_id": {
+      "$oid": "00000000000000000010002a"
+    },
+    "soHoKhau": "SEED-HK-042",
+    "hoTenChuHo": "Trần Văn Bình 42",
+    "diaChi": "Căn hộ mẫu 042",
+    "khuVuc": "Khu mẫu",
+    "ngayLamHoKhau": {
+      "$date": "2023-01-01T00:00:00.000Z"
+    },
+    "ghiChu": "Dữ liệu mẫu"
+  },
+  {
+    "_id": {
+      "$oid": "00000000000000000010002b"
+    },
+    "soHoKhau": "SEED-HK-043",
+    "hoTenChuHo": "Lê Văn Chi 43",
+    "diaChi": "Căn hộ mẫu 043",
+    "khuVuc": "Khu mẫu",
+    "ngayLamHoKhau": {
+      "$date": "2023-01-01T00:00:00.000Z"
+    },
+    "ghiChu": "Dữ liệu mẫu"
+  },
+  {
+    "_id": {
+      "$oid": "00000000000000000010002c"
+    },
+    "soHoKhau": "SEED-HK-044",
+    "hoTenChuHo": "Phạm Văn Dũng 44",
+    "diaChi": "Căn hộ mẫu 044",
+    "khuVuc": "Khu mẫu",
+    "ngayLamHoKhau": {
+      "$date": "2023-01-01T00:00:00.000Z"
+    },
+    "ghiChu": "Dữ liệu mẫu"
+  },
+  {
+    "_id": {
+      "$oid": "00000000000000000010002d"
+    },
+    "soHoKhau": "SEED-HK-045",
+    "hoTenChuHo": "Hoàng Văn Giang 45",
+    "diaChi": "Căn hộ mẫu 045",
+    "khuVuc": "Khu mẫu",
+    "ngayLamHoKhau": {
+      "$date": "2023-01-01T00:00:00.000Z"
+    },
+    "ghiChu": "Dữ liệu mẫu"
+  },
+  {
+    "_id": {
+      "$oid": "00000000000000000010002e"
+    },
+    "soHoKhau": "SEED-HK-046",
+    "hoTenChuHo": "Nguyễn Văn An 46",
+    "diaChi": "Căn hộ mẫu 046",
+    "khuVuc": "Khu mẫu",
+    "ngayLamHoKhau": {
+      "$date": "2023-01-01T00:00:00.000Z"
+    },
+    "ghiChu": "Dữ liệu mẫu"
+  },
+  {
+    "_id": {
+      "$oid": "00000000000000000010002f"
+    },
+    "soHoKhau": "SEED-HK-047",
+    "hoTenChuHo": "Trần Văn Bình 47",
+    "diaChi": "Căn hộ mẫu 047",
+    "khuVuc": "Khu mẫu",
+    "ngayLamHoKhau": {
+      "$date": "2023-01-01T00:00:00.000Z"
+    },
+    "ghiChu": "Dữ liệu mẫu"
+  },
+  {
+    "_id": {
+      "$oid": "000000000000000000100030"
+    },
+    "soHoKhau": "SEED-HK-048",
+    "hoTenChuHo": "Lê Văn Chi 48",
+    "diaChi": "Căn hộ mẫu 048",
+    "khuVuc": "Khu mẫu",
+    "ngayLamHoKhau": {
+      "$date": "2023-01-01T00:00:00.000Z"
+    },
+    "ghiChu": "Dữ liệu mẫu"
+  },
+  {
+    "_id": {
+      "$oid": "000000000000000000100031"
+    },
+    "soHoKhau": "SEED-HK-049",
+    "hoTenChuHo": "Phạm Văn Dũng 49",
+    "diaChi": "Căn hộ mẫu 049",
+    "khuVuc": "Khu mẫu",
+    "ngayLamHoKhau": {
+      "$date": "2023-01-01T00:00:00.000Z"
+    },
+    "ghiChu": "Dữ liệu mẫu"
+  },
+  {
+    "_id": {
+      "$oid": "000000000000000000100032"
+    },
+    "soHoKhau": "SEED-HK-050",
+    "hoTenChuHo": "Hoàng Văn Giang 50",
+    "diaChi": "Căn hộ mẫu 050",
+    "khuVuc": "Khu mẫu",
+    "ngayLamHoKhau": {
+      "$date": "2023-01-01T00:00:00.000Z"
+    },
+    "ghiChu": "Dữ liệu mẫu"
+  },
+  {
+    "_id": {
+      "$oid": "000000000000000000100033"
+    },
+    "soHoKhau": "SEED-HK-051",
+    "hoTenChuHo": "Nguyễn Văn An 51",
+    "diaChi": "Căn hộ mẫu 051",
+    "khuVuc": "Khu mẫu",
+    "ngayLamHoKhau": {
+      "$date": "2023-01-01T00:00:00.000Z"
+    },
+    "ghiChu": "Dữ liệu mẫu"
+  },
+  {
+    "_id": {
+      "$oid": "000000000000000000100034"
+    },
+    "soHoKhau": "SEED-HK-052",
+    "hoTenChuHo": "Trần Văn Bình 52",
+    "diaChi": "Căn hộ mẫu 052",
+    "khuVuc": "Khu mẫu",
+    "ngayLamHoKhau": {
+      "$date": "2023-01-01T00:00:00.000Z"
+    },
+    "ghiChu": "Dữ liệu mẫu"
+  },
+  {
+    "_id": {
+      "$oid": "000000000000000000100035"
+    },
+    "soHoKhau": "SEED-HK-053",
+    "hoTenChuHo": "Lê Văn Chi 53",
+    "diaChi": "Căn hộ mẫu 053",
+    "khuVuc": "Khu mẫu",
+    "ngayLamHoKhau": {
+      "$date": "2023-01-01T00:00:00.000Z"
+    },
+    "ghiChu": "Dữ liệu mẫu"
+  },
+  {
+    "_id": {
+      "$oid": "000000000000000000100036"
+    },
+    "soHoKhau": "SEED-HK-054",
+    "hoTenChuHo": "Phạm Văn Dũng 54",
+    "diaChi": "Căn hộ mẫu 054",
+    "khuVuc": "Khu mẫu",
+    "ngayLamHoKhau": {
+      "$date": "2023-01-01T00:00:00.000Z"
+    },
+    "ghiChu": "Dữ liệu mẫu"
+  },
+  {
+    "_id": {
+      "$oid": "000000000000000000100037"
+    },
+    "soHoKhau": "SEED-HK-055",
+    "hoTenChuHo": "Hoàng Văn Giang 55",
+    "diaChi": "Căn hộ mẫu 055",
+    "khuVuc": "Khu mẫu",
+    "ngayLamHoKhau": {
+      "$date": "2023-01-01T00:00:00.000Z"
+    },
+    "ghiChu": "Dữ liệu mẫu"
+  },
+  {
+    "_id": {
+      "$oid": "000000000000000000100038"
+    },
+    "soHoKhau": "SEED-HK-056",
+    "hoTenChuHo": "Nguyễn Văn An 56",
+    "diaChi": "Căn hộ mẫu 056",
+    "khuVuc": "Khu mẫu",
+    "ngayLamHoKhau": {
+      "$date": "2023-01-01T00:00:00.000Z"
+    },
+    "ghiChu": "Dữ liệu mẫu"
+  },
+  {
+    "_id": {
+      "$oid": "000000000000000000100039"
+    },
+    "soHoKhau": "SEED-HK-057",
+    "hoTenChuHo": "Trần Văn Bình 57",
+    "diaChi": "Căn hộ mẫu 057",
+    "khuVuc": "Khu mẫu",
+    "ngayLamHoKhau": {
+      "$date": "2023-01-01T00:00:00.000Z"
+    },
+    "ghiChu": "Dữ liệu mẫu"
+  },
+  {
+    "_id": {
+      "$oid": "00000000000000000010003a"
+    },
+    "soHoKhau": "SEED-HK-058",
+    "hoTenChuHo": "Lê Văn Chi 58",
+    "diaChi": "Căn hộ mẫu 058",
+    "khuVuc": "Khu mẫu",
+    "ngayLamHoKhau": {
+      "$date": "2023-01-01T00:00:00.000Z"
+    },
+    "ghiChu": "Dữ liệu mẫu"
+  },
+  {
+    "_id": {
+      "$oid": "00000000000000000010003b"
+    },
+    "soHoKhau": "SEED-HK-059",
+    "hoTenChuHo": "Phạm Văn Dũng 59",
+    "diaChi": "Căn hộ mẫu 059",
+    "khuVuc": "Khu mẫu",
+    "ngayLamHoKhau": {
+      "$date": "2023-01-01T00:00:00.000Z"
+    },
+    "ghiChu": "Dữ liệu mẫu"
+  },
+  {
+    "_id": {
+      "$oid": "00000000000000000010003c"
+    },
+    "soHoKhau": "SEED-HK-060",
+    "hoTenChuHo": "Hoàng Văn Giang 60",
+    "diaChi": "Căn hộ mẫu 060",
+    "khuVuc": "Khu mẫu",
+    "ngayLamHoKhau": {
+      "$date": "2023-01-01T00:00:00.000Z"
+    },
+    "ghiChu": "Dữ liệu mẫu"
+  },
+  {
+    "_id": {
+      "$oid": "00000000000000000010003d"
+    },
+    "soHoKhau": "SEED-HK-061",
+    "hoTenChuHo": "Nguyễn Văn An 61",
+    "diaChi": "Căn hộ mẫu 061",
+    "khuVuc": "Khu mẫu",
+    "ngayLamHoKhau": {
+      "$date": "2023-01-01T00:00:00.000Z"
+    },
+    "ghiChu": "Dữ liệu mẫu"
+  },
+  {
+    "_id": {
+      "$oid": "00000000000000000010003e"
+    },
+    "soHoKhau": "SEED-HK-062",
+    "hoTenChuHo": "Trần Văn Bình 62",
+    "diaChi": "Căn hộ mẫu 062",
+    "khuVuc": "Khu mẫu",
+    "ngayLamHoKhau": {
+      "$date": "2023-01-01T00:00:00.000Z"
+    },
+    "ghiChu": "Dữ liệu mẫu"
+  },
+  {
+    "_id": {
+      "$oid": "00000000000000000010003f"
+    },
+    "soHoKhau": "SEED-HK-063",
+    "hoTenChuHo": "Lê Văn Chi 63",
+    "diaChi": "Căn hộ mẫu 063",
+    "khuVuc": "Khu mẫu",
+    "ngayLamHoKhau": {
+      "$date": "2023-01-01T00:00:00.000Z"
+    },
+    "ghiChu": "Dữ liệu mẫu"
+  },
+  {
+    "_id": {
+      "$oid": "000000000000000000100040"
+    },
+    "soHoKhau": "SEED-HK-064",
+    "hoTenChuHo": "Phạm Văn Dũng 64",
+    "diaChi": "Căn hộ mẫu 064",
+    "khuVuc": "Khu mẫu",
+    "ngayLamHoKhau": {
+      "$date": "2023-01-01T00:00:00.000Z"
+    },
+    "ghiChu": "Dữ liệu mẫu"
+  },
+  {
+    "_id": {
+      "$oid": "000000000000000000100041"
+    },
+    "soHoKhau": "SEED-HK-065",
+    "hoTenChuHo": "Hoàng Văn Giang 65",
+    "diaChi": "Căn hộ mẫu 065",
+    "khuVuc": "Khu mẫu",
+    "ngayLamHoKhau": {
+      "$date": "2023-01-01T00:00:00.000Z"
+    },
+    "ghiChu": "Dữ liệu mẫu"
+  },
+  {
+    "_id": {
+      "$oid": "000000000000000000100042"
+    },
+    "soHoKhau": "SEED-HK-066",
+    "hoTenChuHo": "Nguyễn Văn An 66",
+    "diaChi": "Căn hộ mẫu 066",
+    "khuVuc": "Khu mẫu",
+    "ngayLamHoKhau": {
+      "$date": "2023-01-01T00:00:00.000Z"
+    },
+    "ghiChu": "Dữ liệu mẫu"
+  },
+  {
+    "_id": {
+      "$oid": "000000000000000000100043"
+    },
+    "soHoKhau": "SEED-HK-067",
+    "hoTenChuHo": "Trần Văn Bình 67",
+    "diaChi": "Căn hộ mẫu 067",
+    "khuVuc": "Khu mẫu",
+    "ngayLamHoKhau": {
+      "$date": "2023-01-01T00:00:00.000Z"
+    },
+    "ghiChu": "Dữ liệu mẫu"
+  },
+  {
+    "_id": {
+      "$oid": "000000000000000000100044"
+    },
+    "soHoKhau": "SEED-HK-068",
+    "hoTenChuHo": "Lê Văn Chi 68",
+    "diaChi": "Căn hộ mẫu 068",
+    "khuVuc": "Khu mẫu",
+    "ngayLamHoKhau": {
+      "$date": "2023-01-01T00:00:00.000Z"
+    },
+    "ghiChu": "Dữ liệu mẫu"
+  },
+  {
+    "_id": {
+      "$oid": "000000000000000000100045"
+    },
+    "soHoKhau": "SEED-HK-069",
+    "hoTenChuHo": "Phạm Văn Dũng 69",
+    "diaChi": "Căn hộ mẫu 069",
+    "khuVuc": "Khu mẫu",
+    "ngayLamHoKhau": {
+      "$date": "2023-01-01T00:00:00.000Z"
+    },
+    "ghiChu": "Dữ liệu mẫu"
+  },
+  {
+    "_id": {
+      "$oid": "000000000000000000100046"
+    },
+    "soHoKhau": "SEED-HK-070",
+    "hoTenChuHo": "Hoàng Văn Giang 70",
+    "diaChi": "Căn hộ mẫu 070",
+    "khuVuc": "Khu mẫu",
+    "ngayLamHoKhau": {
+      "$date": "2023-01-01T00:00:00.000Z"
+    },
+    "ghiChu": "Dữ liệu mẫu"
+  },
+  {
+    "_id": {
+      "$oid": "000000000000000000100047"
+    },
+    "soHoKhau": "SEED-HK-071",
+    "hoTenChuHo": "Nguyễn Văn An 71",
+    "diaChi": "Căn hộ mẫu 071",
+    "khuVuc": "Khu mẫu",
+    "ngayLamHoKhau": {
+      "$date": "2023-01-01T00:00:00.000Z"
+    },
+    "ghiChu": "Dữ liệu mẫu"
+  },
+  {
+    "_id": {
+      "$oid": "000000000000000000100048"
+    },
+    "soHoKhau": "SEED-HK-072",
+    "hoTenChuHo": "Trần Văn Bình 72",
+    "diaChi": "Căn hộ mẫu 072",
+    "khuVuc": "Khu mẫu",
+    "ngayLamHoKhau": {
+      "$date": "2023-01-01T00:00:00.000Z"
+    },
+    "ghiChu": "Dữ liệu mẫu"
+  },
+  {
+    "_id": {
+      "$oid": "000000000000000000100049"
+    },
+    "soHoKhau": "SEED-HK-073",
+    "hoTenChuHo": "Lê Văn Chi 73",
+    "diaChi": "Căn hộ mẫu 073",
+    "khuVuc": "Khu mẫu",
+    "ngayLamHoKhau": {
+      "$date": "2023-01-01T00:00:00.000Z"
+    },
+    "ghiChu": "Dữ liệu mẫu"
+  },
+  {
+    "_id": {
+      "$oid": "00000000000000000010004a"
+    },
+    "soHoKhau": "SEED-HK-074",
+    "hoTenChuHo": "Phạm Văn Dũng 74",
+    "diaChi": "Căn hộ mẫu 074",
+    "khuVuc": "Khu mẫu",
+    "ngayLamHoKhau": {
+      "$date": "2023-01-01T00:00:00.000Z"
+    },
+    "ghiChu": "Dữ liệu mẫu"
+  },
+  {
+    "_id": {
+      "$oid": "00000000000000000010004b"
+    },
+    "soHoKhau": "SEED-HK-075",
+    "hoTenChuHo": "Hoàng Văn Giang 75",
+    "diaChi": "Căn hộ mẫu 075",
+    "khuVuc": "Khu mẫu",
+    "ngayLamHoKhau": {
+      "$date": "2023-01-01T00:00:00.000Z"
+    },
+    "ghiChu": "Dữ liệu mẫu"
+  },
+  {
+    "_id": {
+      "$oid": "00000000000000000010004c"
+    },
+    "soHoKhau": "SEED-HK-076",
+    "hoTenChuHo": "Nguyễn Văn An 76",
+    "diaChi": "Căn hộ mẫu 076",
+    "khuVuc": "Khu mẫu",
+    "ngayLamHoKhau": {
+      "$date": "2023-01-01T00:00:00.000Z"
+    },
+    "ghiChu": "Dữ liệu mẫu"
+  },
+  {
+    "_id": {
+      "$oid": "00000000000000000010004d"
+    },
+    "soHoKhau": "SEED-HK-077",
+    "hoTenChuHo": "Trần Văn Bình 77",
+    "diaChi": "Căn hộ mẫu 077",
+    "khuVuc": "Khu mẫu",
+    "ngayLamHoKhau": {
+      "$date": "2023-01-01T00:00:00.000Z"
+    },
+    "ghiChu": "Dữ liệu mẫu"
+  },
+  {
+    "_id": {
+      "$oid": "00000000000000000010004e"
+    },
+    "soHoKhau": "SEED-HK-078",
+    "hoTenChuHo": "Lê Văn Chi 78",
+    "diaChi": "Căn hộ mẫu 078",
+    "khuVuc": "Khu mẫu",
+    "ngayLamHoKhau": {
+      "$date": "2023-01-01T00:00:00.000Z"
+    },
+    "ghiChu": "Dữ liệu mẫu"
+  },
+  {
+    "_id": {
+      "$oid": "00000000000000000010004f"
+    },
+    "soHoKhau": "SEED-HK-079",
+    "hoTenChuHo": "Phạm Văn Dũng 79",
+    "diaChi": "Căn hộ mẫu 079",
+    "khuVuc": "Khu mẫu",
+    "ngayLamHoKhau": {
+      "$date": "2023-01-01T00:00:00.000Z"
+    },
+    "ghiChu": "Dữ liệu mẫu"
+  },
+  {
+    "_id": {
+      "$oid": "000000000000000000100050"
+    },
+    "soHoKhau": "SEED-HK-080",
+    "hoTenChuHo": "Hoàng Văn Giang 80",
+    "diaChi": "Căn hộ mẫu 080",
+    "khuVuc": "Khu mẫu",
+    "ngayLamHoKhau": {
+      "$date": "2023-01-01T00:00:00.000Z"
+    },
+    "ghiChu": "Dữ liệu mẫu"
+  },
+  {
+    "_id": {
+      "$oid": "000000000000000000100051"
+    },
+    "soHoKhau": "SEED-HK-081",
+    "hoTenChuHo": "Nguyễn Văn An 81",
+    "diaChi": "Căn hộ mẫu 081",
+    "khuVuc": "Khu mẫu",
+    "ngayLamHoKhau": {
+      "$date": "2023-01-01T00:00:00.000Z"
+    },
+    "ghiChu": "Dữ liệu mẫu"
+  },
+  {
+    "_id": {
+      "$oid": "000000000000000000100052"
+    },
+    "soHoKhau": "SEED-HK-082",
+    "hoTenChuHo": "Trần Văn Bình 82",
+    "diaChi": "Căn hộ mẫu 082",
+    "khuVuc": "Khu mẫu",
+    "ngayLamHoKhau": {
+      "$date": "2023-01-01T00:00:00.000Z"
+    },
+    "ghiChu": "Dữ liệu mẫu"
+  },
+  {
+    "_id": {
+      "$oid": "000000000000000000100053"
+    },
+    "soHoKhau": "SEED-HK-083",
+    "hoTenChuHo": "Lê Văn Chi 83",
+    "diaChi": "Căn hộ mẫu 083",
+    "khuVuc": "Khu mẫu",
+    "ngayLamHoKhau": {
+      "$date": "2023-01-01T00:00:00.000Z"
+    },
+    "ghiChu": "Dữ liệu mẫu"
+  },
+  {
+    "_id": {
+      "$oid": "000000000000000000100054"
+    },
+    "soHoKhau": "SEED-HK-084",
+    "hoTenChuHo": "Phạm Văn Dũng 84",
+    "diaChi": "Căn hộ mẫu 084",
+    "khuVuc": "Khu mẫu",
+    "ngayLamHoKhau": {
+      "$date": "2023-01-01T00:00:00.000Z"
+    },
+    "ghiChu": "Dữ liệu mẫu"
+  },
+  {
+    "_id": {
+      "$oid": "000000000000000000100055"
+    },
+    "soHoKhau": "SEED-HK-085",
+    "hoTenChuHo": "Hoàng Văn Giang 85",
+    "diaChi": "Căn hộ mẫu 085",
+    "khuVuc": "Khu mẫu",
+    "ngayLamHoKhau": {
+      "$date": "2023-01-01T00:00:00.000Z"
+    },
+    "ghiChu": "Dữ liệu mẫu"
+  },
+  {
+    "_id": {
+      "$oid": "000000000000000000100056"
+    },
+    "soHoKhau": "SEED-HK-086",
+    "hoTenChuHo": "Nguyễn Văn An 86",
+    "diaChi": "Căn hộ mẫu 086",
+    "khuVuc": "Khu mẫu",
+    "ngayLamHoKhau": {
+      "$date": "2023-01-01T00:00:00.000Z"
+    },
+    "ghiChu": "Dữ liệu mẫu"
+  },
+  {
+    "_id": {
+      "$oid": "000000000000000000100057"
+    },
+    "soHoKhau": "SEED-HK-087",
+    "hoTenChuHo": "Trần Văn Bình 87",
+    "diaChi": "Căn hộ mẫu 087",
+    "khuVuc": "Khu mẫu",
+    "ngayLamHoKhau": {
+      "$date": "2023-01-01T00:00:00.000Z"
+    },
+    "ghiChu": "Dữ liệu mẫu"
+  },
+  {
+    "_id": {
+      "$oid": "000000000000000000100058"
+    },
+    "soHoKhau": "SEED-HK-088",
+    "hoTenChuHo": "Lê Văn Chi 88",
+    "diaChi": "Căn hộ mẫu 088",
+    "khuVuc": "Khu mẫu",
+    "ngayLamHoKhau": {
+      "$date": "2023-01-01T00:00:00.000Z"
+    },
+    "ghiChu": "Dữ liệu mẫu"
+  },
+  {
+    "_id": {
+      "$oid": "000000000000000000100059"
+    },
+    "soHoKhau": "SEED-HK-089",
+    "hoTenChuHo": "Phạm Văn Dũng 89",
+    "diaChi": "Căn hộ mẫu 089",
+    "khuVuc": "Khu mẫu",
+    "ngayLamHoKhau": {
+      "$date": "2023-01-01T00:00:00.000Z"
+    },
+    "ghiChu": "Dữ liệu mẫu"
+  },
+  {
+    "_id": {
+      "$oid": "00000000000000000010005a"
+    },
+    "soHoKhau": "SEED-HK-090",
+    "hoTenChuHo": "Hoàng Văn Giang 90",
+    "diaChi": "Căn hộ mẫu 090",
+    "khuVuc": "Khu mẫu",
+    "ngayLamHoKhau": {
+      "$date": "2023-01-01T00:00:00.000Z"
+    },
+    "ghiChu": "Dữ liệu mẫu"
+  },
+  {
+    "_id": {
+      "$oid": "00000000000000000010005b"
+    },
+    "soHoKhau": "SEED-HK-091",
+    "hoTenChuHo": "Nguyễn Văn An 91",
+    "diaChi": "Căn hộ mẫu 091",
+    "khuVuc": "Khu mẫu",
+    "ngayLamHoKhau": {
+      "$date": "2023-01-01T00:00:00.000Z"
+    },
+    "ghiChu": "Dữ liệu mẫu"
+  },
+  {
+    "_id": {
+      "$oid": "00000000000000000010005c"
+    },
+    "soHoKhau": "SEED-HK-092",
+    "hoTenChuHo": "Trần Văn Bình 92",
+    "diaChi": "Căn hộ mẫu 092",
+    "khuVuc": "Khu mẫu",
+    "ngayLamHoKhau": {
+      "$date": "2023-01-01T00:00:00.000Z"
+    },
+    "ghiChu": "Dữ liệu mẫu"
+  },
+  {
+    "_id": {
+      "$oid": "00000000000000000010005d"
+    },
+    "soHoKhau": "SEED-HK-093",
+    "hoTenChuHo": "Lê Văn Chi 93",
+    "diaChi": "Căn hộ mẫu 093",
+    "khuVuc": "Khu mẫu",
+    "ngayLamHoKhau": {
+      "$date": "2023-01-01T00:00:00.000Z"
+    },
+    "ghiChu": "Dữ liệu mẫu"
+  },
+  {
+    "_id": {
+      "$oid": "00000000000000000010005e"
+    },
+    "soHoKhau": "SEED-HK-094",
+    "hoTenChuHo": "Phạm Văn Dũng 94",
+    "diaChi": "Căn hộ mẫu 094",
+    "khuVuc": "Khu mẫu",
+    "ngayLamHoKhau": {
+      "$date": "2023-01-01T00:00:00.000Z"
+    },
+    "ghiChu": "Dữ liệu mẫu"
+  },
+  {
+    "_id": {
+      "$oid": "00000000000000000010005f"
+    },
+    "soHoKhau": "SEED-HK-095",
+    "hoTenChuHo": "Hoàng Văn Giang 95",
+    "diaChi": "Căn hộ mẫu 095",
+    "khuVuc": "Khu mẫu",
+    "ngayLamHoKhau": {
+      "$date": "2023-01-01T00:00:00.000Z"
+    },
+    "ghiChu": "Dữ liệu mẫu"
+  },
+  {
+    "_id": {
+      "$oid": "000000000000000000100060"
+    },
+    "soHoKhau": "SEED-HK-096",
+    "hoTenChuHo": "Nguyễn Văn An 96",
+    "diaChi": "Căn hộ mẫu 096",
+    "khuVuc": "Khu mẫu",
+    "ngayLamHoKhau": {
+      "$date": "2023-01-01T00:00:00.000Z"
+    },
+    "ghiChu": "Dữ liệu mẫu"
+  },
+  {
+    "_id": {
+      "$oid": "000000000000000000100061"
+    },
+    "soHoKhau": "SEED-HK-097",
+    "hoTenChuHo": "Trần Văn Bình 97",
+    "diaChi": "Căn hộ mẫu 097",
+    "khuVuc": "Khu mẫu",
+    "ngayLamHoKhau": {
+      "$date": "2023-01-01T00:00:00.000Z"
+    },
+    "ghiChu": "Dữ liệu mẫu"
+  },
+  {
+    "_id": {
+      "$oid": "000000000000000000100062"
+    },
+    "soHoKhau": "SEED-HK-098",
+    "hoTenChuHo": "Lê Văn Chi 98",
+    "diaChi": "Căn hộ mẫu 098",
+    "khuVuc": "Khu mẫu",
+    "ngayLamHoKhau": {
+      "$date": "2023-01-01T00:00:00.000Z"
+    },
+    "ghiChu": "Dữ liệu mẫu"
+  },
+  {
+    "_id": {
+      "$oid": "000000000000000000100063"
+    },
+    "soHoKhau": "SEED-HK-099",
+    "hoTenChuHo": "Phạm Văn Dũng 99",
+    "diaChi": "Căn hộ mẫu 099",
+    "khuVuc": "Khu mẫu",
+    "ngayLamHoKhau": {
+      "$date": "2023-01-01T00:00:00.000Z"
+    },
+    "ghiChu": "Dữ liệu mẫu"
+  },
+  {
+    "_id": {
+      "$oid": "000000000000000000100064"
+    },
+    "soHoKhau": "SEED-HK-100",
+    "hoTenChuHo": "Hoàng Văn Giang 100",
+    "diaChi": "Căn hộ mẫu 100",
+    "khuVuc": "Khu mẫu",
+    "ngayLamHoKhau": {
+      "$date": "2023-01-01T00:00:00.000Z"
+    },
+    "ghiChu": "Dữ liệu mẫu"
+  }
+]
