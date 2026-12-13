@@ -22,7 +22,6 @@
             background-color: #f8f9fc;
         }
         
-        /* Sidebar Styles */
         .sidebar {
             width: var(--sidebar-width);
             height: 100vh;
@@ -95,13 +94,11 @@
             font-size: 20px;
         }
         
-        /* Main Content */
         .main-content {
             margin-left: var(--sidebar-width);
             padding: 0;
         }
         
-        /* Form Card */
         .form-card {
             background-color: white;
             border-radius: 10px;
@@ -160,7 +157,6 @@
             color: red;
         }
         
-        /* Enhanced Date Picker Styling */
         .form-date-picker {
             position: relative;
         }
@@ -191,7 +187,6 @@
             cursor: pointer;
         }
 
-        /* Date Picker Calendar Styling (jQuery UI) */
         .ui-datepicker {
             width: 320px;
             padding: 15px;
@@ -308,7 +303,6 @@
             background: var(--dark-color);
         }
         
-        /* Payment method styles */
         .payment-methods {
             display: flex;
             flex-wrap: wrap;
@@ -388,7 +382,6 @@
             border-color: var(--dark-color);
         }
         
-        /* Alert styles */
         .alert {
             padding: 15px;
             border-radius: 8px;
@@ -410,7 +403,6 @@
             border-left-color: #28a745;
         }
         
-        /* Fee information styles */
         .fee-info {
             background-color: #f8f9fc;
             border-radius: 8px;
@@ -448,7 +440,6 @@
             font-weight: 500;
         }
         
-        /* Responsive Styles */
         @media (max-width: 992px) {
             .form-row {
                 flex-direction: column;
@@ -565,7 +556,6 @@
         </div>
     </div>
     
-    <!-- Main Content -->
     <div class="main-content">
         <div class="form-card">
             <div class="form-header">
@@ -588,7 +578,6 @@
                 <% } %>
                 
                 <form id="thuPhiForm" action="/cudan/khoan-thu/thanh-toan" method="POST">
-                    <!-- Khoản thu selection section -->
                     <div class="row mb-4">
                         <div class="col-12">
                             <div class="form-group">
@@ -597,7 +586,10 @@
                                     <option value="" disabled selected>Chọn khoản thu</option>
                                     <% if (khoanThuList && khoanThuList.length > 0) { %>
                                         <% khoanThuList.forEach(function(khoanThu) { %>
-                                            <option value="<%= khoanThu._id %>"><%= khoanThu.tenKhoanThu %></option>
+                                            <option value="<%= khoanThu._id %>"
+                                                data-amount="<%= khoanThu.soTien.toLocaleString('vi-VN') %> VND"
+                                                data-fee-type="<%= khoanThu.loaiKhoanThu === 0 ? 'Bắt buộc' : 'Tự nguyện' %>"
+                                                data-due-date="<%= khoanThu.hanThanhToan ? khoanThu.hanThanhToan.toLocaleDateString('vi-VN') : 'Không giới hạn' %>"><%= khoanThu.tenKhoanThu %></option>
                                         <% }); %>
                                     <% } else { %>
                                         <option value="" disabled>Không có khoản thu nào</option>
@@ -607,7 +599,6 @@
                         </div>
                     </div>
                     
-                    <!-- Fee information display (shown after selecting a fee) -->
                     <div id="feeInformation" class="fee-info mb-4" style="display: none;">
                         <div class="fee-title">Thông tin khoản thu</div>
                         <div class="fee-details">
@@ -630,23 +621,21 @@
                         </div>
                     </div>
                     
-                    <!-- Resident Information -->
                     <div class="row mb-3">
                         <div class="col-md-6">
                             <div class="form-group">
                                 <label for="tenNguoiNop" class="form-label required-field">Tên người nộp</label>
-                                <input type="text" class="form-control" id="tenNguoiNop" name="tenNguoiNop" value="<%= user ? user.name : '' %>" readonly required>
+                                <input type="text" class="form-control" id="tenNguoiNop" value="<%= user ? user.name : '' %>" readonly required>
                             </div>
                         </div>
                         <div class="col-md-6">
                             <div class="form-group">
                                 <label for="canHo" class="form-label required-field">Căn hộ</label>
-                                <input type="text" class="form-control" id="canHo" name="canHo" value="A0101" readonly required>
+                                <input type="text" class="form-control" id="canHo" value="<%= user.apartment %>" readonly required>
                             </div>
                         </div>
                     </div>
                     
-                    <!-- Payment date -->
                     <div class="row mb-3">
                         <div class="col-12">
                             <div class="form-group">
@@ -659,7 +648,6 @@
                         </div>
                     </div>
                     
-                    <!-- Payment methods -->
                     <div class="row">
                         <div class="col-12">
                             <div class="form-group">
@@ -685,7 +673,6 @@
                         </div>
                     </div>
                     
-                    <!-- Bank transfer info, shown only when bank transfer is selected -->
                     <div id="bankTransferInfo" class="row mt-4" style="display: none;">
                         <div class="col-12">
                             <div class="alert alert-info">
@@ -695,13 +682,12 @@
                                 <p><strong>Tên tài khoản:</strong> CÔNG TY QUẢN LÝ BLUE MOON</p>
                                 <p><strong>Số tài khoản:</strong> 1234567890</p>
                                 <p><strong>Ngân hàng:</strong> Vietcombank - Chi nhánh Hà Nội</p>
-                                <p><strong>Nội dung:</strong> <span id="transferContent">A0101 - Thanh toán [Tên khoản thu]</span></p>
+                                <p><strong>Nội dung:</strong> <span id="transferContent"><%= user.apartment %> - Thanh toán [Tên khoản thu]</span></p>
                                 <p class="mb-0 text-danger">Lưu ý: Vui lòng ghi đúng nội dung chuyển khoản để chúng tôi có thể xác nhận thanh toán của bạn.</p>
                             </div>
                         </div>
                     </div>
                     
-                    <!-- QR code info, shown only when QR payment is selected -->
                     <div id="qrCodeInfo" class="row mt-4" style="display: none;">
                         <div class="col-12 text-center">
                             <div class="alert alert-info">
@@ -719,7 +705,6 @@
                         </div>
                     </div>
                     
-                    <!-- Form Actions -->
                     <div class="form-actions">
                         <button type="button" class="btn btn-secondary" id="btnCancel">Hủy bỏ</button>
                         <button type="submit" class="btn btn-primary" id="btnSubmit">Xác nhận thanh toán</button>
@@ -734,7 +719,6 @@
     <script src="https://code.jquery.com/ui/1.13.2/jquery-ui.min.js"></script>
     <script>
         $(document).ready(function() {
-            // Enhanced datepicker initialization
             $(".date-picker").datepicker({
                 dateFormat: 'dd/mm/yy',
                 changeMonth: true,
@@ -748,7 +732,6 @@
                 monthNames: ["Tháng 1", "Tháng 2", "Tháng 3", "Tháng 4", "Tháng 5", "Tháng 6", "Tháng 7", "Tháng 8", "Tháng 9", "Tháng 10", "Tháng 11", "Tháng 12"],
                 monthNamesShort: ["Th1", "Th2", "Th3", "Th4", "Th5", "Th6", "Th7", "Th8", "Th9", "Th10", "Th11", "Th12"],
                 beforeShow: function(input, inst) {
-                    // Add a class to make the calendar appear above other elements
                     setTimeout(function () {
                         inst.dpDiv.css({
                             top: $(input).offset().top + $(input).outerHeight() + 10,
@@ -758,12 +741,10 @@
                 }
             });
 
-            // Add click event to the date picker icon to open the datepicker
             $(".form-date-picker i").click(function() {
                 $(this).siblings("input").focus();
             });
 
-            // Current date helper function
             function getCurrentFormattedDate() {
                 const today = new Date();
                 const day = String(today.getDate()).padStart(2, '0');
@@ -772,19 +753,15 @@
                 return `${day}/${month}/${year}`;
             }
 
-            // Set default date for ngayNop
             $("#ngayNop").val(getCurrentFormattedDate());
             
-            // Payment method selection
             $(".payment-method").click(function() {
                 $(".payment-method").removeClass("selected");
                 $(this).addClass("selected");
                 
-                // Update hidden radio button
                 const method = $(this).data("method");
                 $("input[name='paymentMethod'][value='" + method + "']").prop("checked", true);
                 
-                // Show/hide payment method specific information
                 if (method === "bank") {
                     $("#bankTransferInfo").show();
                     $("#qrCodeInfo").hide();
@@ -797,51 +774,30 @@
                 }
             });
             
-            // Handle fee selection to display fee information
             $("#tenKhoanThu").change(function() {
-                const selectedFeeId = $(this).val();
-                
-                if (selectedFeeId) {
-                    // In a real application, you would fetch the fee details via AJAX
-                    // For this example, we'll simulate the data
-                    
-                    // Simulated fee data (this would come from your backend)
-                    const feeData = {
-                        name: $("#tenKhoanThu option:selected").text(),
-                        amount: "500,000 VND", // This would be dynamic based on selection
-                        type: "Bắt buộc", // This would be dynamic based on selection
-                        dueDate: "31/05/2025" // This would be dynamic based on selection
-                    };
-                    
-                    // Update the display
-                    $("#displayFeeName").text(feeData.name);
-                    $("#displayFeeAmount").text(feeData.amount);
-                    $("#displayFeeType").text(feeData.type);
-                    $("#displayFeeDueDate").text(feeData.dueDate);
-                    
-                    // Update bank transfer content
-                    $("#transferContent").text(`A0101 - Thanh toán ${feeData.name}`);
-                    
-                    // Show the fee information section
-                    $("#feeInformation").show();
-                } else {
-                    // Hide the fee information if no fee is selected
+                const selected = this.selectedOptions[0];
+                if (!selected?.value) {
                     $("#feeInformation").hide();
+                    return;
                 }
+
+                $("#displayFeeName").text(selected.textContent);
+                $("#displayFeeAmount").text(selected.dataset.amount);
+                $("#displayFeeType").text(selected.dataset.feeType);
+                $("#displayFeeDueDate").text(selected.dataset.dueDate);
+                $("#transferContent").text($("#canHo").val() + " - Thanh toán " + selected.textContent);
+                $("#feeInformation").show();
             });
             
-            // Cancel button handler
             $("#btnCancel").click(function() {
                 if (confirm("Bạn có chắc muốn hủy bỏ việc thanh toán này?")) {
                     window.location.href = "/cudan/dashboard";
                 }
             });
             
-            // Form validation before submit
             $("#thuPhiForm").submit(function(event) {
                 let isValid = true;
                 
-                // Validate khoản thu selection
                 const tenKhoanThu = $("#tenKhoanThu").val();
                 if (!tenKhoanThu) {
                     alert("Vui lòng chọn khoản thu");
@@ -849,7 +805,6 @@
                     isValid = false;
                 }
                 
-                // Validate payment date
                 const ngayNop = $("#ngayNop").val().trim();
                 if (!ngayNop) {
                     alert("Vui lòng chọn ngày thanh toán");
@@ -860,7 +815,6 @@
                 if (!isValid) {
                     event.preventDefault();
                 } else {
-                    // Show confirmation message
                     if (!confirm("Xác nhận thanh toán khoản thu này?")) {
                         event.preventDefault();
                     }

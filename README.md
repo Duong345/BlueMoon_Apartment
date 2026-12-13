@@ -86,7 +86,22 @@ Sau khi thấy thông báo kết nối database và máy chủ đang chạy, m�
 | `topho` | Tổ phó |
 | `cudan1` | Cư dân |
 
-Các tài khoản này được kiểm tra trực tiếp trong `src/index.js`, không phải đăng nhập bằng tài khoản được tạo trong collection người dùng. API `/api/login` hiện chỉ xử lý tài khoản kế toán và tổ trưởng. Không dùng thông tin demo cho môi trường thật.
+Các tài khoản trong bảng trên là tài khoản demo của bản mẫu.
+
+Để tạo hai tài khoản cư dân liên kết với căn hộ trên database phát triển đang chạy, dùng
+`npm run seed:resident-demo`. Lệnh dùng `MONGODB_URI` của ứng dụng và giữ hồ sơ đã lưu khi chạy lại.
+
+| Tên đăng nhập | Hồ sơ | Căn hộ |
+| --- | --- | --- |
+| `demo.cudan1` | Nguyễn Minh An | A101 |
+| `demo.cudan2` | Trần Thu Bình | B204 |
+
+Hai tài khoản liên kết dùng mật khẩu demo `BlueMoonDemo2026!`, hoặc giá trị
+`DEMO_RESIDENT_PASSWORD` nếu đã đặt trước lần seed đầu tiên. Giao diện đăng nhập và
+`POST /api/login` đều hỗ trợ hai tài khoản này.
+
+Dashboard, lịch sử nộp phí và phản ánh của tài khoản liên kết dùng ID cư dân và căn hộ.
+Các bản ghi cũ thiếu hai ID vẫn được lưu trong database và hiển thị ở màn hình nghiệp vụ của ban quản lý.
 
 ## Dữ liệu mẫu và seed
 

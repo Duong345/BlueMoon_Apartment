@@ -8,14 +8,13 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <style>
         :root {
-            --primary-blue: #4e73df;    /* For admin pages */
-            --light-blue: #8bb3ff;      /* For admin pages */
-            --dark-blue: #3a5fc8;       /* For admin pages */
-            
-            /* Cudan color scheme (dark gray/near black) */
-            --primary-color: #333333;   /* Dark gray/near black for cudan */
-            --light-color: #666666;     /* Medium gray */
-            --dark-color: #222222;      /* Very dark gray */
+            --primary-blue: #4e73df;
+            --light-blue: #8bb3ff;
+            --dark-blue: #3a5fc8;
+
+            --primary-color: #333333;
+            --light-color: #666666;
+            --dark-color: #222222;
             --sidebar-width: 250px;
         }
         
@@ -26,7 +25,6 @@
             background-color: #f8f9fc;
         }
         
-        /* Sidebar Styles */
         .sidebar {
             width: var(--sidebar-width);
             height: 100vh;
@@ -99,13 +97,11 @@
             font-size: 20px;
         }
         
-        /* Main Content */
         .main-content {
             margin-left: var(--sidebar-width);
             padding: 0;
         }
         
-        /* Page Header */
         .page-header {
             display: flex;
             justify-content: space-between;
@@ -137,7 +133,6 @@
             box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
         }
         
-        /* Form Card */
         .form-card {
             background-color: white;
             border-radius: 10px;
@@ -238,7 +233,6 @@
             border-color: var(--dark-color);
         }
         
-        /* Alert styles */
         .alert {
             padding: 15px;
             border-radius: 8px;
@@ -260,7 +254,6 @@
             border-left-color: #28a745;
         }
         
-        /* Feedback list styles */
         .feedback-list {
             margin-top: 40px;
         }
@@ -372,7 +365,6 @@
             color: #721c24;
         }
         
-        /* New status indicator for updates */
         .status-updated {
             position: relative;
         }
@@ -390,7 +382,6 @@
             font-weight: bold;
         }
         
-        /* Filter section */
         .filter-section {
             margin: 20px;
             background-color: white;
@@ -412,7 +403,6 @@
             min-width: 150px;
         }
         
-        /* Responsive Styles */
         @media (max-width: 992px) {
             .form-row {
                 flex-direction: column;
@@ -488,7 +478,6 @@
     </style>
 </head>
 <body>
-    <!-- Sidebar -->
     <div class="sidebar">
         <div class="sidebar-header">
             BLUEMOON
@@ -519,9 +508,7 @@
         </div>
     </div>
     
-    <!-- Main Content -->
     <div class="main-content">
-        <!-- Page Header -->
         <div class="page-header">
             <div class="welcome-message">
                 <h1>Xin chào, <%= residentName %></h1>
@@ -554,7 +541,6 @@
                 <% } %>
                 
                 <form id="feedbackForm" action="/cudan/feedback/submit" method="POST">
-                    <!-- Form Row 1 -->
                     <div class="row mb-3">
                         <div class="col-md-6">
                             <div class="form-group">
@@ -578,7 +564,6 @@
                         </div>
                     </div>
                     
-                    <!-- Form Row 2 -->
                     <div class="row mb-3">
                         <div class="col-12">
                             <div class="form-group">
@@ -588,7 +573,6 @@
                         </div>
                     </div>
                     
-                    <!-- Form Actions -->
                     <div class="form-actions">
                         <button type="button" class="btn btn-secondary" id="btnCancel">Hủy bỏ</button>
                         <button type="submit" class="btn btn-primary" id="btnSubmit">Gửi phản ánh</button>
@@ -597,7 +581,6 @@
             </div>
         </div>
         
-        <!-- Filter Section -->
         <div class="filter-section">
             <div class="filter-row">
                 <label>Lọc theo trạng thái:</label>
@@ -622,7 +605,6 @@
             </div>
         </div>
         
-        <!-- Previous Feedback List -->
         <div class="feedback-list">
             <h2 class="mb-4">Phản ánh đã gửi (<%= feedbackList ? feedbackList.length : 0 %>)</h2>
             
@@ -656,7 +638,6 @@
                                 let statusText = "";
                                 let isRecentlyUpdated = false;
                                 
-                                // Check if feedback was updated recently (within last 24 hours)
                                 if (feedback.updatedAt) {
                                     const now = new Date();
                                     const updated = new Date(feedback.updatedAt);
@@ -758,23 +739,19 @@
     <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
     <script>
         $(document).ready(function() {
-            // Display current date
             const now = new Date();
             const options = { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' };
             document.getElementById('currentDate').textContent = now.toLocaleDateString('vi-VN', options);
             
-            // Cancel button handler
             $("#btnCancel").click(function() {
                 if (confirm("Bạn có chắc muốn hủy bỏ phản ánh này?")) {
                     $('#feedbackForm').trigger("reset");
                 }
             });
             
-            // Form validation before submit
             $("#feedbackForm").submit(function(event) {
                 let isValid = true;
                 
-                // Validate title
                 const title = $("#title").val().trim();
                 if (!title) {
                     alert("Vui lòng nhập tiêu đề phản ánh");
@@ -782,7 +759,6 @@
                     isValid = false;
                 }
                 
-                // Validate category
                 const category = $("#category").val();
                 if (!category) {
                     alert("Vui lòng chọn phân loại phản ánh");
@@ -790,7 +766,6 @@
                     isValid = false;
                 }
                 
-                // Validate description
                 const description = $("#description").val().trim();
                 if (!description) {
                     alert("Vui lòng nhập nội dung phản ánh");
@@ -803,7 +778,6 @@
                 }
             });
             
-            // Filter functionality
             function applyFilters() {
                 const statusFilter = $('#statusFilter').val();
                 const categoryFilter = $('#categoryFilter').val();
@@ -813,13 +787,10 @@
                     const cardStatus = card.data('status');
                     const cardCategory = card.data('category');
                     
-                    // Check status filter
                     const statusMatch = statusFilter === 'all' || cardStatus === statusFilter;
                     
-                    // Check category filter
                     const categoryMatch = categoryFilter === 'all' || cardCategory === categoryFilter;
                     
-                    // Show/hide card based on filters
                     if (statusMatch && categoryMatch) {
                         card.show();
                     } else {
@@ -827,27 +798,22 @@
                     }
                 });
                 
-                // Update count
                 const visibleCount = $('.feedback-card:visible').length;
                 const totalCount = $('.feedback-card').length;
                 $('.feedback-list h2').text(`Phản ánh đã gửi (${visibleCount}/${totalCount})`);
             }
             
-            // Apply filters on change
             $('#statusFilter, #categoryFilter').change(function() {
                 applyFilters();
             });
             
-            // Auto-refresh page every 5 minutes to check for updates
             setInterval(function() {
-                // Only refresh if user is not actively filling the form
                 const formHasContent = $('#title').val().trim() || $('#description').val().trim();
                 if (!formHasContent) {
                     location.reload();
                 }
-            }, 300000); // 5 minutes
-            
-            // Highlight recently updated items
+            }, 300000);
+
             $('.status-updated').closest('.feedback-card').css('border-left', '5px solid #dc3545');
         });
     </script>
