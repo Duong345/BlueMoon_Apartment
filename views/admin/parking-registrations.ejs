@@ -1,0 +1,226 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Quản lý gửi xe | BlueMoon Apartment</title>
+  <style>
+    *{box-sizing:border-box}
+    body{margin:0;padding:24px;background:#eef3f8;font-family:Arial,sans-serif;color:#17223b}
+    .container{max-width:1120px;margin:0 auto;display:grid;gap:20px}
+    .card{padding:24px;background:#fff;border-radius:16px;box-shadow:0 12px 35px #17345c1c}
+    .header{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px}
+    h1,h2{margin:0 0 14px;color:#174b8b}
+    .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:16px}
+    .stat{padding:14px;border-radius:12px;background:#f5f8fc;border:1px solid #e1e8f0}
+    .stat strong{display:block;font-size:24px;color:#174b8b;margin-top:4px}
+    .row{display:flex;flex-wrap:wrap;gap:10px;align-items:flex-end}
+    label{display:block;font-weight:600;font-size:13px}
+    input,select{padding:9px 10px;border:1px solid #b8c4d1;border-radius:8px;font:inherit;margin-top:5px}
+    button,a.btn{display:inline-block;padding:9px 15px;border:0;border-radius:8px;background:#1769aa;color:#fff;text-decoration:none;font:inherit;cursor:pointer}
+    .btn-secondary{background:#60758b}
+    .btn-success{background:#1b7a46}
+    .btn-danger{background:#b42318}
+    .btn-sm{padding:6px 10px;font-size:13px}
+    .error,.success{padding:12px;border-radius:8px;margin-top:12px}
+    .error{background:#ffe7e7;color:#8b1d1d}
+    .success{background:#e0f5e8;color:#145c32}
+    table{width:100%;border-collapse:collapse;font-size:14px;margin-top:12px}
+    th,td{padding:10px;border-bottom:1px solid #e1e8f0;text-align:left}
+    th{background:#f5f8fc;color:#174b8b}
+    .badge{display:inline-block;padding:4px 10px;border-radius:999px;font-size:12px;font-weight:600}
+    .pending,.entered{background:#fff3cd;color:#856404}
+    .active,.exited{background:#d4edda;color:#155724}
+    .cancelled{background:#f8d7da;color:#721c24}
+    .suspended{background:#e2e8f0;color:#334155}
+    .muted{color:#64748b;font-size:13px}
+    @media(max-width:760px){.stats{grid-template-columns:repeat(2,1fr)}}
+  </style>
+</head>
+<body>
+  <div class="container">
+    <section class="card">
+      <div class="header">
+        <div>
+          <h1>Quản lý đăng ký &amp; bãi gửi xe</h1>
+          <p class="muted" style="margin:0">Người phụ trách: <strong><%= user.name %></strong></p>
+        </div>
+        <a class="btn btn-secondary" href="/toquan/dashboard">Quay lại Dashboard</a>
+      </div>
+
+      <div class="stats">
+        <div class="stat"><span class="muted">Chờ duyệt</span><strong><%= pendingCount %></strong></div>
+        <div class="stat"><span class="muted">Đang hoạt động</span><strong><%= activeCount %></strong></div>
+        <div class="stat"><span class="muted">Tạm ngưng</span><strong><%= suspendedCount %></strong></div>
+        <div class="stat"><span class="muted">Đã từ chối / hủy</span><strong><%= cancelledCount %></strong></div>
+      </div>
+
+      <div id="adminMessage"></div>
+    </section>
+
+    <section class="card">
+      <h2>Ghi nhận xe vào / xe ra</h2>
+      <div class="row">
+        <label>Biển số xe
+          <input id="logLicensePlate" placeholder="29A-12345">
+        </label>
+        <label>Ghi chú
+          <input id="logNotes" placeholder="Cổng B1...">
+        </label>
+        <button type="button" class="btn-success" onclick="recordVehicle('entry')">Ghi nhận xe vào</button>
+        <button type="button" onclick="recordVehicle('exit')">Ghi nhận xe ra</button>
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="header">
+        <h2 style="margin:0">Danh sách đăng ký xe (<%= registrations.length %>)</h2>
+        <form method="get" action="/admin/parking/registrations" class="row">
+          <select name="status">
+            <option value="">Tất cả trạng thái</option>
+            <option value="pending" <%= currentFilter.status === 'pending' ? 'selected' : '' %>>Chờ duyệt</option>
+            <option value="active" <%= currentFilter.status === 'active' ? 'selected' : '' %>>Đang hoạt động</option>
+            <option value="cancelled" <%= currentFilter.status === 'cancelled' ? 'selected' : '' %>>Từ chối/Hủy</option>
+            <option value="suspended" <%= currentFilter.status === 'suspended' ? 'selected' : '' %>>Tạm ngưng</option>
+          </select>
+          <select name="vehicleType">
+            <option value="">Tất cả loại xe</option>
+            <option value="motorbike" <%= currentFilter.vehicleType === 'motorbike' ? 'selected' : '' %>>Xe máy</option>
+            <option value="car" <%= currentFilter.vehicleType === 'car' ? 'selected' : '' %>>Ô tô</option>
+            <option value="bicycle" <%= currentFilter.vehicleType === 'bicycle' ? 'selected' : '' %>>Xe đạp</option>
+          </select>
+          <button type="submit" class="btn-secondary">Lọc</button>
+        </form>
+      </div>
+
+      <% if (!registrations.length) { %>
+        <p class="muted" style="margin-top:14px">Không có đơn đăng ký nào phù hợp bộ lọc.</p>
+      <% } else { %>
+        <table>
+          <thead>
+            <tr>
+              <th>Biển số</th>
+              <th>Cư dân / Căn hộ</th>
+              <th>Loại &amp; Thông tin xe</th>
+              <th>Vị trí / Mã thẻ</th>
+              <th>Trạng thái</th>
+              <th>Thao tác</th>
+            </tr>
+          </thead>
+          <tbody>
+            <% registrations.forEach(function(r) { %>
+              <tr>
+                <td><strong><%= r.licensePlate %></strong></td>
+                <td><%= r.residentName %><br><span class="muted"><%= r.apartment %></span></td>
+                <td><%= r.vehicleType === 'car' ? 'Ô tô' : r.vehicleType === 'motorbike' ? 'Xe máy' : 'Xe đạp' %> · <%= r.vehicleBrand %> <%= r.vehicleModel %> (<%= r.vehicleColor %>)</td>
+                <td><%= r.parkingSpot %><br><span class="muted">Thẻ: <%= r.cardNumber || 'Chưa cấp' %></span></td>
+                <td><span class="badge <%= r.status %>"><%= r.status === 'active' ? 'Đang hoạt động' : r.status === 'pending' ? 'Chờ duyệt' : r.status === 'cancelled' ? 'Từ chối/Hủy' : 'Tạm ngưng' %></span></td>
+                <td>
+                  <% if (r.status === 'pending') { %>
+                    <button type="button" class="btn-success btn-sm" onclick="approveVehicle('<%= r._id %>')">Duyệt &amp; Cấp thẻ</button>
+                    <button type="button" class="btn-danger btn-sm" onclick="rejectVehicle('<%= r._id %>')">Từ chối</button>
+                  <% } else { %>
+                    <span class="muted"><%= r.approvedBy ? ('Xử lý bởi ' + r.approvedBy) : '-' %></span>
+                  <% } %>
+                </td>
+              </tr>
+            <% }) %>
+          </tbody>
+        </table>
+      <% } %>
+    </section>
+
+    <section class="card">
+      <h2>Nhật ký xe ra vào gần đây (<%= vehicleLogs.length %>)</h2>
+      <% if (!vehicleLogs.length) { %>
+        <p class="muted">Chưa có lượt xe vào/ra nào.</p>
+      <% } else { %>
+        <table>
+          <thead>
+            <tr>
+              <th>Biển số</th>
+              <th>Căn hộ</th>
+              <th>Giờ vào</th>
+              <th>Giờ ra</th>
+              <th>Trạng thái</th>
+              <th>Nhân sự / Ghi chú</th>
+            </tr>
+          </thead>
+          <tbody>
+            <% vehicleLogs.forEach(function(log) { %>
+              <tr>
+                <td><strong><%= log.licensePlate %></strong></td>
+                <td><%= log.apartment %></td>
+                <td><%= new Date(log.entryTime).toLocaleString('vi-VN') %></td>
+                <td><%= log.exitTime ? new Date(log.exitTime).toLocaleString('vi-VN') : '-' %></td>
+                <td><span class="badge <%= log.status %>"><%= log.status === 'entered' ? 'Đang trong bãi' : 'Đã ra' %></span></td>
+                <td><%= log.entryStaff %><% if (log.exitStaff) { %> / <%= log.exitStaff %><% } %><% if (log.notes) { %><br><span class="muted"><%= log.notes %></span><% } %></td>
+              </tr>
+            <% }) %>
+          </tbody>
+        </table>
+      <% } %>
+    </section>
+  </div>
+
+  <script>
+    function showAdminMessage(text, isError) {
+      const box = document.getElementById("adminMessage");
+      box.className = isError ? "error" : "success";
+      box.textContent = text;
+    }
+
+    async function approveVehicle(id) {
+      const cardNumber = prompt("Nhập mã thẻ gửi xe (để trống để tự động sinh mã BM...):", "");
+      if (cardNumber === null) return;
+      const res = await fetch("/admin/parking/approve/" + id, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ cardNumber: cardNumber.trim() })
+      });
+      const data = await res.json();
+      if (!res.ok || !data.success) {
+        showAdminMessage(data.error || "Không thể duyệt đăng ký xe", true);
+        return;
+      }
+      showAdminMessage(data.message, false);
+      setTimeout(() => location.reload(), 600);
+    }
+
+    async function rejectVehicle(id) {
+      const reason = prompt("Nhập lý do từ chối đăng ký xe:", "Thiếu giấy tờ hợp lệ");
+      if (reason === null) return;
+      const res = await fetch("/admin/parking/reject/" + id, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ reason: reason.trim() })
+      });
+      const data = await res.json();
+      if (!res.ok || !data.success) {
+        showAdminMessage(data.error || "Không thể từ chối đăng ký xe", true);
+        return;
+      }
+      showAdminMessage(data.message, false);
+      setTimeout(() => location.reload(), 600);
+    }
+
+    async function recordVehicle(action) {
+      const licensePlate = document.getElementById("logLicensePlate").value.trim();
+      const notes = document.getElementById("logNotes").value.trim();
+      const endpoint = action === "entry" ? "/admin/parking/vehicle-entry" : "/admin/parking/vehicle-exit";
+      const res = await fetch(endpoint, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ licensePlate, notes })
+      });
+      const data = await res.json();
+      if (!res.ok || !data.success) {
+        showAdminMessage(data.error || "Không thể ghi nhận lượt xe", true);
+        return;
+      }
+      showAdminMessage(data.message, false);
+      setTimeout(() => location.reload(), 600);
+    }
+  </script>
+</body>
+</html>

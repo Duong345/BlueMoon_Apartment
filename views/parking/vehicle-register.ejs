@@ -1,0 +1,232 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Đăng ký &amp; phí gửi xe | BlueMoon Apartment</title>
+  <style>
+    *{box-sizing:border-box}
+    body{margin:0;padding:24px;background:#eef3f8;font-family:Arial,sans-serif;color:#17223b}
+    .container{max-width:1040px;margin:0 auto;display:grid;gap:20px}
+    .card{padding:24px;background:#fff;border-radius:16px;box-shadow:0 12px 35px #17345c1c}
+    .header{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px}
+    h1,h2{margin:0 0 14px;color:#174b8b}
+    .grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px 16px}
+    label{display:block;font-weight:600;font-size:14px}
+    input,select{width:100%;margin-top:6px;padding:10px;border:1px solid #b8c4d1;border-radius:8px;font:inherit}
+    button,a.btn{display:inline-block;padding:10px 16px;border:0;border-radius:8px;background:#1769aa;color:#fff;text-decoration:none;font:inherit;cursor:pointer}
+    .btn-secondary{background:#60758b}
+    .btn-success{background:#1b7a46}
+    .btn-sm{padding:6px 12px;font-size:13px}
+    .error,.success{padding:12px;border-radius:8px;margin-bottom:14px}
+    .error{background:#ffe7e7;color:#8b1d1d}
+    .success{background:#e0f5e8;color:#145c32}
+    table{width:100%;border-collapse:collapse;font-size:14px}
+    th,td{padding:10px;border-bottom:1px solid #e1e8f0;text-align:left}
+    th{background:#f5f8fc;color:#174b8b}
+    .badge{display:inline-block;padding:4px 10px;border-radius:999px;font-size:12px;font-weight:600}
+    .pending,.unpaid{background:#fff3cd;color:#856404}
+    .active,.paid{background:#d4edda;color:#155724}
+    .cancelled,.overdue{background:#f8d7da;color:#721c24}
+    .suspended{background:#e2e8f0;color:#334155}
+    .notif-item{padding:12px;border:1px solid #e1e8f0;border-radius:10px;margin-bottom:10px;display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
+    .notif-unread{background:#f0f7ff;border-color:#93c5fd}
+    .muted{color:#64748b;font-size:13px}
+    @media(max-width:720px){.grid{grid-template-columns:1fr}}
+  </style>
+</head>
+<body>
+  <div class="container">
+    <section class="card">
+      <div class="header">
+        <div>
+          <h1>Đăng ký gửi xe cư dân</h1>
+          <p class="muted" style="margin:0">Cư dân: <strong><%= user.name %></strong><% if (apartment) { %> · Căn hộ: <strong><%= apartment %></strong><% } %></p>
+        </div>
+        <a class="btn btn-secondary" href="/cudan/dashboard">Quay lại Dashboard</a>
+      </div>
+
+      <% if (success) { %><p class="success" style="margin-top:14px"><%= success %></p><% } %>
+      <% if (errors.length) { %>
+        <ul class="error" style="margin-top:14px">
+          <% errors.forEach(function(err) { %><li><%= err %></li><% }) %>
+        </ul>
+      <% } %>
+      <div id="actionMessage"></div>
+
+      <form method="post" action="/cudan/parking/register" style="margin-top:16px">
+        <div class="grid">
+          <label>Mã căn hộ
+            <input name="apartment" value="<%= formData.apartment || apartment || '' %>" required placeholder="A0101" maxlength="20">
+          </label>
+          <label>Loại phương tiện
+            <select name="vehicleType" required>
+              <option value="">-- Chọn loại xe --</option>
+              <option value="motorbike" <%= formData.vehicleType === 'motorbike' ? 'selected' : '' %>>Xe máy (150.000đ/tháng)</option>
+              <option value="car" <%= formData.vehicleType === 'car' ? 'selected' : '' %>>Ô tô (500.000đ/tháng)</option>
+              <option value="bicycle" <%= formData.vehicleType === 'bicycle' ? 'selected' : '' %>>Xe đạp (50.000đ/tháng)</option>
+            </select>
+          </label>
+          <label>Biển số xe
+            <input name="licensePlate" value="<%= formData.licensePlate || '' %>" required placeholder="29A-12345" maxlength="20">
+          </label>
+          <label>Hãng xe
+            <input name="vehicleBrand" value="<%= formData.vehicleBrand || '' %>" required placeholder="Honda / Toyota" maxlength="60">
+          </label>
+          <label>Dòng xe (không bắt buộc)
+            <input name="vehicleModel" value="<%= formData.vehicleModel || '' %>" placeholder="Vision / Vios" maxlength="60">
+          </label>
+          <label>Màu xe
+            <input name="vehicleColor" value="<%= formData.vehicleColor || '' %>" required placeholder="Đỏ / Trắng" maxlength="40">
+          </label>
+          <label>Vị trí đỗ đề xuất
+            <input name="parkingSpot" value="<%= formData.parkingSpot || '' %>" required placeholder="B1-MOTOR-01" maxlength="30">
+          </label>
+          <label>Ghi chú
+            <input name="notes" value="<%= formData.notes || '' %>" placeholder="Ghi chú thêm (nếu có)" maxlength="200">
+          </label>
+        </div>
+        <div style="margin-top:16px">
+          <button type="submit">Gửi đăng ký xe</button>
+        </div>
+      </form>
+    </section>
+
+    <section class="card">
+      <h2>Danh sách xe đã đăng ký (<%= vehicles.length %>)</h2>
+      <% if (!vehicles.length) { %>
+        <p class="muted">Bạn chưa đăng ký phương tiện nào.</p>
+      <% } else { %>
+        <table>
+          <thead>
+            <tr>
+              <th>Biển số</th>
+              <th>Loại xe</th>
+              <th>Hãng / Màu</th>
+              <th>Vị trí đỗ</th>
+              <th>Mã thẻ</th>
+              <th>Trạng thái</th>
+              <th>Ghi chú</th>
+            </tr>
+          </thead>
+          <tbody>
+            <% vehicles.forEach(function(v) { %>
+              <tr>
+                <td><strong><%= v.licensePlate %></strong></td>
+                <td><%= v.vehicleType === 'car' ? 'Ô tô' : v.vehicleType === 'motorbike' ? 'Xe máy' : 'Xe đạp' %></td>
+                <td><%= v.vehicleBrand %> <%= v.vehicleModel %> - <%= v.vehicleColor %></td>
+                <td><%= v.parkingSpot %></td>
+                <td><%= v.cardNumber || 'Chưa cấp' %></td>
+                <td><span class="badge <%= v.status %>"><%= v.status === 'active' ? 'Đang hoạt động' : v.status === 'pending' ? 'Chờ duyệt' : v.status === 'cancelled' ? 'Từ chối/Hủy' : 'Tạm ngưng' %></span></td>
+                <td><%= v.notes || '-' %></td>
+              </tr>
+            <% }) %>
+          </tbody>
+        </table>
+      <% } %>
+    </section>
+
+    <section class="card">
+      <h2>Phí gửi xe (<%= fees.length %>)</h2>
+      <% if (!fees.length) { %>
+        <p class="muted">Chưa có khoản phí gửi xe nào.</p>
+      <% } else { %>
+        <table>
+          <thead>
+            <tr>
+              <th>Biển số</th>
+              <th>Số tiền</th>
+              <th>Hạn nộp</th>
+              <th>Trạng thái</th>
+              <th>Thao tác</th>
+            </tr>
+          </thead>
+          <tbody>
+            <% fees.forEach(function(fee) { %>
+              <tr>
+                <td><strong><%= fee.licensePlate %></strong></td>
+                <td><%= Number(fee.feeAmount).toLocaleString('vi-VN') %> VNĐ</td>
+                <td><%= new Date(fee.dueDate).toLocaleDateString('vi-VN') %></td>
+                <td><span class="badge <%= fee.status %>"><%= fee.status === 'paid' ? 'Đã thanh toán' : fee.status === 'overdue' ? 'Quá hạn' : 'Chưa thanh toán' %></span></td>
+                <td>
+                  <% if (fee.status !== 'paid') { %>
+                    <select id="method-<%= fee._id %>" style="width:auto;margin:0 6px 0 0;padding:6px">
+                      <option value="bank">Chuyển khoản</option>
+                      <option value="qr">QR</option>
+                      <option value="cash">Tiền mặt</option>
+                    </select>
+                    <button type="button" class="btn-success btn-sm" onclick="payFee('<%= fee._id %>')">Thanh toán</button>
+                  <% } else { %>
+                    <span class="muted">Đã nộp <%= fee.paidDate ? new Date(fee.paidDate).toLocaleDateString('vi-VN') : '' %></span>
+                  <% } %>
+                </td>
+              </tr>
+            <% }) %>
+          </tbody>
+        </table>
+      <% } %>
+    </section>
+
+    <section class="card">
+      <div class="header">
+        <h2 style="margin:0">Thông báo gửi xe (<%= notifications.length %>)</h2>
+        <% if (notifications.some(function(n){ return !n.isRead; })) { %>
+          <button type="button" class="btn-secondary btn-sm" onclick="markRead(null, true)">Đánh dấu đã đọc tất cả</button>
+        <% } %>
+      </div>
+      <div style="margin-top:14px">
+        <% if (!notifications.length) { %>
+          <p class="muted">Chưa có thông báo nào.</p>
+        <% } else { %>
+          <% notifications.forEach(function(n) { %>
+            <div class="notif-item <%= n.isRead ? '' : 'notif-unread' %>">
+              <div>
+                <strong><%= n.title %></strong>
+                <p style="margin:6px 0"><%= n.message %></p>
+                <span class="muted"><%= new Date(n.createdAt).toLocaleString('vi-VN') %></span>
+              </div>
+              <% if (!n.isRead) { %>
+                <button type="button" class="btn-sm" onclick="markRead('<%= n._id %>', false)">Đã đọc</button>
+              <% } %>
+            </div>
+          <% }) %>
+        <% } %>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    function showMessage(text, isError) {
+      const box = document.getElementById("actionMessage");
+      box.className = isError ? "error" : "success";
+      box.textContent = text;
+    }
+
+    async function payFee(feeId) {
+      const methodEl = document.getElementById("method-" + feeId);
+      const paymentMethod = methodEl ? methodEl.value : "bank";
+      const res = await fetch("/cudan/parking/pay-fee", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ feeId, paymentMethod })
+      });
+      const data = await res.json();
+      if (!res.ok || !data.success) {
+        showMessage(data.error || "Không thể thanh toán phí gửi xe", true);
+        return;
+      }
+      showMessage(data.message, false);
+      setTimeout(() => location.reload(), 600);
+    }
+
+    async function markRead(notificationId, markAll) {
+      const res = await fetch("/api/cudan/parking-notifications/mark-read", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ notificationId, markAll })
+      });
+      if (res.ok) location.reload();
+    }
+  </script>
+</body>
+</html>

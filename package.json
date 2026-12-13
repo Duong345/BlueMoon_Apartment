@@ -16,6 +16,7 @@
     "test:ho-khau": "jest tests/routes/ho-khau.test.js",
     "test:profile": "jest tests/routes/profile.test.js",
     "test:stats": "jest tests/routes/stats.test.js",
+    "test:parking": "jest tests/routes/parking.test.js",
     "test:utils": "jest tests/utils/test-utils.test.js",
     "test:setup": "node tests/setup-test-db.js"
   },

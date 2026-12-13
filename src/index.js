@@ -6089,6 +6089,9 @@ function numberToWords(num) {
     
     return result.trim();
 }
+const { registerParkingRoutes } = require('./parking');
+registerParkingRoutes(app, { ensureAuthenticated, ensureCuDan, ensureToQuan });
+
 module.exports = app;
 
 // Start the server

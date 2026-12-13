@@ -954,9 +954,137 @@ async function createSampleData() {
     }
 }
 
+const VEHICLE_TYPES = ['motorbike', 'car', 'bicycle'];
+const PARKING_FEE_RATES = Object.freeze({
+    bicycle: 50000,
+    motorbike: 150000,
+    car: 500000
+});
+
+// Vehicle Registration Schema (Đăng ký xe)
+const VehicleRegistrationSchema = new mongoose.Schema({
+    resident: { type: String, required: true, trim: true },
+    residentName: { type: String, required: true, trim: true },
+    apartment: { type: String, required: true, trim: true, uppercase: true },
+    vehicleType: { type: String, enum: VEHICLE_TYPES, required: true },
+    licensePlate: { type: String, required: true, unique: true, trim: true, uppercase: true },
+    vehicleBrand: { type: String, required: true, trim: true },
+    vehicleModel: { type: String, default: '', trim: true },
+    vehicleColor: { type: String, required: true, trim: true },
+    parkingSpot: { type: String, required: true, trim: true, uppercase: true },
+    registrationDate: { type: Date, default: Date.now },
+    status: {
+        type: String,
+        enum: ['pending', 'active', 'suspended', 'cancelled'],
+        default: 'pending'
+    },
+    cardNumber: { type: String, unique: true, sparse: true, trim: true, uppercase: true },
+    notes: { type: String, default: '', trim: true },
+    approvedBy: { type: String, default: '', trim: true },
+    approvedAt: { type: Date, default: null }
+}, { timestamps: true });
+
+// Parking Fee Schema (Phí gửi xe)
+const ParkingFeeSchema = new mongoose.Schema({
+    vehicleRegistration: {
+        type: mongoose.Schema.Types.ObjectId,
+        ref: 'vehicleregistrations',
+        required: true
+    },
+    resident: { type: String, required: true, trim: true },
+    residentName: { type: String, required: true, trim: true },
+    apartment: { type: String, required: true, trim: true, uppercase: true },
+    licensePlate: { type: String, required: true, trim: true, uppercase: true },
+    vehicleType: { type: String, enum: VEHICLE_TYPES, required: true },
+    feeAmount: { type: Number, required: true, min: 0 },
+    feeType: { type: String, enum: ['monthly', 'yearly'], default: 'monthly' },
+    fromDate: { type: Date, required: true },
+    toDate: { type: Date, required: true },
+    dueDate: { type: Date, required: true },
+    status: { type: String, enum: ['unpaid', 'paid', 'overdue'], default: 'unpaid' },
+    paidDate: { type: Date, default: null },
+    paymentMethod: { type: String, enum: ['cash', 'bank', 'qr'] },
+    paidBy: { type: String, default: '', trim: true },
+    notes: { type: String, default: '', trim: true }
+}, { timestamps: true });
+
+// Vehicle Entry/Exit Log Schema (Lịch sử ra vào)
+const VehicleLogSchema = new mongoose.Schema({
+    vehicleRegistration: {
+        type: mongoose.Schema.Types.ObjectId,
+        ref: 'vehicleregistrations',
+        required: true
+    },
+    licensePlate: { type: String, required: true, trim: true, uppercase: true },
+    vehicleType: { type: String, enum: VEHICLE_TYPES, required: true },
+    apartment: { type: String, required: true, trim: true, uppercase: true },
+    entryTime: { type: Date, required: true, default: Date.now },
+    exitTime: { type: Date, default: null },
+    entryStaff: { type: String, required: true, trim: true },
+    exitStaff: { type: String, default: '', trim: true },
+    status: { type: String, enum: ['entered', 'exited'], default: 'entered' },
+    notes: { type: String, default: '', trim: true },
+    cameraFootage: { type: String, default: '', trim: true }
+}, { timestamps: true });
+
+// Parking Incident Schema (Sự cố bãi xe)
+const ParkingIncidentSchema = new mongoose.Schema({
+    incidentType: {
+        type: String,
+        enum: ['damage', 'theft', 'violation', 'accident', 'other'],
+        required: true
+    },
+    title: { type: String, required: true, trim: true },
+    description: { type: String, required: true, trim: true },
+    involvedVehicles: [{
+        vehicleRegistration: { type: mongoose.Schema.Types.ObjectId, ref: 'vehicleregistrations' },
+        licensePlate: { type: String, trim: true, uppercase: true },
+        apartment: { type: String, trim: true, uppercase: true }
+    }],
+    location: { type: String, required: true, trim: true },
+    incidentDate: { type: Date, default: Date.now },
+    reportedBy: { type: String, required: true, trim: true },
+    status: {
+        type: String,
+        enum: ['pending', 'investigating', 'resolved', 'closed'],
+        default: 'pending'
+    },
+    evidence: [{ type: String, description: String }],
+    resolution: { type: String, default: '', trim: true },
+    fineAmount: { type: Number, default: 0, min: 0 },
+    resolvedBy: { type: String, default: '', trim: true },
+    resolvedAt: { type: Date, default: null },
+    notes: { type: String, default: '', trim: true }
+}, { timestamps: true });
+
+// Parking Notification Schema (Thông báo về xe)
+const ParkingNotificationSchema = new mongoose.Schema({
+    recipient: { type: String, required: true, trim: true },
+    recipientName: { type: String, required: true, trim: true },
+    apartment: { type: String, default: '', trim: true, uppercase: true },
+    title: { type: String, required: true, trim: true },
+    message: { type: String, required: true, trim: true },
+    type: {
+        type: String,
+        enum: ['fee_due', 'registration_approved', 'registration_rejected', 'incident', 'general'],
+        required: true
+    },
+    relatedVehicle: { type: mongoose.Schema.Types.ObjectId, ref: 'vehicleregistrations', default: null },
+    isRead: { type: Boolean, default: false },
+    readAt: { type: Date, default: null }
+}, { timestamps: true });
+
+const VehicleRegistrationCollection = mongoose.models.vehicleregistrations || mongoose.model("vehicleregistrations", VehicleRegistrationSchema);
+const ParkingFeeCollection = mongoose.models.parkingfees || mongoose.model("parkingfees", ParkingFeeSchema);
+const VehicleLogCollection = mongoose.models.vehiclelogs || mongoose.model("vehiclelogs", VehicleLogSchema);
+const ParkingIncidentCollection = mongoose.models.parkingincidents || mongoose.model("parkingincidents", ParkingIncidentSchema);
+const ParkingNotificationCollection = mongoose.models.parkingnotifications || mongoose.model("parkingnotifications", ParkingNotificationSchema);
+
 // Export models for use in other files
 module.exports = {
     connectDatabase,
+    VEHICLE_TYPES,
+    PARKING_FEE_RATES,
     UserCollection, 
     ApartmentCollection, 
     ResidentCollection, 
@@ -971,5 +1099,10 @@ module.exports = {
     TamVangCollection,
     BienDoiNhanKhauCollection,
     FeedbackCollection,
-    MaintenanceStaffCollection
+    MaintenanceStaffCollection,
+    VehicleRegistrationCollection,
+    ParkingFeeCollection,
+    VehicleLogCollection,
+    ParkingIncidentCollection,
+    ParkingNotificationCollection
 };
