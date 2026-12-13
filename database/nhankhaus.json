@@ -1,0 +1,5102 @@
+[
+  {
+    "_id": {
+      "$oid": "000000000000000000200000"
+    },
+    "hoTen": "Nguyễn Văn An 1",
+    "ngaySinh": {
+      "$date": "1980-01-01T00:00:00.000Z"
+    },
+    "gioiTinh": "Nam",
+    "hoKhau": {
+      "$oid": "000000000000000000100001"
+    },
+    "quanHeVoiChuHo": "Chủ hộ",
+    "ngayDangKyThuongTru": {
+      "$date": "2023-01-01T00:00:00.000Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "000000000000000000200005"
+    },
+    "hoTen": "Trần Văn Bình 2",
+    "ngaySinh": {
+      "$date": "1980-01-01T00:00:00.000Z"
+    },
+    "gioiTinh": "Nam",
+    "hoKhau": {
+      "$oid": "000000000000000000100002"
+    },
+    "quanHeVoiChuHo": "Chủ hộ",
+    "ngayDangKyThuongTru": {
+      "$date": "2023-01-01T00:00:00.000Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "000000000000000000200006"
+    },
+    "hoTen": "Trần Thành viên 2-1",
+    "ngaySinh": {
+      "$date": "2000-01-01T00:00:00.000Z"
+    },
+    "gioiTinh": "Nữ",
+    "hoKhau": {
+      "$oid": "000000000000000000100002"
+    },
+    "quanHeVoiChuHo": "Thành viên gia đình",
+    "ngayDangKyThuongTru": {
+      "$date": "2023-01-01T00:00:00.000Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "00000000000000000020000a"
+    },
+    "hoTen": "Lê Văn Chi 3",
+    "ngaySinh": {
+      "$date": "1980-01-01T00:00:00.000Z"
+    },
+    "gioiTinh": "Nam",
+    "hoKhau": {
+      "$oid": "000000000000000000100003"
+    },
+    "quanHeVoiChuHo": "Chủ hộ",
+    "ngayDangKyThuongTru": {
+      "$date": "2023-01-01T00:00:00.000Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "00000000000000000020000b"
+    },
+    "hoTen": "Lê Thành viên 3-1",
+    "ngaySinh": {
+      "$date": "2000-01-01T00:00:00.000Z"
+    },
+    "gioiTinh": "Nữ",
+    "hoKhau": {
+      "$oid": "000000000000000000100003"
+    },
+    "quanHeVoiChuHo": "Thành viên gia đình",
+    "ngayDangKyThuongTru": {
+      "$date": "2023-01-01T00:00:00.000Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "00000000000000000020000c"
+    },
+    "hoTen": "Lê Thành viên 3-2",
+    "ngaySinh": {
+      "$date": "2000-01-01T00:00:00.000Z"
+    },
+    "gioiTinh": "Nam",
+    "hoKhau": {
+      "$oid": "000000000000000000100003"
+    },
+    "quanHeVoiChuHo": "Thành viên gia đình",
+    "ngayDangKyThuongTru": {
+      "$date": "2023-01-01T00:00:00.000Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "00000000000000000020000f"
+    },
+    "hoTen": "Phạm Văn Dũng 4",
+    "ngaySinh": {
+      "$date": "1980-01-01T00:00:00.000Z"
+    },
+    "gioiTinh": "Nam",
+    "hoKhau": {
+      "$oid": "000000000000000000100004"
+    },
+    "quanHeVoiChuHo": "Chủ hộ",
+    "ngayDangKyThuongTru": {
+      "$date": "2023-01-01T00:00:00.000Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "000000000000000000200010"
+    },
+    "hoTen": "Phạm Thành viên 4-1",
+    "ngaySinh": {
+      "$date": "2000-01-01T00:00:00.000Z"
+    },
+    "gioiTinh": "Nữ",
+    "hoKhau": {
+      "$oid": "000000000000000000100004"
+    },
+    "quanHeVoiChuHo": "Thành viên gia đình",
+    "ngayDangKyThuongTru": {
+      "$date": "2023-01-01T00:00:00.000Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "000000000000000000200011"
+    },
+    "hoTen": "Phạm Thành viên 4-2",
+    "ngaySinh": {
+      "$date": "2000-01-01T00:00:00.000Z"
+    },
+    "gioiTinh": "Nam",
+    "hoKhau": {
+      "$oid": "000000000000000000100004"
+    },
+    "quanHeVoiChuHo": "Thành viên gia đình",
+    "ngayDangKyThuongTru": {
+      "$date": "2023-01-01T00:00:00.000Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "000000000000000000200012"
+    },
+    "hoTen": "Phạm Thành viên 4-3",
+    "ngaySinh": {
+      "$date": "2000-01-01T00:00:00.000Z"
+    },
+    "gioiTinh": "Nữ",
+    "hoKhau": {
+      "$oid": "000000000000000000100004"
+    },
+    "quanHeVoiChuHo": "Thành viên gia đình",
+    "ngayDangKyThuongTru": {
+      "$date": "2023-01-01T00:00:00.000Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "000000000000000000200014"
+    },
+    "hoTen": "Hoàng Văn Giang 5",
+    "ngaySinh": {
+      "$date": "1980-01-01T00:00:00.000Z"
+    },
+    "gioiTinh": "Nam",
+    "hoKhau": {
+      "$oid": "000000000000000000100005"
+    },
+    "quanHeVoiChuHo": "Chủ hộ",
+    "ngayDangKyThuongTru": {
+      "$date": "2023-01-01T00:00:00.000Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "000000000000000000200015"
+    },
+    "hoTen": "Hoàng Thành viên 5-1",
+    "ngaySinh": {
+      "$date": "2000-01-01T00:00:00.000Z"
+    },
+    "gioiTinh": "Nữ",
+    "hoKhau": {
+      "$oid": "000000000000000000100005"
+    },
+    "quanHeVoiChuHo": "Thành viên gia đình",
+    "ngayDangKyThuongTru": {
+      "$date": "2023-01-01T00:00:00.000Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "000000000000000000200016"
+    },
+    "hoTen": "Hoàng Thành viên 5-2",
+    "ngaySinh": {
+      "$date": "2000-01-01T00:00:00.000Z"
+    },
+    "gioiTinh": "Nam",
+    "hoKhau": {
+      "$oid": "000000000000000000100005"
+    },
+    "quanHeVoiChuHo": "Thành viên gia đình",
+    "ngayDangKyThuongTru": {
+      "$date": "2023-01-01T00:00:00.000Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "000000000000000000200017"
+    },
+    "hoTen": "Hoàng Thành viên 5-3",
+    "ngaySinh": {
+      "$date": "2000-01-01T00:00:00.000Z"
+    },
+    "gioiTinh": "Nữ",
+    "hoKhau": {
+      "$oid": "000000000000000000100005"
+    },
+    "quanHeVoiChuHo": "Thành viên gia đình",
+    "ngayDangKyThuongTru": {
+      "$date": "2023-01-01T00:00:00.000Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "000000000000000000200018"
+    },
+    "hoTen": "Hoàng Thành viên 5-4",
+    "ngaySinh": {
+      "$date": "2000-01-01T00:00:00.000Z"
+    },
+    "gioiTinh": "Nam",
+    "hoKhau": {
+      "$oid": "000000000000000000100005"
+    },
+    "quanHeVoiChuHo": "Thành viên gia đình",
+    "ngayDangKyThuongTru": {
+      "$date": "2023-01-01T00:00:00.000Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "000000000000000000200019"
+    },
+    "hoTen": "Nguyễn Văn An 6",
+    "ngaySinh": {
+      "$date": "1980-01-01T00:00:00.000Z"
+    },
+    "gioiTinh": "Nam",
+    "hoKhau": {
+      "$oid": "000000000000000000100006"
+    },
+    "quanHeVoiChuHo": "Chủ hộ",
+    "ngayDangKyThuongTru": {
+      "$date": "2023-01-01T00:00:00.000Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "00000000000000000020001e"
+    },
+    "hoTen": "Trần Văn Bình 7",
+    "ngaySinh": {
+      "$date": "1980-01-01T00:00:00.000Z"
+    },
+    "gioiTinh": "Nam",
+    "hoKhau": {
+      "$oid": "000000000000000000100007"
+    },
+    "quanHeVoiChuHo": "Chủ hộ",
+    "ngayDangKyThuongTru": {
+      "$date": "2023-01-01T00:00:00.000Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "00000000000000000020001f"
+    },
+    "hoTen": "Trần Thành viên 7-1",
+    "ngaySinh": {
+      "$date": "2000-01-01T00:00:00.000Z"
+    },
+    "gioiTinh": "Nữ",
+    "hoKhau": {
+      "$oid": "000000000000000000100007"
+    },
+    "quanHeVoiChuHo": "Thành viên gia đình",
+    "ngayDangKyThuongTru": {
+      "$date": "2023-01-01T00:00:00.000Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "000000000000000000200023"
+    },
+    "hoTen": "Lê Văn Chi 8",
+    "ngaySinh": {
+      "$date": "1980-01-01T00:00:00.000Z"
+    },
+    "gioiTinh": "Nam",
+    "hoKhau": {
+      "$oid": "000000000000000000100008"
+    },
+    "quanHeVoiChuHo": "Chủ hộ",
+    "ngayDangKyThuongTru": {
+      "$date": "2023-01-01T00:00:00.000Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "000000000000000000200024"
+    },
+    "hoTen": "Lê Thành viên 8-1",
+    "ngaySinh": {
+      "$date": "2000-01-01T00:00:00.000Z"
+    },
+    "gioiTinh": "Nữ",
+    "hoKhau": {
+      "$oid": "000000000000000000100008"
+    },
+    "quanHeVoiChuHo": "Thành viên gia đình",
+    "ngayDangKyThuongTru": {
+      "$date": "2023-01-01T00:00:00.000Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "000000000000000000200025"
+    },
+    "hoTen": "Lê Thành viên 8-2",
+    "ngaySinh": {
+      "$date": "2000-01-01T00:00:00.000Z"
+    },
+    "gioiTinh": "Nam",
+    "hoKhau": {
+      "$oid": "000000000000000000100008"
+    },
+    "quanHeVoiChuHo": "Thành viên gia đình",
+    "ngayDangKyThuongTru": {
+      "$date": "2023-01-01T00:00:00.000Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "000000000000000000200028"
+    },
+    "hoTen": "Phạm Văn Dũng 9",
+    "ngaySinh": {
+      "$date": "1980-01-01T00:00:00.000Z"
+    },
+    "gioiTinh": "Nam",
+    "hoKhau": {
+      "$oid": "000000000000000000100009"
+    },
+    "quanHeVoiChuHo": "Chủ hộ",
+    "ngayDangKyThuongTru": {
+      "$date": "2023-01-01T00:00:00.000Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "000000000000000000200029"
+    },
+    "hoTen": "Phạm Thành viên 9-1",
+    "ngaySinh": {
+      "$date": "2000-01-01T00:00:00.000Z"
+    },
+    "gioiTinh": "Nữ",
+    "hoKhau": {
+      "$oid": "000000000000000000100009"
+    },
+    "quanHeVoiChuHo": "Thành viên gia đình",
+    "ngayDangKyThuongTru": {
+      "$date": "2023-01-01T00:00:00.000Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "00000000000000000020002a"
+    },
+    "hoTen": "Phạm Thành viên 9-2",
+    "ngaySinh": {
+      "$date": "2000-01-01T00:00:00.000Z"
+    },
+    "gioiTinh": "Nam",
+    "hoKhau": {
+      "$oid": "000000000000000000100009"
+    },
+    "quanHeVoiChuHo": "Thành viên gia đình",
+    "ngayDangKyThuongTru": {
+      "$date": "2023-01-01T00:00:00.000Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "00000000000000000020002b"
+    },
+    "hoTen": "Phạm Thành viên 9-3",
+    "ngaySinh": {
+      "$date": "2000-01-01T00:00:00.000Z"
+    },
+    "gioiTinh": "Nữ",
+    "hoKhau": {
+      "$oid": "000000000000000000100009"
+    },
+    "quanHeVoiChuHo": "Thành viên gia đình",
+    "ngayDangKyThuongTru": {
+      "$date": "2023-01-01T00:00:00.000Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "00000000000000000020002d"
+    },
+    "hoTen": "Hoàng Văn Giang 10",
+    "ngaySinh": {
+      "$date": "1980-01-01T00:00:00.000Z"
+    },
+    "gioiTinh": "Nam",
+    "hoKhau": {
+      "$oid": "00000000000000000010000a"
+    },
+    "quanHeVoiChuHo": "Chủ hộ",
+    "ngayDangKyThuongTru": {
+      "$date": "2023-01-01T00:00:00.000Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "00000000000000000020002e"
+    },
+    "hoTen": "Hoàng Thành viên 10-1",
+    "ngaySinh": {
+      "$date": "2000-01-01T00:00:00.000Z"
+    },
+    "gioiTinh": "Nữ",
+    "hoKhau": {
+      "$oid": "00000000000000000010000a"
+    },
+    "quanHeVoiChuHo": "Thành viên gia đình",
+    "ngayDangKyThuongTru": {
+      "$date": "2023-01-01T00:00:00.000Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "00000000000000000020002f"
+    },
+    "hoTen": "Hoàng Thành viên 10-2",
+    "ngaySinh": {
+      "$date": "2000-01-01T00:00:00.000Z"
+    },
+    "gioiTinh": "Nam",
+    "hoKhau": {
+      "$oid": "00000000000000000010000a"
+    },
+    "quanHeVoiChuHo": "Thành viên gia đình",
+    "ngayDangKyThuongTru": {
+      "$date": "2023-01-01T00:00:00.000Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "000000000000000000200030"
+    },
+    "hoTen": "Hoàng Thành viên 10-3",
+    "ngaySinh": {
+      "$date": "2000-01-01T00:00:00.000Z"
+    },
+    "gioiTinh": "Nữ",
+    "hoKhau": {
+      "$oid": "00000000000000000010000a"
+    },
+    "quanHeVoiChuHo": "Thành viên gia đình",
+    "ngayDangKyThuongTru": {
+      "$date": "2023-01-01T00:00:00.000Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "000000000000000000200031"
+    },
+    "hoTen": "Hoàng Thành viên 10-4",
+    "ngaySinh": {
+      "$date": "2000-01-01T00:00:00.000Z"
+    },
+    "gioiTinh": "Nam",
+    "hoKhau": {
+      "$oid": "00000000000000000010000a"
+    },
+    "quanHeVoiChuHo": "Thành viên gia đình",
+    "ngayDangKyThuongTru": {
+      "$date": "2023-01-01T00:00:00.000Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "000000000000000000200032"
+    },
+    "hoTen": "Nguyễn Văn An 11",
+    "ngaySinh": {
+      "$date": "1980-01-01T00:00:00.000Z"
+    },
+    "gioiTinh": "Nam",
+    "hoKhau": {
+      "$oid": "00000000000000000010000b"
+    },
+    "quanHeVoiChuHo": "Chủ hộ",
+    "ngayDangKyThuongTru": {
+      "$date": "2023-01-01T00:00:00.000Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "000000000000000000200037"
+    },
+    "hoTen": "Trần Văn Bình 12",
+    "ngaySinh": {
+      "$date": "1980-01-01T00:00:00.000Z"
+    },
+    "gioiTinh": "Nam",
+    "hoKhau": {
+      "$oid": "00000000000000000010000c"
+    },
+    "quanHeVoiChuHo": "Chủ hộ",
+    "ngayDangKyThuongTru": {
+      "$date": "2023-01-01T00:00:00.000Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "000000000000000000200038"
+    },
+    "hoTen": "Trần Thành viên 12-1",
+    "ngaySinh": {
+      "$date": "2000-01-01T00:00:00.000Z"
+    },
+    "gioiTinh": "Nữ",
+    "hoKhau": {
+      "$oid": "00000000000000000010000c"
+    },
+    "quanHeVoiChuHo": "Thành viên gia đình",
+    "ngayDangKyThuongTru": {
+      "$date": "2023-01-01T00:00:00.000Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "00000000000000000020003c"
+    },
+    "hoTen": "Lê Văn Chi 13",
+    "ngaySinh": {
+      "$date": "1980-01-01T00:00:00.000Z"
+    },
+    "gioiTinh": "Nam",
+    "hoKhau": {
+      "$oid": "00000000000000000010000d"
+    },
+    "quanHeVoiChuHo": "Chủ hộ",
+    "ngayDangKyThuongTru": {
+      "$date": "2023-01-01T00:00:00.000Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "00000000000000000020003d"
+    },
+    "hoTen": "Lê Thành viên 13-1",
+    "ngaySinh": {
+      "$date": "2000-01-01T00:00:00.000Z"
+    },
+    "gioiTinh": "Nữ",
+    "hoKhau": {
+      "$oid": "00000000000000000010000d"
+    },
+    "quanHeVoiChuHo": "Thành viên gia đình",
+    "ngayDangKyThuongTru": {
+      "$date": "2023-01-01T00:00:00.000Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "00000000000000000020003e"
+    },
+    "hoTen": "Lê Thành viên 13-2",
+    "ngaySinh": {
+      "$date": "2000-01-01T00:00:00.000Z"
+    },
+    "gioiTinh": "Nam",
+    "hoKhau": {
+      "$oid": "00000000000000000010000d"
+    },
+    "quanHeVoiChuHo": "Thành viên gia đình",
+    "ngayDangKyThuongTru": {
+      "$date": "2023-01-01T00:00:00.000Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "000000000000000000200041"
+    },
+    "hoTen": "Phạm Văn Dũng 14",
+    "ngaySinh": {
+      "$date": "1980-01-01T00:00:00.000Z"
+    },
+    "gioiTinh": "Nam",
+    "hoKhau": {
+      "$oid": "00000000000000000010000e"
+    },
+    "quanHeVoiChuHo": "Chủ hộ",
+    "ngayDangKyThuongTru": {
+      "$date": "2023-01-01T00:00:00.000Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "000000000000000000200042"
+    },
+    "hoTen": "Phạm Thành viên 14-1",
+    "ngaySinh": {
+      "$date": "2000-01-01T00:00:00.000Z"
+    },
+    "gioiTinh": "Nữ",
+    "hoKhau": {
+      "$oid": "00000000000000000010000e"
+    },
+    "quanHeVoiChuHo": "Thành viên gia đình",
+    "ngayDangKyThuongTru": {
+      "$date": "2023-01-01T00:00:00.000Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "000000000000000000200043"
+    },
+    "hoTen": "Phạm Thành viên 14-2",
+    "ngaySinh": {
+      "$date": "2000-01-01T00:00:00.000Z"
+    },
+    "gioiTinh": "Nam",
+    "hoKhau": {
+      "$oid": "00000000000000000010000e"
+    },
+    "quanHeVoiChuHo": "Thành viên gia đình",
+    "ngayDangKyThuongTru": {
+      "$date": "2023-01-01T00:00:00.000Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "000000000000000000200044"
+    },
+    "hoTen": "Phạm Thành viên 14-3",
+    "ngaySinh": {
+      "$date": "2000-01-01T00:00:00.000Z"
+    },
+    "gioiTinh": "Nữ",
+    "hoKhau": {
+      "$oid": "00000000000000000010000e"
+    },
+    "quanHeVoiChuHo": "Thành viên gia đình",
+    "ngayDangKyThuongTru": {
+      "$date": "2023-01-01T00:00:00.000Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "000000000000000000200046"
+    },
+    "hoTen": "Hoàng Văn Giang 15",
+    "ngaySinh": {
+      "$date": "1980-01-01T00:00:00.000Z"
+    },
+    "gioiTinh": "Nam",
+    "hoKhau": {
+      "$oid": "00000000000000000010000f"
+    },
+    "quanHeVoiChuHo": "Chủ hộ",
+    "ngayDangKyThuongTru": {
+      "$date": "2023-01-01T00:00:00.000Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "000000000000000000200047"
+    },
+    "hoTen": "Hoàng Thành viên 15-1",
+    "ngaySinh": {
+      "$date": "2000-01-01T00:00:00.000Z"
+    },
+    "gioiTinh": "Nữ",
+    "hoKhau": {
+      "$oid": "00000000000000000010000f"
+    },
+    "quanHeVoiChuHo": "Thành viên gia đình",
+    "ngayDangKyThuongTru": {
+      "$date": "2023-01-01T00:00:00.000Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "000000000000000000200048"
+    },
+    "hoTen": "Hoàng Thành viên 15-2",
+    "ngaySinh": {
+      "$date": "2000-01-01T00:00:00.000Z"
+    },
+    "gioiTinh": "Nam",
+    "hoKhau": {
+      "$oid": "00000000000000000010000f"
+    },
+    "quanHeVoiChuHo": "Thành viên gia đình",
+    "ngayDangKyThuongTru": {
+      "$date": "2023-01-01T00:00:00.000Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "000000000000000000200049"
+    },
+    "hoTen": "Hoàng Thành viên 15-3",
+    "ngaySinh": {
+      "$date": "2000-01-01T00:00:00.000Z"
+    },
+    "gioiTinh": "Nữ",
+    "hoKhau": {
+      "$oid": "00000000000000000010000f"
+    },
+    "quanHeVoiChuHo": "Thành viên gia đình",
+    "ngayDangKyThuongTru": {
+      "$date": "2023-01-01T00:00:00.000Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "00000000000000000020004a"
+    },
+    "hoTen": "Hoàng Thành viên 15-4",
+    "ngaySinh": {
+      "$date": "2000-01-01T00:00:00.000Z"
+    },
+    "gioiTinh": "Nam",
+    "hoKhau": {
+      "$oid": "00000000000000000010000f"
+    },
+    "quanHeVoiChuHo": "Thành viên gia đình",
+    "ngayDangKyThuongTru": {
+      "$date": "2023-01-01T00:00:00.000Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "00000000000000000020004b"
+    },
+    "hoTen": "Nguyễn Văn An 16",
+    "ngaySinh": {
+      "$date": "1980-01-01T00:00:00.000Z"
+    },
+    "gioiTinh": "Nam",
+    "hoKhau": {
+      "$oid": "000000000000000000100010"
+    },
+    "quanHeVoiChuHo": "Chủ hộ",
+    "ngayDangKyThuongTru": {
+      "$date": "2023-01-01T00:00:00.000Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "000000000000000000200050"
+    },
+    "hoTen": "Trần Văn Bình 17",
+    "ngaySinh": {
+      "$date": "1980-01-01T00:00:00.000Z"
+    },
+    "gioiTinh": "Nam",
+    "hoKhau": {
+      "$oid": "000000000000000000100011"
+    },
+    "quanHeVoiChuHo": "Chủ hộ",
+    "ngayDangKyThuongTru": {
+      "$date": "2023-01-01T00:00:00.000Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "000000000000000000200051"
+    },
+    "hoTen": "Trần Thành viên 17-1",
+    "ngaySinh": {
+      "$date": "2000-01-01T00:00:00.000Z"
+    },
+    "gioiTinh": "Nữ",
+    "hoKhau": {
+      "$oid": "000000000000000000100011"
+    },
+    "quanHeVoiChuHo": "Thành viên gia đình",
+    "ngayDangKyThuongTru": {
+      "$date": "2023-01-01T00:00:00.000Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "000000000000000000200055"
+    },
+    "hoTen": "Lê Văn Chi 18",
+    "ngaySinh": {
+      "$date": "1980-01-01T00:00:00.000Z"
+    },
+    "gioiTinh": "Nam",
+    "hoKhau": {
+      "$oid": "000000000000000000100012"
+    },
+    "quanHeVoiChuHo": "Chủ hộ",
+    "ngayDangKyThuongTru": {
+      "$date": "2023-01-01T00:00:00.000Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "000000000000000000200056"
+    },
+    "hoTen": "Lê Thành viên 18-1",
+    "ngaySinh": {
+      "$date": "2000-01-01T00:00:00.000Z"
+    },
+    "gioiTinh": "Nữ",
+    "hoKhau": {
+      "$oid": "000000000000000000100012"
+    },
+    "quanHeVoiChuHo": "Thành viên gia đình",
+    "ngayDangKyThuongTru": {
+      "$date": "2023-01-01T00:00:00.000Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "000000000000000000200057"
+    },
+    "hoTen": "Lê Thành viên 18-2",
+    "ngaySinh": {
+      "$date": "2000-01-01T00:00:00.000Z"
+    },
+    "gioiTinh": "Nam",
+    "hoKhau": {
+      "$oid": "000000000000000000100012"
+    },
+    "quanHeVoiChuHo": "Thành viên gia đình",
+    "ngayDangKyThuongTru": {
+      "$date": "2023-01-01T00:00:00.000Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "00000000000000000020005a"
+    },
+    "hoTen": "Phạm Văn Dũng 19",
+    "ngaySinh": {
+      "$date": "1980-01-01T00:00:00.000Z"
+    },
+    "gioiTinh": "Nam",
+    "hoKhau": {
+      "$oid": "000000000000000000100013"
+    },
+    "quanHeVoiChuHo": "Chủ hộ",
+    "ngayDangKyThuongTru": {
+      "$date": "2023-01-01T00:00:00.000Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "00000000000000000020005b"
+    },
+    "hoTen": "Phạm Thành viên 19-1",
+    "ngaySinh": {
+      "$date": "2000-01-01T00:00:00.000Z"
+    },
+    "gioiTinh": "Nữ",
+    "hoKhau": {
+      "$oid": "000000000000000000100013"
+    },
+    "quanHeVoiChuHo": "Thành viên gia đình",
+    "ngayDangKyThuongTru": {
+      "$date": "2023-01-01T00:00:00.000Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "00000000000000000020005c"
+    },
+    "hoTen": "Phạm Thành viên 19-2",
+    "ngaySinh": {
+      "$date": "2000-01-01T00:00:00.000Z"
+    },
+    "gioiTinh": "Nam",
+    "hoKhau": {
+      "$oid": "000000000000000000100013"
+    },
+    "quanHeVoiChuHo": "Thành viên gia đình",
+    "ngayDangKyThuongTru": {
+      "$date": "2023-01-01T00:00:00.000Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "00000000000000000020005d"
+    },
+    "hoTen": "Phạm Thành viên 19-3",
+    "ngaySinh": {
+      "$date": "2000-01-01T00:00:00.000Z"
+    },
+    "gioiTinh": "Nữ",
+    "hoKhau": {
+      "$oid": "000000000000000000100013"
+    },
+    "quanHeVoiChuHo": "Thành viên gia đình",
+    "ngayDangKyThuongTru": {
+      "$date": "2023-01-01T00:00:00.000Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "00000000000000000020005f"
+    },
+    "hoTen": "Hoàng Văn Giang 20",
+    "ngaySinh": {
+      "$date": "1980-01-01T00:00:00.000Z"
+    },
+    "gioiTinh": "Nam",
+    "hoKhau": {
+      "$oid": "000000000000000000100014"
+    },
+    "quanHeVoiChuHo": "Chủ hộ",
+    "ngayDangKyThuongTru": {
+      "$date": "2023-01-01T00:00:00.000Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "000000000000000000200060"
+    },
+    "hoTen": "Hoàng Thành viên 20-1",
+    "ngaySinh": {
+      "$date": "2000-01-01T00:00:00.000Z"
+    },
+    "gioiTinh": "Nữ",
+    "hoKhau": {
+      "$oid": "000000000000000000100014"
+    },
+    "quanHeVoiChuHo": "Thành viên gia đình",
+    "ngayDangKyThuongTru": {
+      "$date": "2023-01-01T00:00:00.000Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "000000000000000000200061"
+    },
+    "hoTen": "Hoàng Thành viên 20-2",
+    "ngaySinh": {
+      "$date": "2000-01-01T00:00:00.000Z"
+    },
+    "gioiTinh": "Nam",
+    "hoKhau": {
+      "$oid": "000000000000000000100014"
+    },
+    "quanHeVoiChuHo": "Thành viên gia đình",
+    "ngayDangKyThuongTru": {
+      "$date": "2023-01-01T00:00:00.000Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "000000000000000000200062"
+    },
+    "hoTen": "Hoàng Thành viên 20-3",
+    "ngaySinh": {
+      "$date": "2000-01-01T00:00:00.000Z"
+    },
+    "gioiTinh": "Nữ",
+    "hoKhau": {
+      "$oid": "000000000000000000100014"
+    },
+    "quanHeVoiChuHo": "Thành viên gia đình",
+    "ngayDangKyThuongTru": {
+      "$date": "2023-01-01T00:00:00.000Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "000000000000000000200063"
+    },
+    "hoTen": "Hoàng Thành viên 20-4",
+    "ngaySinh": {
+      "$date": "2000-01-01T00:00:00.000Z"
+    },
+    "gioiTinh": "Nam",
+    "hoKhau": {
+      "$oid": "000000000000000000100014"
+    },
+    "quanHeVoiChuHo": "Thành viên gia đình",
+    "ngayDangKyThuongTru": {
+      "$date": "2023-01-01T00:00:00.000Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "000000000000000000200064"
+    },
+    "hoTen": "Nguyễn Văn An 21",
+    "ngaySinh": {
+      "$date": "1980-01-01T00:00:00.000Z"
+    },
+    "gioiTinh": "Nam",
+    "hoKhau": {
+      "$oid": "000000000000000000100015"
+    },
+    "quanHeVoiChuHo": "Chủ hộ",
+    "ngayDangKyThuongTru": {
+      "$date": "2023-01-01T00:00:00.000Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "000000000000000000200069"
+    },
+    "hoTen": "Trần Văn Bình 22",
+    "ngaySinh": {
+      "$date": "1980-01-01T00:00:00.000Z"
+    },
+    "gioiTinh": "Nam",
+    "hoKhau": {
+      "$oid": "000000000000000000100016"
+    },
+    "quanHeVoiChuHo": "Chủ hộ",
+    "ngayDangKyThuongTru": {
+      "$date": "2023-01-01T00:00:00.000Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "00000000000000000020006a"
+    },
+    "hoTen": "Trần Thành viên 22-1",
+    "ngaySinh": {
+      "$date": "2000-01-01T00:00:00.000Z"
+    },
+    "gioiTinh": "Nữ",
+    "hoKhau": {
+      "$oid": "000000000000000000100016"
+    },
+    "quanHeVoiChuHo": "Thành viên gia đình",
+    "ngayDangKyThuongTru": {
+      "$date": "2023-01-01T00:00:00.000Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "00000000000000000020006e"
+    },
+    "hoTen": "Lê Văn Chi 23",
+    "ngaySinh": {
+      "$date": "1980-01-01T00:00:00.000Z"
+    },
+    "gioiTinh": "Nam",
+    "hoKhau": {
+      "$oid": "000000000000000000100017"
+    },
+    "quanHeVoiChuHo": "Chủ hộ",
+    "ngayDangKyThuongTru": {
+      "$date": "2023-01-01T00:00:00.000Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "00000000000000000020006f"
+    },
+    "hoTen": "Lê Thành viên 23-1",
+    "ngaySinh": {
+      "$date": "2000-01-01T00:00:00.000Z"
+    },
+    "gioiTinh": "Nữ",
+    "hoKhau": {
+      "$oid": "000000000000000000100017"
+    },
+    "quanHeVoiChuHo": "Thành viên gia đình",
+    "ngayDangKyThuongTru": {
+      "$date": "2023-01-01T00:00:00.000Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "000000000000000000200070"
+    },
+    "hoTen": "Lê Thành viên 23-2",
+    "ngaySinh": {
+      "$date": "2000-01-01T00:00:00.000Z"
+    },
+    "gioiTinh": "Nam",
+    "hoKhau": {
+      "$oid": "000000000000000000100017"
+    },
+    "quanHeVoiChuHo": "Thành viên gia đình",
+    "ngayDangKyThuongTru": {
+      "$date": "2023-01-01T00:00:00.000Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "000000000000000000200073"
+    },
+    "hoTen": "Phạm Văn Dũng 24",
+    "ngaySinh": {
+      "$date": "1980-01-01T00:00:00.000Z"
+    },
+    "gioiTinh": "Nam",
+    "hoKhau": {
+      "$oid": "000000000000000000100018"
+    },
+    "quanHeVoiChuHo": "Chủ hộ",
+    "ngayDangKyThuongTru": {
+      "$date": "2023-01-01T00:00:00.000Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "000000000000000000200074"
+    },
+    "hoTen": "Phạm Thành viên 24-1",
+    "ngaySinh": {
+      "$date": "2000-01-01T00:00:00.000Z"
+    },
+    "gioiTinh": "Nữ",
+    "hoKhau": {
+      "$oid": "000000000000000000100018"
+    },
+    "quanHeVoiChuHo": "Thành viên gia đình",
+    "ngayDangKyThuongTru": {
+      "$date": "2023-01-01T00:00:00.000Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "000000000000000000200075"
+    },
+    "hoTen": "Phạm Thành viên 24-2",
+    "ngaySinh": {
+      "$date": "2000-01-01T00:00:00.000Z"
+    },
+    "gioiTinh": "Nam",
+    "hoKhau": {
+      "$oid": "000000000000000000100018"
+    },
+    "quanHeVoiChuHo": "Thành viên gia đình",
+    "ngayDangKyThuongTru": {
+      "$date": "2023-01-01T00:00:00.000Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "000000000000000000200076"
+    },
+    "hoTen": "Phạm Thành viên 24-3",
+    "ngaySinh": {
+      "$date": "2000-01-01T00:00:00.000Z"
+    },
+    "gioiTinh": "Nữ",
+    "hoKhau": {
+      "$oid": "000000000000000000100018"
+    },
+    "quanHeVoiChuHo": "Thành viên gia đình",
+    "ngayDangKyThuongTru": {
+      "$date": "2023-01-01T00:00:00.000Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "000000000000000000200078"
+    },
+    "hoTen": "Hoàng Văn Giang 25",
+    "ngaySinh": {
+      "$date": "1980-01-01T00:00:00.000Z"
+    },
+    "gioiTinh": "Nam",
+    "hoKhau": {
+      "$oid": "000000000000000000100019"
+    },
+    "quanHeVoiChuHo": "Chủ hộ",
+    "ngayDangKyThuongTru": {
+      "$date": "2023-01-01T00:00:00.000Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "000000000000000000200079"
+    },
+    "hoTen": "Hoàng Thành viên 25-1",
+    "ngaySinh": {
+      "$date": "2000-01-01T00:00:00.000Z"
+    },
+    "gioiTinh": "Nữ",
+    "hoKhau": {
+      "$oid": "000000000000000000100019"
+    },
+    "quanHeVoiChuHo": "Thành viên gia đình",
+    "ngayDangKyThuongTru": {
+      "$date": "2023-01-01T00:00:00.000Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "00000000000000000020007a"
+    },
+    "hoTen": "Hoàng Thành viên 25-2",
+    "ngaySinh": {
+      "$date": "2000-01-01T00:00:00.000Z"
+    },
+    "gioiTinh": "Nam",
+    "hoKhau": {
+      "$oid": "000000000000000000100019"
+    },
+    "quanHeVoiChuHo": "Thành viên gia đình",
+    "ngayDangKyThuongTru": {
+      "$date": "2023-01-01T00:00:00.000Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "00000000000000000020007b"
+    },
+    "hoTen": "Hoàng Thành viên 25-3",
+    "ngaySinh": {
+      "$date": "2000-01-01T00:00:00.000Z"
+    },
+    "gioiTinh": "Nữ",
+    "hoKhau": {
+      "$oid": "000000000000000000100019"
+    },
+    "quanHeVoiChuHo": "Thành viên gia đình",
+    "ngayDangKyThuongTru": {
+      "$date": "2023-01-01T00:00:00.000Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "00000000000000000020007c"
+    },
+    "hoTen": "Hoàng Thành viên 25-4",
+    "ngaySinh": {
+      "$date": "2000-01-01T00:00:00.000Z"
+    },
+    "gioiTinh": "Nam",
+    "hoKhau": {
+      "$oid": "000000000000000000100019"
+    },
+    "quanHeVoiChuHo": "Thành viên gia đình",
+    "ngayDangKyThuongTru": {
+      "$date": "2023-01-01T00:00:00.000Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "00000000000000000020007d"
+    },
+    "hoTen": "Nguyễn Văn An 26",
+    "ngaySinh": {
+      "$date": "1980-01-01T00:00:00.000Z"
+    },
+    "gioiTinh": "Nam",
+    "hoKhau": {
+      "$oid": "00000000000000000010001a"
+    },
+    "quanHeVoiChuHo": "Chủ hộ",
+    "ngayDangKyThuongTru": {
+      "$date": "2023-01-01T00:00:00.000Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "000000000000000000200082"
+    },
+    "hoTen": "Trần Văn Bình 27",
+    "ngaySinh": {
+      "$date": "1980-01-01T00:00:00.000Z"
+    },
+    "gioiTinh": "Nam",
+    "hoKhau": {
+      "$oid": "00000000000000000010001b"
+    },
+    "quanHeVoiChuHo": "Chủ hộ",
+    "ngayDangKyThuongTru": {
+      "$date": "2023-01-01T00:00:00.000Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "000000000000000000200083"
+    },
+    "hoTen": "Trần Thành viên 27-1",
+    "ngaySinh": {
+      "$date": "2000-01-01T00:00:00.000Z"
+    },
+    "gioiTinh": "Nữ",
+    "hoKhau": {
+      "$oid": "00000000000000000010001b"
+    },
+    "quanHeVoiChuHo": "Thành viên gia đình",
+    "ngayDangKyThuongTru": {
+      "$date": "2023-01-01T00:00:00.000Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "000000000000000000200087"
+    },
+    "hoTen": "Lê Văn Chi 28",
+    "ngaySinh": {
+      "$date": "1980-01-01T00:00:00.000Z"
+    },
+    "gioiTinh": "Nam",
+    "hoKhau": {
+      "$oid": "00000000000000000010001c"
+    },
+    "quanHeVoiChuHo": "Chủ hộ",
+    "ngayDangKyThuongTru": {
+      "$date": "2023-01-01T00:00:00.000Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "000000000000000000200088"
+    },
+    "hoTen": "Lê Thành viên 28-1",
+    "ngaySinh": {
+      "$date": "2000-01-01T00:00:00.000Z"
+    },
+    "gioiTinh": "Nữ",
+    "hoKhau": {
+      "$oid": "00000000000000000010001c"
+    },
+    "quanHeVoiChuHo": "Thành viên gia đình",
+    "ngayDangKyThuongTru": {
+      "$date": "2023-01-01T00:00:00.000Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "000000000000000000200089"
+    },
+    "hoTen": "Lê Thành viên 28-2",
+    "ngaySinh": {
+      "$date": "2000-01-01T00:00:00.000Z"
+    },
+    "gioiTinh": "Nam",
+    "hoKhau": {
+      "$oid": "00000000000000000010001c"
+    },
+    "quanHeVoiChuHo": "Thành viên gia đình",
+    "ngayDangKyThuongTru": {
+      "$date": "2023-01-01T00:00:00.000Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "00000000000000000020008c"
+    },
+    "hoTen": "Phạm Văn Dũng 29",
+    "ngaySinh": {
+      "$date": "1980-01-01T00:00:00.000Z"
+    },
+    "gioiTinh": "Nam",
+    "hoKhau": {
+      "$oid": "00000000000000000010001d"
+    },
+    "quanHeVoiChuHo": "Chủ hộ",
+    "ngayDangKyThuongTru": {
+      "$date": "2023-01-01T00:00:00.000Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "00000000000000000020008d"
+    },
+    "hoTen": "Phạm Thành viên 29-1",
+    "ngaySinh": {
+      "$date": "2000-01-01T00:00:00.000Z"
+    },
+    "gioiTinh": "Nữ",
+    "hoKhau": {
+      "$oid": "00000000000000000010001d"
+    },
+    "quanHeVoiChuHo": "Thành viên gia đình",
+    "ngayDangKyThuongTru": {
+      "$date": "2023-01-01T00:00:00.000Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "00000000000000000020008e"
+    },
+    "hoTen": "Phạm Thành viên 29-2",
+    "ngaySinh": {
+      "$date": "2000-01-01T00:00:00.000Z"
+    },
+    "gioiTinh": "Nam",
+    "hoKhau": {
+      "$oid": "00000000000000000010001d"
+    },
+    "quanHeVoiChuHo": "Thành viên gia đình",
+    "ngayDangKyThuongTru": {
+      "$date": "2023-01-01T00:00:00.000Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "00000000000000000020008f"
+    },
+    "hoTen": "Phạm Thành viên 29-3",
+    "ngaySinh": {
+      "$date": "2000-01-01T00:00:00.000Z"
+    },
+    "gioiTinh": "Nữ",
+    "hoKhau": {
+      "$oid": "00000000000000000010001d"
+    },
+    "quanHeVoiChuHo": "Thành viên gia đình",
+    "ngayDangKyThuongTru": {
+      "$date": "2023-01-01T00:00:00.000Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "000000000000000000200091"
+    },
+    "hoTen": "Hoàng Văn Giang 30",
+    "ngaySinh": {
+      "$date": "1980-01-01T00:00:00.000Z"
+    },
+    "gioiTinh": "Nam",
+    "hoKhau": {
+      "$oid": "00000000000000000010001e"
+    },
+    "quanHeVoiChuHo": "Chủ hộ",
+    "ngayDangKyThuongTru": {
+      "$date": "2023-01-01T00:00:00.000Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "000000000000000000200092"
+    },
+    "hoTen": "Hoàng Thành viên 30-1",
+    "ngaySinh": {
+      "$date": "2000-01-01T00:00:00.000Z"
+    },
+    "gioiTinh": "Nữ",
+    "hoKhau": {
+      "$oid": "00000000000000000010001e"
+    },
+    "quanHeVoiChuHo": "Thành viên gia đình",
+    "ngayDangKyThuongTru": {
+      "$date": "2023-01-01T00:00:00.000Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "000000000000000000200093"
+    },
+    "hoTen": "Hoàng Thành viên 30-2",
+    "ngaySinh": {
+      "$date": "2000-01-01T00:00:00.000Z"
+    },
+    "gioiTinh": "Nam",
+    "hoKhau": {
+      "$oid": "00000000000000000010001e"
+    },
+    "quanHeVoiChuHo": "Thành viên gia đình",
+    "ngayDangKyThuongTru": {
+      "$date": "2023-01-01T00:00:00.000Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "000000000000000000200094"
+    },
+    "hoTen": "Hoàng Thành viên 30-3",
+    "ngaySinh": {
+      "$date": "2000-01-01T00:00:00.000Z"
+    },
+    "gioiTinh": "Nữ",
+    "hoKhau": {
+      "$oid": "00000000000000000010001e"
+    },
+    "quanHeVoiChuHo": "Thành viên gia đình",
+    "ngayDangKyThuongTru": {
+      "$date": "2023-01-01T00:00:00.000Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "000000000000000000200095"
+    },
+    "hoTen": "Hoàng Thành viên 30-4",
+    "ngaySinh": {
+      "$date": "2000-01-01T00:00:00.000Z"
+    },
+    "gioiTinh": "Nam",
+    "hoKhau": {
+      "$oid": "00000000000000000010001e"
+    },
+    "quanHeVoiChuHo": "Thành viên gia đình",
+    "ngayDangKyThuongTru": {
+      "$date": "2023-01-01T00:00:00.000Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "000000000000000000200096"
+    },
+    "hoTen": "Nguyễn Văn An 31",
+    "ngaySinh": {
+      "$date": "1980-01-01T00:00:00.000Z"
+    },
+    "gioiTinh": "Nam",
+    "hoKhau": {
+      "$oid": "00000000000000000010001f"
+    },
+    "quanHeVoiChuHo": "Chủ hộ",
+    "ngayDangKyThuongTru": {
+      "$date": "2023-01-01T00:00:00.000Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "00000000000000000020009b"
+    },
+    "hoTen": "Trần Văn Bình 32",
+    "ngaySinh": {
+      "$date": "1980-01-01T00:00:00.000Z"
+    },
+    "gioiTinh": "Nam",
+    "hoKhau": {
+      "$oid": "000000000000000000100020"
+    },
+    "quanHeVoiChuHo": "Chủ hộ",
+    "ngayDangKyThuongTru": {
+      "$date": "2023-01-01T00:00:00.000Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "00000000000000000020009c"
+    },
+    "hoTen": "Trần Thành viên 32-1",
+    "ngaySinh": {
+      "$date": "2000-01-01T00:00:00.000Z"
+    },
+    "gioiTinh": "Nữ",
+    "hoKhau": {
+      "$oid": "000000000000000000100020"
+    },
+    "quanHeVoiChuHo": "Thành viên gia đình",
+    "ngayDangKyThuongTru": {
+      "$date": "2023-01-01T00:00:00.000Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "0000000000000000002000a0"
+    },
+    "hoTen": "Lê Văn Chi 33",
+    "ngaySinh": {
+      "$date": "1980-01-01T00:00:00.000Z"
+    },
+    "gioiTinh": "Nam",
+    "hoKhau": {
+      "$oid": "000000000000000000100021"
+    },
+    "quanHeVoiChuHo": "Chủ hộ",
+    "ngayDangKyThuongTru": {
+      "$date": "2023-01-01T00:00:00.000Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "0000000000000000002000a1"
+    },
+    "hoTen": "Lê Thành viên 33-1",
+    "ngaySinh": {
+      "$date": "2000-01-01T00:00:00.000Z"
+    },
+    "gioiTinh": "Nữ",
+    "hoKhau": {
+      "$oid": "000000000000000000100021"
+    },
+    "quanHeVoiChuHo": "Thành viên gia đình",
+    "ngayDangKyThuongTru": {
+      "$date": "2023-01-01T00:00:00.000Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "0000000000000000002000a2"
+    },
+    "hoTen": "Lê Thành viên 33-2",
+    "ngaySinh": {
+      "$date": "2000-01-01T00:00:00.000Z"
+    },
+    "gioiTinh": "Nam",
+    "hoKhau": {
+      "$oid": "000000000000000000100021"
+    },
+    "quanHeVoiChuHo": "Thành viên gia đình",
+    "ngayDangKyThuongTru": {
+      "$date": "2023-01-01T00:00:00.000Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "0000000000000000002000a5"
+    },
+    "hoTen": "Phạm Văn Dũng 34",
+    "ngaySinh": {
+      "$date": "1980-01-01T00:00:00.000Z"
+    },
+    "gioiTinh": "Nam",
+    "hoKhau": {
+      "$oid": "000000000000000000100022"
+    },
+    "quanHeVoiChuHo": "Chủ hộ",
+    "ngayDangKyThuongTru": {
+      "$date": "2023-01-01T00:00:00.000Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "0000000000000000002000a6"
+    },
+    "hoTen": "Phạm Thành viên 34-1",
+    "ngaySinh": {
+      "$date": "2000-01-01T00:00:00.000Z"
+    },
+    "gioiTinh": "Nữ",
+    "hoKhau": {
+      "$oid": "000000000000000000100022"
+    },
+    "quanHeVoiChuHo": "Thành viên gia đình",
+    "ngayDangKyThuongTru": {
+      "$date": "2023-01-01T00:00:00.000Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "0000000000000000002000a7"
+    },
+    "hoTen": "Phạm Thành viên 34-2",
+    "ngaySinh": {
+      "$date": "2000-01-01T00:00:00.000Z"
+    },
+    "gioiTinh": "Nam",
+    "hoKhau": {
+      "$oid": "000000000000000000100022"
+    },
+    "quanHeVoiChuHo": "Thành viên gia đình",
+    "ngayDangKyThuongTru": {
+      "$date": "2023-01-01T00:00:00.000Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "0000000000000000002000a8"
+    },
+    "hoTen": "Phạm Thành viên 34-3",
+    "ngaySinh": {
+      "$date": "2000-01-01T00:00:00.000Z"
+    },
+    "gioiTinh": "Nữ",
+    "hoKhau": {
+      "$oid": "000000000000000000100022"
+    },
+    "quanHeVoiChuHo": "Thành viên gia đình",
+    "ngayDangKyThuongTru": {
+      "$date": "2023-01-01T00:00:00.000Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "0000000000000000002000aa"
+    },
+    "hoTen": "Hoàng Văn Giang 35",
+    "ngaySinh": {
+      "$date": "1980-01-01T00:00:00.000Z"
+    },
+    "gioiTinh": "Nam",
+    "hoKhau": {
+      "$oid": "000000000000000000100023"
+    },
+    "quanHeVoiChuHo": "Chủ hộ",
+    "ngayDangKyThuongTru": {
+      "$date": "2023-01-01T00:00:00.000Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "0000000000000000002000ab"
+    },
+    "hoTen": "Hoàng Thành viên 35-1",
+    "ngaySinh": {
+      "$date": "2000-01-01T00:00:00.000Z"
+    },
+    "gioiTinh": "Nữ",
+    "hoKhau": {
+      "$oid": "000000000000000000100023"
+    },
+    "quanHeVoiChuHo": "Thành viên gia đình",
+    "ngayDangKyThuongTru": {
+      "$date": "2023-01-01T00:00:00.000Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "0000000000000000002000ac"
+    },
+    "hoTen": "Hoàng Thành viên 35-2",
+    "ngaySinh": {
+      "$date": "2000-01-01T00:00:00.000Z"
+    },
+    "gioiTinh": "Nam",
+    "hoKhau": {
+      "$oid": "000000000000000000100023"
+    },
+    "quanHeVoiChuHo": "Thành viên gia đình",
+    "ngayDangKyThuongTru": {
+      "$date": "2023-01-01T00:00:00.000Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "0000000000000000002000ad"
+    },
+    "hoTen": "Hoàng Thành viên 35-3",
+    "ngaySinh": {
+      "$date": "2000-01-01T00:00:00.000Z"
+    },
+    "gioiTinh": "Nữ",
+    "hoKhau": {
+      "$oid": "000000000000000000100023"
+    },
+    "quanHeVoiChuHo": "Thành viên gia đình",
+    "ngayDangKyThuongTru": {
+      "$date": "2023-01-01T00:00:00.000Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "0000000000000000002000ae"
+    },
+    "hoTen": "Hoàng Thành viên 35-4",
+    "ngaySinh": {
+      "$date": "2000-01-01T00:00:00.000Z"
+    },
+    "gioiTinh": "Nam",
+    "hoKhau": {
+      "$oid": "000000000000000000100023"
+    },
+    "quanHeVoiChuHo": "Thành viên gia đình",
+    "ngayDangKyThuongTru": {
+      "$date": "2023-01-01T00:00:00.000Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "0000000000000000002000af"
+    },
+    "hoTen": "Nguyễn Văn An 36",
+    "ngaySinh": {
+      "$date": "1980-01-01T00:00:00.000Z"
+    },
+    "gioiTinh": "Nam",
+    "hoKhau": {
+      "$oid": "000000000000000000100024"
+    },
+    "quanHeVoiChuHo": "Chủ hộ",
+    "ngayDangKyThuongTru": {
+      "$date": "2023-01-01T00:00:00.000Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "0000000000000000002000b4"
+    },
+    "hoTen": "Trần Văn Bình 37",
+    "ngaySinh": {
+      "$date": "1980-01-01T00:00:00.000Z"
+    },
+    "gioiTinh": "Nam",
+    "hoKhau": {
+      "$oid": "000000000000000000100025"
+    },
+    "quanHeVoiChuHo": "Chủ hộ",
+    "ngayDangKyThuongTru": {
+      "$date": "2023-01-01T00:00:00.000Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "0000000000000000002000b5"
+    },
+    "hoTen": "Trần Thành viên 37-1",
+    "ngaySinh": {
+      "$date": "2000-01-01T00:00:00.000Z"
+    },
+    "gioiTinh": "Nữ",
+    "hoKhau": {
+      "$oid": "000000000000000000100025"
+    },
+    "quanHeVoiChuHo": "Thành viên gia đình",
+    "ngayDangKyThuongTru": {
+      "$date": "2023-01-01T00:00:00.000Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "0000000000000000002000b9"
+    },
+    "hoTen": "Lê Văn Chi 38",
+    "ngaySinh": {
+      "$date": "1980-01-01T00:00:00.000Z"
+    },
+    "gioiTinh": "Nam",
+    "hoKhau": {
+      "$oid": "000000000000000000100026"
+    },
+    "quanHeVoiChuHo": "Chủ hộ",
+    "ngayDangKyThuongTru": {
+      "$date": "2023-01-01T00:00:00.000Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "0000000000000000002000ba"
+    },
+    "hoTen": "Lê Thành viên 38-1",
+    "ngaySinh": {
+      "$date": "2000-01-01T00:00:00.000Z"
+    },
+    "gioiTinh": "Nữ",
+    "hoKhau": {
+      "$oid": "000000000000000000100026"
+    },
+    "quanHeVoiChuHo": "Thành viên gia đình",
+    "ngayDangKyThuongTru": {
+      "$date": "2023-01-01T00:00:00.000Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "0000000000000000002000bb"
+    },
+    "hoTen": "Lê Thành viên 38-2",
+    "ngaySinh": {
+      "$date": "2000-01-01T00:00:00.000Z"
+    },
+    "gioiTinh": "Nam",
+    "hoKhau": {
+      "$oid": "000000000000000000100026"
+    },
+    "quanHeVoiChuHo": "Thành viên gia đình",
+    "ngayDangKyThuongTru": {
+      "$date": "2023-01-01T00:00:00.000Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "0000000000000000002000be"
+    },
+    "hoTen": "Phạm Văn Dũng 39",
+    "ngaySinh": {
+      "$date": "1980-01-01T00:00:00.000Z"
+    },
+    "gioiTinh": "Nam",
+    "hoKhau": {
+      "$oid": "000000000000000000100027"
+    },
+    "quanHeVoiChuHo": "Chủ hộ",
+    "ngayDangKyThuongTru": {
+      "$date": "2023-01-01T00:00:00.000Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "0000000000000000002000bf"
+    },
+    "hoTen": "Phạm Thành viên 39-1",
+    "ngaySinh": {
+      "$date": "2000-01-01T00:00:00.000Z"
+    },
+    "gioiTinh": "Nữ",
+    "hoKhau": {
+      "$oid": "000000000000000000100027"
+    },
+    "quanHeVoiChuHo": "Thành viên gia đình",
+    "ngayDangKyThuongTru": {
+      "$date": "2023-01-01T00:00:00.000Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "0000000000000000002000c0"
+    },
+    "hoTen": "Phạm Thành viên 39-2",
+    "ngaySinh": {
+      "$date": "2000-01-01T00:00:00.000Z"
+    },
+    "gioiTinh": "Nam",
+    "hoKhau": {
+      "$oid": "000000000000000000100027"
+    },
+    "quanHeVoiChuHo": "Thành viên gia đình",
+    "ngayDangKyThuongTru": {
+      "$date": "2023-01-01T00:00:00.000Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "0000000000000000002000c1"
+    },
+    "hoTen": "Phạm Thành viên 39-3",
+    "ngaySinh": {
+      "$date": "2000-01-01T00:00:00.000Z"
+    },
+    "gioiTinh": "Nữ",
+    "hoKhau": {
+      "$oid": "000000000000000000100027"
+    },
+    "quanHeVoiChuHo": "Thành viên gia đình",
+    "ngayDangKyThuongTru": {
+      "$date": "2023-01-01T00:00:00.000Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "0000000000000000002000c3"
+    },
+    "hoTen": "Hoàng Văn Giang 40",
+    "ngaySinh": {
+      "$date": "1980-01-01T00:00:00.000Z"
+    },
+    "gioiTinh": "Nam",
+    "hoKhau": {
+      "$oid": "000000000000000000100028"
+    },
+    "quanHeVoiChuHo": "Chủ hộ",
+    "ngayDangKyThuongTru": {
+      "$date": "2023-01-01T00:00:00.000Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "0000000000000000002000c4"
+    },
+    "hoTen": "Hoàng Thành viên 40-1",
+    "ngaySinh": {
+      "$date": "2000-01-01T00:00:00.000Z"
+    },
+    "gioiTinh": "Nữ",
+    "hoKhau": {
+      "$oid": "000000000000000000100028"
+    },
+    "quanHeVoiChuHo": "Thành viên gia đình",
+    "ngayDangKyThuongTru": {
+      "$date": "2023-01-01T00:00:00.000Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "0000000000000000002000c5"
+    },
+    "hoTen": "Hoàng Thành viên 40-2",
+    "ngaySinh": {
+      "$date": "2000-01-01T00:00:00.000Z"
+    },
+    "gioiTinh": "Nam",
+    "hoKhau": {
+      "$oid": "000000000000000000100028"
+    },
+    "quanHeVoiChuHo": "Thành viên gia đình",
+    "ngayDangKyThuongTru": {
+      "$date": "2023-01-01T00:00:00.000Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "0000000000000000002000c6"
+    },
+    "hoTen": "Hoàng Thành viên 40-3",
+    "ngaySinh": {
+      "$date": "2000-01-01T00:00:00.000Z"
+    },
+    "gioiTinh": "Nữ",
+    "hoKhau": {
+      "$oid": "000000000000000000100028"
+    },
+    "quanHeVoiChuHo": "Thành viên gia đình",
+    "ngayDangKyThuongTru": {
+      "$date": "2023-01-01T00:00:00.000Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "0000000000000000002000c7"
+    },
+    "hoTen": "Hoàng Thành viên 40-4",
+    "ngaySinh": {
+      "$date": "2000-01-01T00:00:00.000Z"
+    },
+    "gioiTinh": "Nam",
+    "hoKhau": {
+      "$oid": "000000000000000000100028"
+    },
+    "quanHeVoiChuHo": "Thành viên gia đình",
+    "ngayDangKyThuongTru": {
+      "$date": "2023-01-01T00:00:00.000Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "0000000000000000002000c8"
+    },
+    "hoTen": "Nguyễn Văn An 41",
+    "ngaySinh": {
+      "$date": "1980-01-01T00:00:00.000Z"
+    },
+    "gioiTinh": "Nam",
+    "hoKhau": {
+      "$oid": "000000000000000000100029"
+    },
+    "quanHeVoiChuHo": "Chủ hộ",
+    "ngayDangKyThuongTru": {
+      "$date": "2023-01-01T00:00:00.000Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "0000000000000000002000cd"
+    },
+    "hoTen": "Trần Văn Bình 42",
+    "ngaySinh": {
+      "$date": "1980-01-01T00:00:00.000Z"
+    },
+    "gioiTinh": "Nam",
+    "hoKhau": {
+      "$oid": "00000000000000000010002a"
+    },
+    "quanHeVoiChuHo": "Chủ hộ",
+    "ngayDangKyThuongTru": {
+      "$date": "2023-01-01T00:00:00.000Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "0000000000000000002000ce"
+    },
+    "hoTen": "Trần Thành viên 42-1",
+    "ngaySinh": {
+      "$date": "2000-01-01T00:00:00.000Z"
+    },
+    "gioiTinh": "Nữ",
+    "hoKhau": {
+      "$oid": "00000000000000000010002a"
+    },
+    "quanHeVoiChuHo": "Thành viên gia đình",
+    "ngayDangKyThuongTru": {
+      "$date": "2023-01-01T00:00:00.000Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "0000000000000000002000d2"
+    },
+    "hoTen": "Lê Văn Chi 43",
+    "ngaySinh": {
+      "$date": "1980-01-01T00:00:00.000Z"
+    },
+    "gioiTinh": "Nam",
+    "hoKhau": {
+      "$oid": "00000000000000000010002b"
+    },
+    "quanHeVoiChuHo": "Chủ hộ",
+    "ngayDangKyThuongTru": {
+      "$date": "2023-01-01T00:00:00.000Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "0000000000000000002000d3"
+    },
+    "hoTen": "Lê Thành viên 43-1",
+    "ngaySinh": {
+      "$date": "2000-01-01T00:00:00.000Z"
+    },
+    "gioiTinh": "Nữ",
+    "hoKhau": {
+      "$oid": "00000000000000000010002b"
+    },
+    "quanHeVoiChuHo": "Thành viên gia đình",
+    "ngayDangKyThuongTru": {
+      "$date": "2023-01-01T00:00:00.000Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "0000000000000000002000d4"
+    },
+    "hoTen": "Lê Thành viên 43-2",
+    "ngaySinh": {
+      "$date": "2000-01-01T00:00:00.000Z"
+    },
+    "gioiTinh": "Nam",
+    "hoKhau": {
+      "$oid": "00000000000000000010002b"
+    },
+    "quanHeVoiChuHo": "Thành viên gia đình",
+    "ngayDangKyThuongTru": {
+      "$date": "2023-01-01T00:00:00.000Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "0000000000000000002000d7"
+    },
+    "hoTen": "Phạm Văn Dũng 44",
+    "ngaySinh": {
+      "$date": "1980-01-01T00:00:00.000Z"
+    },
+    "gioiTinh": "Nam",
+    "hoKhau": {
+      "$oid": "00000000000000000010002c"
+    },
+    "quanHeVoiChuHo": "Chủ hộ",
+    "ngayDangKyThuongTru": {
+      "$date": "2023-01-01T00:00:00.000Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "0000000000000000002000d8"
+    },
+    "hoTen": "Phạm Thành viên 44-1",
+    "ngaySinh": {
+      "$date": "2000-01-01T00:00:00.000Z"
+    },
+    "gioiTinh": "Nữ",
+    "hoKhau": {
+      "$oid": "00000000000000000010002c"
+    },
+    "quanHeVoiChuHo": "Thành viên gia đình",
+    "ngayDangKyThuongTru": {
+      "$date": "2023-01-01T00:00:00.000Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "0000000000000000002000d9"
+    },
+    "hoTen": "Phạm Thành viên 44-2",
+    "ngaySinh": {
+      "$date": "2000-01-01T00:00:00.000Z"
+    },
+    "gioiTinh": "Nam",
+    "hoKhau": {
+      "$oid": "00000000000000000010002c"
+    },
+    "quanHeVoiChuHo": "Thành viên gia đình",
+    "ngayDangKyThuongTru": {
+      "$date": "2023-01-01T00:00:00.000Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "0000000000000000002000da"
+    },
+    "hoTen": "Phạm Thành viên 44-3",
+    "ngaySinh": {
+      "$date": "2000-01-01T00:00:00.000Z"
+    },
+    "gioiTinh": "Nữ",
+    "hoKhau": {
+      "$oid": "00000000000000000010002c"
+    },
+    "quanHeVoiChuHo": "Thành viên gia đình",
+    "ngayDangKyThuongTru": {
+      "$date": "2023-01-01T00:00:00.000Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "0000000000000000002000dc"
+    },
+    "hoTen": "Hoàng Văn Giang 45",
+    "ngaySinh": {
+      "$date": "1980-01-01T00:00:00.000Z"
+    },
+    "gioiTinh": "Nam",
+    "hoKhau": {
+      "$oid": "00000000000000000010002d"
+    },
+    "quanHeVoiChuHo": "Chủ hộ",
+    "ngayDangKyThuongTru": {
+      "$date": "2023-01-01T00:00:00.000Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "0000000000000000002000dd"
+    },
+    "hoTen": "Hoàng Thành viên 45-1",
+    "ngaySinh": {
+      "$date": "2000-01-01T00:00:00.000Z"
+    },
+    "gioiTinh": "Nữ",
+    "hoKhau": {
+      "$oid": "00000000000000000010002d"
+    },
+    "quanHeVoiChuHo": "Thành viên gia đình",
+    "ngayDangKyThuongTru": {
+      "$date": "2023-01-01T00:00:00.000Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "0000000000000000002000de"
+    },
+    "hoTen": "Hoàng Thành viên 45-2",
+    "ngaySinh": {
+      "$date": "2000-01-01T00:00:00.000Z"
+    },
+    "gioiTinh": "Nam",
+    "hoKhau": {
+      "$oid": "00000000000000000010002d"
+    },
+    "quanHeVoiChuHo": "Thành viên gia đình",
+    "ngayDangKyThuongTru": {
+      "$date": "2023-01-01T00:00:00.000Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "0000000000000000002000df"
+    },
+    "hoTen": "Hoàng Thành viên 45-3",
+    "ngaySinh": {
+      "$date": "2000-01-01T00:00:00.000Z"
+    },
+    "gioiTinh": "Nữ",
+    "hoKhau": {
+      "$oid": "00000000000000000010002d"
+    },
+    "quanHeVoiChuHo": "Thành viên gia đình",
+    "ngayDangKyThuongTru": {
+      "$date": "2023-01-01T00:00:00.000Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "0000000000000000002000e0"
+    },
+    "hoTen": "Hoàng Thành viên 45-4",
+    "ngaySinh": {
+      "$date": "2000-01-01T00:00:00.000Z"
+    },
+    "gioiTinh": "Nam",
+    "hoKhau": {
+      "$oid": "00000000000000000010002d"
+    },
+    "quanHeVoiChuHo": "Thành viên gia đình",
+    "ngayDangKyThuongTru": {
+      "$date": "2023-01-01T00:00:00.000Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "0000000000000000002000e1"
+    },
+    "hoTen": "Nguyễn Văn An 46",
+    "ngaySinh": {
+      "$date": "1980-01-01T00:00:00.000Z"
+    },
+    "gioiTinh": "Nam",
+    "hoKhau": {
+      "$oid": "00000000000000000010002e"
+    },
+    "quanHeVoiChuHo": "Chủ hộ",
+    "ngayDangKyThuongTru": {
+      "$date": "2023-01-01T00:00:00.000Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "0000000000000000002000e6"
+    },
+    "hoTen": "Trần Văn Bình 47",
+    "ngaySinh": {
+      "$date": "1980-01-01T00:00:00.000Z"
+    },
+    "gioiTinh": "Nam",
+    "hoKhau": {
+      "$oid": "00000000000000000010002f"
+    },
+    "quanHeVoiChuHo": "Chủ hộ",
+    "ngayDangKyThuongTru": {
+      "$date": "2023-01-01T00:00:00.000Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "0000000000000000002000e7"
+    },
+    "hoTen": "Trần Thành viên 47-1",
+    "ngaySinh": {
+      "$date": "2000-01-01T00:00:00.000Z"
+    },
+    "gioiTinh": "Nữ",
+    "hoKhau": {
+      "$oid": "00000000000000000010002f"
+    },
+    "quanHeVoiChuHo": "Thành viên gia đình",
+    "ngayDangKyThuongTru": {
+      "$date": "2023-01-01T00:00:00.000Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "0000000000000000002000eb"
+    },
+    "hoTen": "Lê Văn Chi 48",
+    "ngaySinh": {
+      "$date": "1980-01-01T00:00:00.000Z"
+    },
+    "gioiTinh": "Nam",
+    "hoKhau": {
+      "$oid": "000000000000000000100030"
+    },
+    "quanHeVoiChuHo": "Chủ hộ",
+    "ngayDangKyThuongTru": {
+      "$date": "2023-01-01T00:00:00.000Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "0000000000000000002000ec"
+    },
+    "hoTen": "Lê Thành viên 48-1",
+    "ngaySinh": {
+      "$date": "2000-01-01T00:00:00.000Z"
+    },
+    "gioiTinh": "Nữ",
+    "hoKhau": {
+      "$oid": "000000000000000000100030"
+    },
+    "quanHeVoiChuHo": "Thành viên gia đình",
+    "ngayDangKyThuongTru": {
+      "$date": "2023-01-01T00:00:00.000Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "0000000000000000002000ed"
+    },
+    "hoTen": "Lê Thành viên 48-2",
+    "ngaySinh": {
+      "$date": "2000-01-01T00:00:00.000Z"
+    },
+    "gioiTinh": "Nam",
+    "hoKhau": {
+      "$oid": "000000000000000000100030"
+    },
+    "quanHeVoiChuHo": "Thành viên gia đình",
+    "ngayDangKyThuongTru": {
+      "$date": "2023-01-01T00:00:00.000Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "0000000000000000002000f0"
+    },
+    "hoTen": "Phạm Văn Dũng 49",
+    "ngaySinh": {
+      "$date": "1980-01-01T00:00:00.000Z"
+    },
+    "gioiTinh": "Nam",
+    "hoKhau": {
+      "$oid": "000000000000000000100031"
+    },
+    "quanHeVoiChuHo": "Chủ hộ",
+    "ngayDangKyThuongTru": {
+      "$date": "2023-01-01T00:00:00.000Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "0000000000000000002000f1"
+    },
+    "hoTen": "Phạm Thành viên 49-1",
+    "ngaySinh": {
+      "$date": "2000-01-01T00:00:00.000Z"
+    },
+    "gioiTinh": "Nữ",
+    "hoKhau": {
+      "$oid": "000000000000000000100031"
+    },
+    "quanHeVoiChuHo": "Thành viên gia đình",
+    "ngayDangKyThuongTru": {
+      "$date": "2023-01-01T00:00:00.000Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "0000000000000000002000f2"
+    },
+    "hoTen": "Phạm Thành viên 49-2",
+    "ngaySinh": {
+      "$date": "2000-01-01T00:00:00.000Z"
+    },
+    "gioiTinh": "Nam",
+    "hoKhau": {
+      "$oid": "000000000000000000100031"
+    },
+    "quanHeVoiChuHo": "Thành viên gia đình",
+    "ngayDangKyThuongTru": {
+      "$date": "2023-01-01T00:00:00.000Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "0000000000000000002000f3"
+    },
+    "hoTen": "Phạm Thành viên 49-3",
+    "ngaySinh": {
+      "$date": "2000-01-01T00:00:00.000Z"
+    },
+    "gioiTinh": "Nữ",
+    "hoKhau": {
+      "$oid": "000000000000000000100031"
+    },
+    "quanHeVoiChuHo": "Thành viên gia đình",
+    "ngayDangKyThuongTru": {
+      "$date": "2023-01-01T00:00:00.000Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "0000000000000000002000f5"
+    },
+    "hoTen": "Hoàng Văn Giang 50",
+    "ngaySinh": {
+      "$date": "1980-01-01T00:00:00.000Z"
+    },
+    "gioiTinh": "Nam",
+    "hoKhau": {
+      "$oid": "000000000000000000100032"
+    },
+    "quanHeVoiChuHo": "Chủ hộ",
+    "ngayDangKyThuongTru": {
+      "$date": "2023-01-01T00:00:00.000Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "0000000000000000002000f6"
+    },
+    "hoTen": "Hoàng Thành viên 50-1",
+    "ngaySinh": {
+      "$date": "2000-01-01T00:00:00.000Z"
+    },
+    "gioiTinh": "Nữ",
+    "hoKhau": {
+      "$oid": "000000000000000000100032"
+    },
+    "quanHeVoiChuHo": "Thành viên gia đình",
+    "ngayDangKyThuongTru": {
+      "$date": "2023-01-01T00:00:00.000Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "0000000000000000002000f7"
+    },
+    "hoTen": "Hoàng Thành viên 50-2",
+    "ngaySinh": {
+      "$date": "2000-01-01T00:00:00.000Z"
+    },
+    "gioiTinh": "Nam",
+    "hoKhau": {
+      "$oid": "000000000000000000100032"
+    },
+    "quanHeVoiChuHo": "Thành viên gia đình",
+    "ngayDangKyThuongTru": {
+      "$date": "2023-01-01T00:00:00.000Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "0000000000000000002000f8"
+    },
+    "hoTen": "Hoàng Thành viên 50-3",
+    "ngaySinh": {
+      "$date": "2000-01-01T00:00:00.000Z"
+    },
+    "gioiTinh": "Nữ",
+    "hoKhau": {
+      "$oid": "000000000000000000100032"
+    },
+    "quanHeVoiChuHo": "Thành viên gia đình",
+    "ngayDangKyThuongTru": {
+      "$date": "2023-01-01T00:00:00.000Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "0000000000000000002000f9"
+    },
+    "hoTen": "Hoàng Thành viên 50-4",
+    "ngaySinh": {
+      "$date": "2000-01-01T00:00:00.000Z"
+    },
+    "gioiTinh": "Nam",
+    "hoKhau": {
+      "$oid": "000000000000000000100032"
+    },
+    "quanHeVoiChuHo": "Thành viên gia đình",
+    "ngayDangKyThuongTru": {
+      "$date": "2023-01-01T00:00:00.000Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "0000000000000000002000fa"
+    },
+    "hoTen": "Nguyễn Văn An 51",
+    "ngaySinh": {
+      "$date": "1980-01-01T00:00:00.000Z"
+    },
+    "gioiTinh": "Nam",
+    "hoKhau": {
+      "$oid": "000000000000000000100033"
+    },
+    "quanHeVoiChuHo": "Chủ hộ",
+    "ngayDangKyThuongTru": {
+      "$date": "2023-01-01T00:00:00.000Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "0000000000000000002000ff"
+    },
+    "hoTen": "Trần Văn Bình 52",
+    "ngaySinh": {
+      "$date": "1980-01-01T00:00:00.000Z"
+    },
+    "gioiTinh": "Nam",
+    "hoKhau": {
+      "$oid": "000000000000000000100034"
+    },
+    "quanHeVoiChuHo": "Chủ hộ",
+    "ngayDangKyThuongTru": {
+      "$date": "2023-01-01T00:00:00.000Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "000000000000000000200100"
+    },
+    "hoTen": "Trần Thành viên 52-1",
+    "ngaySinh": {
+      "$date": "2000-01-01T00:00:00.000Z"
+    },
+    "gioiTinh": "Nữ",
+    "hoKhau": {
+      "$oid": "000000000000000000100034"
+    },
+    "quanHeVoiChuHo": "Thành viên gia đình",
+    "ngayDangKyThuongTru": {
+      "$date": "2023-01-01T00:00:00.000Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "000000000000000000200104"
+    },
+    "hoTen": "Lê Văn Chi 53",
+    "ngaySinh": {
+      "$date": "1980-01-01T00:00:00.000Z"
+    },
+    "gioiTinh": "Nam",
+    "hoKhau": {
+      "$oid": "000000000000000000100035"
+    },
+    "quanHeVoiChuHo": "Chủ hộ",
+    "ngayDangKyThuongTru": {
+      "$date": "2023-01-01T00:00:00.000Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "000000000000000000200105"
+    },
+    "hoTen": "Lê Thành viên 53-1",
+    "ngaySinh": {
+      "$date": "2000-01-01T00:00:00.000Z"
+    },
+    "gioiTinh": "Nữ",
+    "hoKhau": {
+      "$oid": "000000000000000000100035"
+    },
+    "quanHeVoiChuHo": "Thành viên gia đình",
+    "ngayDangKyThuongTru": {
+      "$date": "2023-01-01T00:00:00.000Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "000000000000000000200106"
+    },
+    "hoTen": "Lê Thành viên 53-2",
+    "ngaySinh": {
+      "$date": "2000-01-01T00:00:00.000Z"
+    },
+    "gioiTinh": "Nam",
+    "hoKhau": {
+      "$oid": "000000000000000000100035"
+    },
+    "quanHeVoiChuHo": "Thành viên gia đình",
+    "ngayDangKyThuongTru": {
+      "$date": "2023-01-01T00:00:00.000Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "000000000000000000200109"
+    },
+    "hoTen": "Phạm Văn Dũng 54",
+    "ngaySinh": {
+      "$date": "1980-01-01T00:00:00.000Z"
+    },
+    "gioiTinh": "Nam",
+    "hoKhau": {
+      "$oid": "000000000000000000100036"
+    },
+    "quanHeVoiChuHo": "Chủ hộ",
+    "ngayDangKyThuongTru": {
+      "$date": "2023-01-01T00:00:00.000Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "00000000000000000020010a"
+    },
+    "hoTen": "Phạm Thành viên 54-1",
+    "ngaySinh": {
+      "$date": "2000-01-01T00:00:00.000Z"
+    },
+    "gioiTinh": "Nữ",
+    "hoKhau": {
+      "$oid": "000000000000000000100036"
+    },
+    "quanHeVoiChuHo": "Thành viên gia đình",
+    "ngayDangKyThuongTru": {
+      "$date": "2023-01-01T00:00:00.000Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "00000000000000000020010b"
+    },
+    "hoTen": "Phạm Thành viên 54-2",
+    "ngaySinh": {
+      "$date": "2000-01-01T00:00:00.000Z"
+    },
+    "gioiTinh": "Nam",
+    "hoKhau": {
+      "$oid": "000000000000000000100036"
+    },
+    "quanHeVoiChuHo": "Thành viên gia đình",
+    "ngayDangKyThuongTru": {
+      "$date": "2023-01-01T00:00:00.000Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "00000000000000000020010c"
+    },
+    "hoTen": "Phạm Thành viên 54-3",
+    "ngaySinh": {
+      "$date": "2000-01-01T00:00:00.000Z"
+    },
+    "gioiTinh": "Nữ",
+    "hoKhau": {
+      "$oid": "000000000000000000100036"
+    },
+    "quanHeVoiChuHo": "Thành viên gia đình",
+    "ngayDangKyThuongTru": {
+      "$date": "2023-01-01T00:00:00.000Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "00000000000000000020010e"
+    },
+    "hoTen": "Hoàng Văn Giang 55",
+    "ngaySinh": {
+      "$date": "1980-01-01T00:00:00.000Z"
+    },
+    "gioiTinh": "Nam",
+    "hoKhau": {
+      "$oid": "000000000000000000100037"
+    },
+    "quanHeVoiChuHo": "Chủ hộ",
+    "ngayDangKyThuongTru": {
+      "$date": "2023-01-01T00:00:00.000Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "00000000000000000020010f"
+    },
+    "hoTen": "Hoàng Thành viên 55-1",
+    "ngaySinh": {
+      "$date": "2000-01-01T00:00:00.000Z"
+    },
+    "gioiTinh": "Nữ",
+    "hoKhau": {
+      "$oid": "000000000000000000100037"
+    },
+    "quanHeVoiChuHo": "Thành viên gia đình",
+    "ngayDangKyThuongTru": {
+      "$date": "2023-01-01T00:00:00.000Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "000000000000000000200110"
+    },
+    "hoTen": "Hoàng Thành viên 55-2",
+    "ngaySinh": {
+      "$date": "2000-01-01T00:00:00.000Z"
+    },
+    "gioiTinh": "Nam",
+    "hoKhau": {
+      "$oid": "000000000000000000100037"
+    },
+    "quanHeVoiChuHo": "Thành viên gia đình",
+    "ngayDangKyThuongTru": {
+      "$date": "2023-01-01T00:00:00.000Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "000000000000000000200111"
+    },
+    "hoTen": "Hoàng Thành viên 55-3",
+    "ngaySinh": {
+      "$date": "2000-01-01T00:00:00.000Z"
+    },
+    "gioiTinh": "Nữ",
+    "hoKhau": {
+      "$oid": "000000000000000000100037"
+    },
+    "quanHeVoiChuHo": "Thành viên gia đình",
+    "ngayDangKyThuongTru": {
+      "$date": "2023-01-01T00:00:00.000Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "000000000000000000200112"
+    },
+    "hoTen": "Hoàng Thành viên 55-4",
+    "ngaySinh": {
+      "$date": "2000-01-01T00:00:00.000Z"
+    },
+    "gioiTinh": "Nam",
+    "hoKhau": {
+      "$oid": "000000000000000000100037"
+    },
+    "quanHeVoiChuHo": "Thành viên gia đình",
+    "ngayDangKyThuongTru": {
+      "$date": "2023-01-01T00:00:00.000Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "000000000000000000200113"
+    },
+    "hoTen": "Nguyễn Văn An 56",
+    "ngaySinh": {
+      "$date": "1980-01-01T00:00:00.000Z"
+    },
+    "gioiTinh": "Nam",
+    "hoKhau": {
+      "$oid": "000000000000000000100038"
+    },
+    "quanHeVoiChuHo": "Chủ hộ",
+    "ngayDangKyThuongTru": {
+      "$date": "2023-01-01T00:00:00.000Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "000000000000000000200118"
+    },
+    "hoTen": "Trần Văn Bình 57",
+    "ngaySinh": {
+      "$date": "1980-01-01T00:00:00.000Z"
+    },
+    "gioiTinh": "Nam",
+    "hoKhau": {
+      "$oid": "000000000000000000100039"
+    },
+    "quanHeVoiChuHo": "Chủ hộ",
+    "ngayDangKyThuongTru": {
+      "$date": "2023-01-01T00:00:00.000Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "000000000000000000200119"
+    },
+    "hoTen": "Trần Thành viên 57-1",
+    "ngaySinh": {
+      "$date": "2000-01-01T00:00:00.000Z"
+    },
+    "gioiTinh": "Nữ",
+    "hoKhau": {
+      "$oid": "000000000000000000100039"
+    },
+    "quanHeVoiChuHo": "Thành viên gia đình",
+    "ngayDangKyThuongTru": {
+      "$date": "2023-01-01T00:00:00.000Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "00000000000000000020011d"
+    },
+    "hoTen": "Lê Văn Chi 58",
+    "ngaySinh": {
+      "$date": "1980-01-01T00:00:00.000Z"
+    },
+    "gioiTinh": "Nam",
+    "hoKhau": {
+      "$oid": "00000000000000000010003a"
+    },
+    "quanHeVoiChuHo": "Chủ hộ",
+    "ngayDangKyThuongTru": {
+      "$date": "2023-01-01T00:00:00.000Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "00000000000000000020011e"
+    },
+    "hoTen": "Lê Thành viên 58-1",
+    "ngaySinh": {
+      "$date": "2000-01-01T00:00:00.000Z"
+    },
+    "gioiTinh": "Nữ",
+    "hoKhau": {
+      "$oid": "00000000000000000010003a"
+    },
+    "quanHeVoiChuHo": "Thành viên gia đình",
+    "ngayDangKyThuongTru": {
+      "$date": "2023-01-01T00:00:00.000Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "00000000000000000020011f"
+    },
+    "hoTen": "Lê Thành viên 58-2",
+    "ngaySinh": {
+      "$date": "2000-01-01T00:00:00.000Z"
+    },
+    "gioiTinh": "Nam",
+    "hoKhau": {
+      "$oid": "00000000000000000010003a"
+    },
+    "quanHeVoiChuHo": "Thành viên gia đình",
+    "ngayDangKyThuongTru": {
+      "$date": "2023-01-01T00:00:00.000Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "000000000000000000200122"
+    },
+    "hoTen": "Phạm Văn Dũng 59",
+    "ngaySinh": {
+      "$date": "1980-01-01T00:00:00.000Z"
+    },
+    "gioiTinh": "Nam",
+    "hoKhau": {
+      "$oid": "00000000000000000010003b"
+    },
+    "quanHeVoiChuHo": "Chủ hộ",
+    "ngayDangKyThuongTru": {
+      "$date": "2023-01-01T00:00:00.000Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "000000000000000000200123"
+    },
+    "hoTen": "Phạm Thành viên 59-1",
+    "ngaySinh": {
+      "$date": "2000-01-01T00:00:00.000Z"
+    },
+    "gioiTinh": "Nữ",
+    "hoKhau": {
+      "$oid": "00000000000000000010003b"
+    },
+    "quanHeVoiChuHo": "Thành viên gia đình",
+    "ngayDangKyThuongTru": {
+      "$date": "2023-01-01T00:00:00.000Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "000000000000000000200124"
+    },
+    "hoTen": "Phạm Thành viên 59-2",
+    "ngaySinh": {
+      "$date": "2000-01-01T00:00:00.000Z"
+    },
+    "gioiTinh": "Nam",
+    "hoKhau": {
+      "$oid": "00000000000000000010003b"
+    },
+    "quanHeVoiChuHo": "Thành viên gia đình",
+    "ngayDangKyThuongTru": {
+      "$date": "2023-01-01T00:00:00.000Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "000000000000000000200125"
+    },
+    "hoTen": "Phạm Thành viên 59-3",
+    "ngaySinh": {
+      "$date": "2000-01-01T00:00:00.000Z"
+    },
+    "gioiTinh": "Nữ",
+    "hoKhau": {
+      "$oid": "00000000000000000010003b"
+    },
+    "quanHeVoiChuHo": "Thành viên gia đình",
+    "ngayDangKyThuongTru": {
+      "$date": "2023-01-01T00:00:00.000Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "000000000000000000200127"
+    },
+    "hoTen": "Hoàng Văn Giang 60",
+    "ngaySinh": {
+      "$date": "1980-01-01T00:00:00.000Z"
+    },
+    "gioiTinh": "Nam",
+    "hoKhau": {
+      "$oid": "00000000000000000010003c"
+    },
+    "quanHeVoiChuHo": "Chủ hộ",
+    "ngayDangKyThuongTru": {
+      "$date": "2023-01-01T00:00:00.000Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "000000000000000000200128"
+    },
+    "hoTen": "Hoàng Thành viên 60-1",
+    "ngaySinh": {
+      "$date": "2000-01-01T00:00:00.000Z"
+    },
+    "gioiTinh": "Nữ",
+    "hoKhau": {
+      "$oid": "00000000000000000010003c"
+    },
+    "quanHeVoiChuHo": "Thành viên gia đình",
+    "ngayDangKyThuongTru": {
+      "$date": "2023-01-01T00:00:00.000Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "000000000000000000200129"
+    },
+    "hoTen": "Hoàng Thành viên 60-2",
+    "ngaySinh": {
+      "$date": "2000-01-01T00:00:00.000Z"
+    },
+    "gioiTinh": "Nam",
+    "hoKhau": {
+      "$oid": "00000000000000000010003c"
+    },
+    "quanHeVoiChuHo": "Thành viên gia đình",
+    "ngayDangKyThuongTru": {
+      "$date": "2023-01-01T00:00:00.000Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "00000000000000000020012a"
+    },
+    "hoTen": "Hoàng Thành viên 60-3",
+    "ngaySinh": {
+      "$date": "2000-01-01T00:00:00.000Z"
+    },
+    "gioiTinh": "Nữ",
+    "hoKhau": {
+      "$oid": "00000000000000000010003c"
+    },
+    "quanHeVoiChuHo": "Thành viên gia đình",
+    "ngayDangKyThuongTru": {
+      "$date": "2023-01-01T00:00:00.000Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "00000000000000000020012b"
+    },
+    "hoTen": "Hoàng Thành viên 60-4",
+    "ngaySinh": {
+      "$date": "2000-01-01T00:00:00.000Z"
+    },
+    "gioiTinh": "Nam",
+    "hoKhau": {
+      "$oid": "00000000000000000010003c"
+    },
+    "quanHeVoiChuHo": "Thành viên gia đình",
+    "ngayDangKyThuongTru": {
+      "$date": "2023-01-01T00:00:00.000Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "00000000000000000020012c"
+    },
+    "hoTen": "Nguyễn Văn An 61",
+    "ngaySinh": {
+      "$date": "1980-01-01T00:00:00.000Z"
+    },
+    "gioiTinh": "Nam",
+    "hoKhau": {
+      "$oid": "00000000000000000010003d"
+    },
+    "quanHeVoiChuHo": "Chủ hộ",
+    "ngayDangKyThuongTru": {
+      "$date": "2023-01-01T00:00:00.000Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "000000000000000000200131"
+    },
+    "hoTen": "Trần Văn Bình 62",
+    "ngaySinh": {
+      "$date": "1980-01-01T00:00:00.000Z"
+    },
+    "gioiTinh": "Nam",
+    "hoKhau": {
+      "$oid": "00000000000000000010003e"
+    },
+    "quanHeVoiChuHo": "Chủ hộ",
+    "ngayDangKyThuongTru": {
+      "$date": "2023-01-01T00:00:00.000Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "000000000000000000200132"
+    },
+    "hoTen": "Trần Thành viên 62-1",
+    "ngaySinh": {
+      "$date": "2000-01-01T00:00:00.000Z"
+    },
+    "gioiTinh": "Nữ",
+    "hoKhau": {
+      "$oid": "00000000000000000010003e"
+    },
+    "quanHeVoiChuHo": "Thành viên gia đình",
+    "ngayDangKyThuongTru": {
+      "$date": "2023-01-01T00:00:00.000Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "000000000000000000200136"
+    },
+    "hoTen": "Lê Văn Chi 63",
+    "ngaySinh": {
+      "$date": "1980-01-01T00:00:00.000Z"
+    },
+    "gioiTinh": "Nam",
+    "hoKhau": {
+      "$oid": "00000000000000000010003f"
+    },
+    "quanHeVoiChuHo": "Chủ hộ",
+    "ngayDangKyThuongTru": {
+      "$date": "2023-01-01T00:00:00.000Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "000000000000000000200137"
+    },
+    "hoTen": "Lê Thành viên 63-1",
+    "ngaySinh": {
+      "$date": "2000-01-01T00:00:00.000Z"
+    },
+    "gioiTinh": "Nữ",
+    "hoKhau": {
+      "$oid": "00000000000000000010003f"
+    },
+    "quanHeVoiChuHo": "Thành viên gia đình",
+    "ngayDangKyThuongTru": {
+      "$date": "2023-01-01T00:00:00.000Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "000000000000000000200138"
+    },
+    "hoTen": "Lê Thành viên 63-2",
+    "ngaySinh": {
+      "$date": "2000-01-01T00:00:00.000Z"
+    },
+    "gioiTinh": "Nam",
+    "hoKhau": {
+      "$oid": "00000000000000000010003f"
+    },
+    "quanHeVoiChuHo": "Thành viên gia đình",
+    "ngayDangKyThuongTru": {
+      "$date": "2023-01-01T00:00:00.000Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "00000000000000000020013b"
+    },
+    "hoTen": "Phạm Văn Dũng 64",
+    "ngaySinh": {
+      "$date": "1980-01-01T00:00:00.000Z"
+    },
+    "gioiTinh": "Nam",
+    "hoKhau": {
+      "$oid": "000000000000000000100040"
+    },
+    "quanHeVoiChuHo": "Chủ hộ",
+    "ngayDangKyThuongTru": {
+      "$date": "2023-01-01T00:00:00.000Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "00000000000000000020013c"
+    },
+    "hoTen": "Phạm Thành viên 64-1",
+    "ngaySinh": {
+      "$date": "2000-01-01T00:00:00.000Z"
+    },
+    "gioiTinh": "Nữ",
+    "hoKhau": {
+      "$oid": "000000000000000000100040"
+    },
+    "quanHeVoiChuHo": "Thành viên gia đình",
+    "ngayDangKyThuongTru": {
+      "$date": "2023-01-01T00:00:00.000Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "00000000000000000020013d"
+    },
+    "hoTen": "Phạm Thành viên 64-2",
+    "ngaySinh": {
+      "$date": "2000-01-01T00:00:00.000Z"
+    },
+    "gioiTinh": "Nam",
+    "hoKhau": {
+      "$oid": "000000000000000000100040"
+    },
+    "quanHeVoiChuHo": "Thành viên gia đình",
+    "ngayDangKyThuongTru": {
+      "$date": "2023-01-01T00:00:00.000Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "00000000000000000020013e"
+    },
+    "hoTen": "Phạm Thành viên 64-3",
+    "ngaySinh": {
+      "$date": "2000-01-01T00:00:00.000Z"
+    },
+    "gioiTinh": "Nữ",
+    "hoKhau": {
+      "$oid": "000000000000000000100040"
+    },
+    "quanHeVoiChuHo": "Thành viên gia đình",
+    "ngayDangKyThuongTru": {
+      "$date": "2023-01-01T00:00:00.000Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "000000000000000000200140"
+    },
+    "hoTen": "Hoàng Văn Giang 65",
+    "ngaySinh": {
+      "$date": "1980-01-01T00:00:00.000Z"
+    },
+    "gioiTinh": "Nam",
+    "hoKhau": {
+      "$oid": "000000000000000000100041"
+    },
+    "quanHeVoiChuHo": "Chủ hộ",
+    "ngayDangKyThuongTru": {
+      "$date": "2023-01-01T00:00:00.000Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "000000000000000000200141"
+    },
+    "hoTen": "Hoàng Thành viên 65-1",
+    "ngaySinh": {
+      "$date": "2000-01-01T00:00:00.000Z"
+    },
+    "gioiTinh": "Nữ",
+    "hoKhau": {
+      "$oid": "000000000000000000100041"
+    },
+    "quanHeVoiChuHo": "Thành viên gia đình",
+    "ngayDangKyThuongTru": {
+      "$date": "2023-01-01T00:00:00.000Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "000000000000000000200142"
+    },
+    "hoTen": "Hoàng Thành viên 65-2",
+    "ngaySinh": {
+      "$date": "2000-01-01T00:00:00.000Z"
+    },
+    "gioiTinh": "Nam",
+    "hoKhau": {
+      "$oid": "000000000000000000100041"
+    },
+    "quanHeVoiChuHo": "Thành viên gia đình",
+    "ngayDangKyThuongTru": {
+      "$date": "2023-01-01T00:00:00.000Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "000000000000000000200143"
+    },
+    "hoTen": "Hoàng Thành viên 65-3",
+    "ngaySinh": {
+      "$date": "2000-01-01T00:00:00.000Z"
+    },
+    "gioiTinh": "Nữ",
+    "hoKhau": {
+      "$oid": "000000000000000000100041"
+    },
+    "quanHeVoiChuHo": "Thành viên gia đình",
+    "ngayDangKyThuongTru": {
+      "$date": "2023-01-01T00:00:00.000Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "000000000000000000200144"
+    },
+    "hoTen": "Hoàng Thành viên 65-4",
+    "ngaySinh": {
+      "$date": "2000-01-01T00:00:00.000Z"
+    },
+    "gioiTinh": "Nam",
+    "hoKhau": {
+      "$oid": "000000000000000000100041"
+    },
+    "quanHeVoiChuHo": "Thành viên gia đình",
+    "ngayDangKyThuongTru": {
+      "$date": "2023-01-01T00:00:00.000Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "000000000000000000200145"
+    },
+    "hoTen": "Nguyễn Văn An 66",
+    "ngaySinh": {
+      "$date": "1980-01-01T00:00:00.000Z"
+    },
+    "gioiTinh": "Nam",
+    "hoKhau": {
+      "$oid": "000000000000000000100042"
+    },
+    "quanHeVoiChuHo": "Chủ hộ",
+    "ngayDangKyThuongTru": {
+      "$date": "2023-01-01T00:00:00.000Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "00000000000000000020014a"
+    },
+    "hoTen": "Trần Văn Bình 67",
+    "ngaySinh": {
+      "$date": "1980-01-01T00:00:00.000Z"
+    },
+    "gioiTinh": "Nam",
+    "hoKhau": {
+      "$oid": "000000000000000000100043"
+    },
+    "quanHeVoiChuHo": "Chủ hộ",
+    "ngayDangKyThuongTru": {
+      "$date": "2023-01-01T00:00:00.000Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "00000000000000000020014b"
+    },
+    "hoTen": "Trần Thành viên 67-1",
+    "ngaySinh": {
+      "$date": "2000-01-01T00:00:00.000Z"
+    },
+    "gioiTinh": "Nữ",
+    "hoKhau": {
+      "$oid": "000000000000000000100043"
+    },
+    "quanHeVoiChuHo": "Thành viên gia đình",
+    "ngayDangKyThuongTru": {
+      "$date": "2023-01-01T00:00:00.000Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "00000000000000000020014f"
+    },
+    "hoTen": "Lê Văn Chi 68",
+    "ngaySinh": {
+      "$date": "1980-01-01T00:00:00.000Z"
+    },
+    "gioiTinh": "Nam",
+    "hoKhau": {
+      "$oid": "000000000000000000100044"
+    },
+    "quanHeVoiChuHo": "Chủ hộ",
+    "ngayDangKyThuongTru": {
+      "$date": "2023-01-01T00:00:00.000Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "000000000000000000200150"
+    },
+    "hoTen": "Lê Thành viên 68-1",
+    "ngaySinh": {
+      "$date": "2000-01-01T00:00:00.000Z"
+    },
+    "gioiTinh": "Nữ",
+    "hoKhau": {
+      "$oid": "000000000000000000100044"
+    },
+    "quanHeVoiChuHo": "Thành viên gia đình",
+    "ngayDangKyThuongTru": {
+      "$date": "2023-01-01T00:00:00.000Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "000000000000000000200151"
+    },
+    "hoTen": "Lê Thành viên 68-2",
+    "ngaySinh": {
+      "$date": "2000-01-01T00:00:00.000Z"
+    },
+    "gioiTinh": "Nam",
+    "hoKhau": {
+      "$oid": "000000000000000000100044"
+    },
+    "quanHeVoiChuHo": "Thành viên gia đình",
+    "ngayDangKyThuongTru": {
+      "$date": "2023-01-01T00:00:00.000Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "000000000000000000200154"
+    },
+    "hoTen": "Phạm Văn Dũng 69",
+    "ngaySinh": {
+      "$date": "1980-01-01T00:00:00.000Z"
+    },
+    "gioiTinh": "Nam",
+    "hoKhau": {
+      "$oid": "000000000000000000100045"
+    },
+    "quanHeVoiChuHo": "Chủ hộ",
+    "ngayDangKyThuongTru": {
+      "$date": "2023-01-01T00:00:00.000Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "000000000000000000200155"
+    },
+    "hoTen": "Phạm Thành viên 69-1",
+    "ngaySinh": {
+      "$date": "2000-01-01T00:00:00.000Z"
+    },
+    "gioiTinh": "Nữ",
+    "hoKhau": {
+      "$oid": "000000000000000000100045"
+    },
+    "quanHeVoiChuHo": "Thành viên gia đình",
+    "ngayDangKyThuongTru": {
+      "$date": "2023-01-01T00:00:00.000Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "000000000000000000200156"
+    },
+    "hoTen": "Phạm Thành viên 69-2",
+    "ngaySinh": {
+      "$date": "2000-01-01T00:00:00.000Z"
+    },
+    "gioiTinh": "Nam",
+    "hoKhau": {
+      "$oid": "000000000000000000100045"
+    },
+    "quanHeVoiChuHo": "Thành viên gia đình",
+    "ngayDangKyThuongTru": {
+      "$date": "2023-01-01T00:00:00.000Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "000000000000000000200157"
+    },
+    "hoTen": "Phạm Thành viên 69-3",
+    "ngaySinh": {
+      "$date": "2000-01-01T00:00:00.000Z"
+    },
+    "gioiTinh": "Nữ",
+    "hoKhau": {
+      "$oid": "000000000000000000100045"
+    },
+    "quanHeVoiChuHo": "Thành viên gia đình",
+    "ngayDangKyThuongTru": {
+      "$date": "2023-01-01T00:00:00.000Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "000000000000000000200159"
+    },
+    "hoTen": "Hoàng Văn Giang 70",
+    "ngaySinh": {
+      "$date": "1980-01-01T00:00:00.000Z"
+    },
+    "gioiTinh": "Nam",
+    "hoKhau": {
+      "$oid": "000000000000000000100046"
+    },
+    "quanHeVoiChuHo": "Chủ hộ",
+    "ngayDangKyThuongTru": {
+      "$date": "2023-01-01T00:00:00.000Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "00000000000000000020015a"
+    },
+    "hoTen": "Hoàng Thành viên 70-1",
+    "ngaySinh": {
+      "$date": "2000-01-01T00:00:00.000Z"
+    },
+    "gioiTinh": "Nữ",
+    "hoKhau": {
+      "$oid": "000000000000000000100046"
+    },
+    "quanHeVoiChuHo": "Thành viên gia đình",
+    "ngayDangKyThuongTru": {
+      "$date": "2023-01-01T00:00:00.000Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "00000000000000000020015b"
+    },
+    "hoTen": "Hoàng Thành viên 70-2",
+    "ngaySinh": {
+      "$date": "2000-01-01T00:00:00.000Z"
+    },
+    "gioiTinh": "Nam",
+    "hoKhau": {
+      "$oid": "000000000000000000100046"
+    },
+    "quanHeVoiChuHo": "Thành viên gia đình",
+    "ngayDangKyThuongTru": {
+      "$date": "2023-01-01T00:00:00.000Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "00000000000000000020015c"
+    },
+    "hoTen": "Hoàng Thành viên 70-3",
+    "ngaySinh": {
+      "$date": "2000-01-01T00:00:00.000Z"
+    },
+    "gioiTinh": "Nữ",
+    "hoKhau": {
+      "$oid": "000000000000000000100046"
+    },
+    "quanHeVoiChuHo": "Thành viên gia đình",
+    "ngayDangKyThuongTru": {
+      "$date": "2023-01-01T00:00:00.000Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "00000000000000000020015d"
+    },
+    "hoTen": "Hoàng Thành viên 70-4",
+    "ngaySinh": {
+      "$date": "2000-01-01T00:00:00.000Z"
+    },
+    "gioiTinh": "Nam",
+    "hoKhau": {
+      "$oid": "000000000000000000100046"
+    },
+    "quanHeVoiChuHo": "Thành viên gia đình",
+    "ngayDangKyThuongTru": {
+      "$date": "2023-01-01T00:00:00.000Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "00000000000000000020015e"
+    },
+    "hoTen": "Nguyễn Văn An 71",
+    "ngaySinh": {
+      "$date": "1980-01-01T00:00:00.000Z"
+    },
+    "gioiTinh": "Nam",
+    "hoKhau": {
+      "$oid": "000000000000000000100047"
+    },
+    "quanHeVoiChuHo": "Chủ hộ",
+    "ngayDangKyThuongTru": {
+      "$date": "2023-01-01T00:00:00.000Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "000000000000000000200163"
+    },
+    "hoTen": "Trần Văn Bình 72",
+    "ngaySinh": {
+      "$date": "1980-01-01T00:00:00.000Z"
+    },
+    "gioiTinh": "Nam",
+    "hoKhau": {
+      "$oid": "000000000000000000100048"
+    },
+    "quanHeVoiChuHo": "Chủ hộ",
+    "ngayDangKyThuongTru": {
+      "$date": "2023-01-01T00:00:00.000Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "000000000000000000200164"
+    },
+    "hoTen": "Trần Thành viên 72-1",
+    "ngaySinh": {
+      "$date": "2000-01-01T00:00:00.000Z"
+    },
+    "gioiTinh": "Nữ",
+    "hoKhau": {
+      "$oid": "000000000000000000100048"
+    },
+    "quanHeVoiChuHo": "Thành viên gia đình",
+    "ngayDangKyThuongTru": {
+      "$date": "2023-01-01T00:00:00.000Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "000000000000000000200168"
+    },
+    "hoTen": "Lê Văn Chi 73",
+    "ngaySinh": {
+      "$date": "1980-01-01T00:00:00.000Z"
+    },
+    "gioiTinh": "Nam",
+    "hoKhau": {
+      "$oid": "000000000000000000100049"
+    },
+    "quanHeVoiChuHo": "Chủ hộ",
+    "ngayDangKyThuongTru": {
+      "$date": "2023-01-01T00:00:00.000Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "000000000000000000200169"
+    },
+    "hoTen": "Lê Thành viên 73-1",
+    "ngaySinh": {
+      "$date": "2000-01-01T00:00:00.000Z"
+    },
+    "gioiTinh": "Nữ",
+    "hoKhau": {
+      "$oid": "000000000000000000100049"
+    },
+    "quanHeVoiChuHo": "Thành viên gia đình",
+    "ngayDangKyThuongTru": {
+      "$date": "2023-01-01T00:00:00.000Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "00000000000000000020016a"
+    },
+    "hoTen": "Lê Thành viên 73-2",
+    "ngaySinh": {
+      "$date": "2000-01-01T00:00:00.000Z"
+    },
+    "gioiTinh": "Nam",
+    "hoKhau": {
+      "$oid": "000000000000000000100049"
+    },
+    "quanHeVoiChuHo": "Thành viên gia đình",
+    "ngayDangKyThuongTru": {
+      "$date": "2023-01-01T00:00:00.000Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "00000000000000000020016d"
+    },
+    "hoTen": "Phạm Văn Dũng 74",
+    "ngaySinh": {
+      "$date": "1980-01-01T00:00:00.000Z"
+    },
+    "gioiTinh": "Nam",
+    "hoKhau": {
+      "$oid": "00000000000000000010004a"
+    },
+    "quanHeVoiChuHo": "Chủ hộ",
+    "ngayDangKyThuongTru": {
+      "$date": "2023-01-01T00:00:00.000Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "00000000000000000020016e"
+    },
+    "hoTen": "Phạm Thành viên 74-1",
+    "ngaySinh": {
+      "$date": "2000-01-01T00:00:00.000Z"
+    },
+    "gioiTinh": "Nữ",
+    "hoKhau": {
+      "$oid": "00000000000000000010004a"
+    },
+    "quanHeVoiChuHo": "Thành viên gia đình",
+    "ngayDangKyThuongTru": {
+      "$date": "2023-01-01T00:00:00.000Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "00000000000000000020016f"
+    },
+    "hoTen": "Phạm Thành viên 74-2",
+    "ngaySinh": {
+      "$date": "2000-01-01T00:00:00.000Z"
+    },
+    "gioiTinh": "Nam",
+    "hoKhau": {
+      "$oid": "00000000000000000010004a"
+    },
+    "quanHeVoiChuHo": "Thành viên gia đình",
+    "ngayDangKyThuongTru": {
+      "$date": "2023-01-01T00:00:00.000Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "000000000000000000200170"
+    },
+    "hoTen": "Phạm Thành viên 74-3",
+    "ngaySinh": {
+      "$date": "2000-01-01T00:00:00.000Z"
+    },
+    "gioiTinh": "Nữ",
+    "hoKhau": {
+      "$oid": "00000000000000000010004a"
+    },
+    "quanHeVoiChuHo": "Thành viên gia đình",
+    "ngayDangKyThuongTru": {
+      "$date": "2023-01-01T00:00:00.000Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "000000000000000000200172"
+    },
+    "hoTen": "Hoàng Văn Giang 75",
+    "ngaySinh": {
+      "$date": "1980-01-01T00:00:00.000Z"
+    },
+    "gioiTinh": "Nam",
+    "hoKhau": {
+      "$oid": "00000000000000000010004b"
+    },
+    "quanHeVoiChuHo": "Chủ hộ",
+    "ngayDangKyThuongTru": {
+      "$date": "2023-01-01T00:00:00.000Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "000000000000000000200173"
+    },
+    "hoTen": "Hoàng Thành viên 75-1",
+    "ngaySinh": {
+      "$date": "2000-01-01T00:00:00.000Z"
+    },
+    "gioiTinh": "Nữ",
+    "hoKhau": {
+      "$oid": "00000000000000000010004b"
+    },
+    "quanHeVoiChuHo": "Thành viên gia đình",
+    "ngayDangKyThuongTru": {
+      "$date": "2023-01-01T00:00:00.000Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "000000000000000000200174"
+    },
+    "hoTen": "Hoàng Thành viên 75-2",
+    "ngaySinh": {
+      "$date": "2000-01-01T00:00:00.000Z"
+    },
+    "gioiTinh": "Nam",
+    "hoKhau": {
+      "$oid": "00000000000000000010004b"
+    },
+    "quanHeVoiChuHo": "Thành viên gia đình",
+    "ngayDangKyThuongTru": {
+      "$date": "2023-01-01T00:00:00.000Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "000000000000000000200175"
+    },
+    "hoTen": "Hoàng Thành viên 75-3",
+    "ngaySinh": {
+      "$date": "2000-01-01T00:00:00.000Z"
+    },
+    "gioiTinh": "Nữ",
+    "hoKhau": {
+      "$oid": "00000000000000000010004b"
+    },
+    "quanHeVoiChuHo": "Thành viên gia đình",
+    "ngayDangKyThuongTru": {
+      "$date": "2023-01-01T00:00:00.000Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "000000000000000000200176"
+    },
+    "hoTen": "Hoàng Thành viên 75-4",
+    "ngaySinh": {
+      "$date": "2000-01-01T00:00:00.000Z"
+    },
+    "gioiTinh": "Nam",
+    "hoKhau": {
+      "$oid": "00000000000000000010004b"
+    },
+    "quanHeVoiChuHo": "Thành viên gia đình",
+    "ngayDangKyThuongTru": {
+      "$date": "2023-01-01T00:00:00.000Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "000000000000000000200177"
+    },
+    "hoTen": "Nguyễn Văn An 76",
+    "ngaySinh": {
+      "$date": "1980-01-01T00:00:00.000Z"
+    },
+    "gioiTinh": "Nam",
+    "hoKhau": {
+      "$oid": "00000000000000000010004c"
+    },
+    "quanHeVoiChuHo": "Chủ hộ",
+    "ngayDangKyThuongTru": {
+      "$date": "2023-01-01T00:00:00.000Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "00000000000000000020017c"
+    },
+    "hoTen": "Trần Văn Bình 77",
+    "ngaySinh": {
+      "$date": "1980-01-01T00:00:00.000Z"
+    },
+    "gioiTinh": "Nam",
+    "hoKhau": {
+      "$oid": "00000000000000000010004d"
+    },
+    "quanHeVoiChuHo": "Chủ hộ",
+    "ngayDangKyThuongTru": {
+      "$date": "2023-01-01T00:00:00.000Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "00000000000000000020017d"
+    },
+    "hoTen": "Trần Thành viên 77-1",
+    "ngaySinh": {
+      "$date": "2000-01-01T00:00:00.000Z"
+    },
+    "gioiTinh": "Nữ",
+    "hoKhau": {
+      "$oid": "00000000000000000010004d"
+    },
+    "quanHeVoiChuHo": "Thành viên gia đình",
+    "ngayDangKyThuongTru": {
+      "$date": "2023-01-01T00:00:00.000Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "000000000000000000200181"
+    },
+    "hoTen": "Lê Văn Chi 78",
+    "ngaySinh": {
+      "$date": "1980-01-01T00:00:00.000Z"
+    },
+    "gioiTinh": "Nam",
+    "hoKhau": {
+      "$oid": "00000000000000000010004e"
+    },
+    "quanHeVoiChuHo": "Chủ hộ",
+    "ngayDangKyThuongTru": {
+      "$date": "2023-01-01T00:00:00.000Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "000000000000000000200182"
+    },
+    "hoTen": "Lê Thành viên 78-1",
+    "ngaySinh": {
+      "$date": "2000-01-01T00:00:00.000Z"
+    },
+    "gioiTinh": "Nữ",
+    "hoKhau": {
+      "$oid": "00000000000000000010004e"
+    },
+    "quanHeVoiChuHo": "Thành viên gia đình",
+    "ngayDangKyThuongTru": {
+      "$date": "2023-01-01T00:00:00.000Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "000000000000000000200183"
+    },
+    "hoTen": "Lê Thành viên 78-2",
+    "ngaySinh": {
+      "$date": "2000-01-01T00:00:00.000Z"
+    },
+    "gioiTinh": "Nam",
+    "hoKhau": {
+      "$oid": "00000000000000000010004e"
+    },
+    "quanHeVoiChuHo": "Thành viên gia đình",
+    "ngayDangKyThuongTru": {
+      "$date": "2023-01-01T00:00:00.000Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "000000000000000000200186"
+    },
+    "hoTen": "Phạm Văn Dũng 79",
+    "ngaySinh": {
+      "$date": "1980-01-01T00:00:00.000Z"
+    },
+    "gioiTinh": "Nam",
+    "hoKhau": {
+      "$oid": "00000000000000000010004f"
+    },
+    "quanHeVoiChuHo": "Chủ hộ",
+    "ngayDangKyThuongTru": {
+      "$date": "2023-01-01T00:00:00.000Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "000000000000000000200187"
+    },
+    "hoTen": "Phạm Thành viên 79-1",
+    "ngaySinh": {
+      "$date": "2000-01-01T00:00:00.000Z"
+    },
+    "gioiTinh": "Nữ",
+    "hoKhau": {
+      "$oid": "00000000000000000010004f"
+    },
+    "quanHeVoiChuHo": "Thành viên gia đình",
+    "ngayDangKyThuongTru": {
+      "$date": "2023-01-01T00:00:00.000Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "000000000000000000200188"
+    },
+    "hoTen": "Phạm Thành viên 79-2",
+    "ngaySinh": {
+      "$date": "2000-01-01T00:00:00.000Z"
+    },
+    "gioiTinh": "Nam",
+    "hoKhau": {
+      "$oid": "00000000000000000010004f"
+    },
+    "quanHeVoiChuHo": "Thành viên gia đình",
+    "ngayDangKyThuongTru": {
+      "$date": "2023-01-01T00:00:00.000Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "000000000000000000200189"
+    },
+    "hoTen": "Phạm Thành viên 79-3",
+    "ngaySinh": {
+      "$date": "2000-01-01T00:00:00.000Z"
+    },
+    "gioiTinh": "Nữ",
+    "hoKhau": {
+      "$oid": "00000000000000000010004f"
+    },
+    "quanHeVoiChuHo": "Thành viên gia đình",
+    "ngayDangKyThuongTru": {
+      "$date": "2023-01-01T00:00:00.000Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "00000000000000000020018b"
+    },
+    "hoTen": "Hoàng Văn Giang 80",
+    "ngaySinh": {
+      "$date": "1980-01-01T00:00:00.000Z"
+    },
+    "gioiTinh": "Nam",
+    "hoKhau": {
+      "$oid": "000000000000000000100050"
+    },
+    "quanHeVoiChuHo": "Chủ hộ",
+    "ngayDangKyThuongTru": {
+      "$date": "2023-01-01T00:00:00.000Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "00000000000000000020018c"
+    },
+    "hoTen": "Hoàng Thành viên 80-1",
+    "ngaySinh": {
+      "$date": "2000-01-01T00:00:00.000Z"
+    },
+    "gioiTinh": "Nữ",
+    "hoKhau": {
+      "$oid": "000000000000000000100050"
+    },
+    "quanHeVoiChuHo": "Thành viên gia đình",
+    "ngayDangKyThuongTru": {
+      "$date": "2023-01-01T00:00:00.000Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "00000000000000000020018d"
+    },
+    "hoTen": "Hoàng Thành viên 80-2",
+    "ngaySinh": {
+      "$date": "2000-01-01T00:00:00.000Z"
+    },
+    "gioiTinh": "Nam",
+    "hoKhau": {
+      "$oid": "000000000000000000100050"
+    },
+    "quanHeVoiChuHo": "Thành viên gia đình",
+    "ngayDangKyThuongTru": {
+      "$date": "2023-01-01T00:00:00.000Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "00000000000000000020018e"
+    },
+    "hoTen": "Hoàng Thành viên 80-3",
+    "ngaySinh": {
+      "$date": "2000-01-01T00:00:00.000Z"
+    },
+    "gioiTinh": "Nữ",
+    "hoKhau": {
+      "$oid": "000000000000000000100050"
+    },
+    "quanHeVoiChuHo": "Thành viên gia đình",
+    "ngayDangKyThuongTru": {
+      "$date": "2023-01-01T00:00:00.000Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "00000000000000000020018f"
+    },
+    "hoTen": "Hoàng Thành viên 80-4",
+    "ngaySinh": {
+      "$date": "2000-01-01T00:00:00.000Z"
+    },
+    "gioiTinh": "Nam",
+    "hoKhau": {
+      "$oid": "000000000000000000100050"
+    },
+    "quanHeVoiChuHo": "Thành viên gia đình",
+    "ngayDangKyThuongTru": {
+      "$date": "2023-01-01T00:00:00.000Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "000000000000000000200190"
+    },
+    "hoTen": "Nguyễn Văn An 81",
+    "ngaySinh": {
+      "$date": "1980-01-01T00:00:00.000Z"
+    },
+    "gioiTinh": "Nam",
+    "hoKhau": {
+      "$oid": "000000000000000000100051"
+    },
+    "quanHeVoiChuHo": "Chủ hộ",
+    "ngayDangKyThuongTru": {
+      "$date": "2023-01-01T00:00:00.000Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "000000000000000000200195"
+    },
+    "hoTen": "Trần Văn Bình 82",
+    "ngaySinh": {
+      "$date": "1980-01-01T00:00:00.000Z"
+    },
+    "gioiTinh": "Nam",
+    "hoKhau": {
+      "$oid": "000000000000000000100052"
+    },
+    "quanHeVoiChuHo": "Chủ hộ",
+    "ngayDangKyThuongTru": {
+      "$date": "2023-01-01T00:00:00.000Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "000000000000000000200196"
+    },
+    "hoTen": "Trần Thành viên 82-1",
+    "ngaySinh": {
+      "$date": "2000-01-01T00:00:00.000Z"
+    },
+    "gioiTinh": "Nữ",
+    "hoKhau": {
+      "$oid": "000000000000000000100052"
+    },
+    "quanHeVoiChuHo": "Thành viên gia đình",
+    "ngayDangKyThuongTru": {
+      "$date": "2023-01-01T00:00:00.000Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "00000000000000000020019a"
+    },
+    "hoTen": "Lê Văn Chi 83",
+    "ngaySinh": {
+      "$date": "1980-01-01T00:00:00.000Z"
+    },
+    "gioiTinh": "Nam",
+    "hoKhau": {
+      "$oid": "000000000000000000100053"
+    },
+    "quanHeVoiChuHo": "Chủ hộ",
+    "ngayDangKyThuongTru": {
+      "$date": "2023-01-01T00:00:00.000Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "00000000000000000020019b"
+    },
+    "hoTen": "Lê Thành viên 83-1",
+    "ngaySinh": {
+      "$date": "2000-01-01T00:00:00.000Z"
+    },
+    "gioiTinh": "Nữ",
+    "hoKhau": {
+      "$oid": "000000000000000000100053"
+    },
+    "quanHeVoiChuHo": "Thành viên gia đình",
+    "ngayDangKyThuongTru": {
+      "$date": "2023-01-01T00:00:00.000Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "00000000000000000020019c"
+    },
+    "hoTen": "Lê Thành viên 83-2",
+    "ngaySinh": {
+      "$date": "2000-01-01T00:00:00.000Z"
+    },
+    "gioiTinh": "Nam",
+    "hoKhau": {
+      "$oid": "000000000000000000100053"
+    },
+    "quanHeVoiChuHo": "Thành viên gia đình",
+    "ngayDangKyThuongTru": {
+      "$date": "2023-01-01T00:00:00.000Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "00000000000000000020019f"
+    },
+    "hoTen": "Phạm Văn Dũng 84",
+    "ngaySinh": {
+      "$date": "1980-01-01T00:00:00.000Z"
+    },
+    "gioiTinh": "Nam",
+    "hoKhau": {
+      "$oid": "000000000000000000100054"
+    },
+    "quanHeVoiChuHo": "Chủ hộ",
+    "ngayDangKyThuongTru": {
+      "$date": "2023-01-01T00:00:00.000Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "0000000000000000002001a0"
+    },
+    "hoTen": "Phạm Thành viên 84-1",
+    "ngaySinh": {
+      "$date": "2000-01-01T00:00:00.000Z"
+    },
+    "gioiTinh": "Nữ",
+    "hoKhau": {
+      "$oid": "000000000000000000100054"
+    },
+    "quanHeVoiChuHo": "Thành viên gia đình",
+    "ngayDangKyThuongTru": {
+      "$date": "2023-01-01T00:00:00.000Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "0000000000000000002001a1"
+    },
+    "hoTen": "Phạm Thành viên 84-2",
+    "ngaySinh": {
+      "$date": "2000-01-01T00:00:00.000Z"
+    },
+    "gioiTinh": "Nam",
+    "hoKhau": {
+      "$oid": "000000000000000000100054"
+    },
+    "quanHeVoiChuHo": "Thành viên gia đình",
+    "ngayDangKyThuongTru": {
+      "$date": "2023-01-01T00:00:00.000Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "0000000000000000002001a2"
+    },
+    "hoTen": "Phạm Thành viên 84-3",
+    "ngaySinh": {
+      "$date": "2000-01-01T00:00:00.000Z"
+    },
+    "gioiTinh": "Nữ",
+    "hoKhau": {
+      "$oid": "000000000000000000100054"
+    },
+    "quanHeVoiChuHo": "Thành viên gia đình",
+    "ngayDangKyThuongTru": {
+      "$date": "2023-01-01T00:00:00.000Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "0000000000000000002001a4"
+    },
+    "hoTen": "Hoàng Văn Giang 85",
+    "ngaySinh": {
+      "$date": "1980-01-01T00:00:00.000Z"
+    },
+    "gioiTinh": "Nam",
+    "hoKhau": {
+      "$oid": "000000000000000000100055"
+    },
+    "quanHeVoiChuHo": "Chủ hộ",
+    "ngayDangKyThuongTru": {
+      "$date": "2023-01-01T00:00:00.000Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "0000000000000000002001a5"
+    },
+    "hoTen": "Hoàng Thành viên 85-1",
+    "ngaySinh": {
+      "$date": "2000-01-01T00:00:00.000Z"
+    },
+    "gioiTinh": "Nữ",
+    "hoKhau": {
+      "$oid": "000000000000000000100055"
+    },
+    "quanHeVoiChuHo": "Thành viên gia đình",
+    "ngayDangKyThuongTru": {
+      "$date": "2023-01-01T00:00:00.000Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "0000000000000000002001a6"
+    },
+    "hoTen": "Hoàng Thành viên 85-2",
+    "ngaySinh": {
+      "$date": "2000-01-01T00:00:00.000Z"
+    },
+    "gioiTinh": "Nam",
+    "hoKhau": {
+      "$oid": "000000000000000000100055"
+    },
+    "quanHeVoiChuHo": "Thành viên gia đình",
+    "ngayDangKyThuongTru": {
+      "$date": "2023-01-01T00:00:00.000Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "0000000000000000002001a7"
+    },
+    "hoTen": "Hoàng Thành viên 85-3",
+    "ngaySinh": {
+      "$date": "2000-01-01T00:00:00.000Z"
+    },
+    "gioiTinh": "Nữ",
+    "hoKhau": {
+      "$oid": "000000000000000000100055"
+    },
+    "quanHeVoiChuHo": "Thành viên gia đình",
+    "ngayDangKyThuongTru": {
+      "$date": "2023-01-01T00:00:00.000Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "0000000000000000002001a8"
+    },
+    "hoTen": "Hoàng Thành viên 85-4",
+    "ngaySinh": {
+      "$date": "2000-01-01T00:00:00.000Z"
+    },
+    "gioiTinh": "Nam",
+    "hoKhau": {
+      "$oid": "000000000000000000100055"
+    },
+    "quanHeVoiChuHo": "Thành viên gia đình",
+    "ngayDangKyThuongTru": {
+      "$date": "2023-01-01T00:00:00.000Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "0000000000000000002001a9"
+    },
+    "hoTen": "Nguyễn Văn An 86",
+    "ngaySinh": {
+      "$date": "1980-01-01T00:00:00.000Z"
+    },
+    "gioiTinh": "Nam",
+    "hoKhau": {
+      "$oid": "000000000000000000100056"
+    },
+    "quanHeVoiChuHo": "Chủ hộ",
+    "ngayDangKyThuongTru": {
+      "$date": "2023-01-01T00:00:00.000Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "0000000000000000002001ae"
+    },
+    "hoTen": "Trần Văn Bình 87",
+    "ngaySinh": {
+      "$date": "1980-01-01T00:00:00.000Z"
+    },
+    "gioiTinh": "Nam",
+    "hoKhau": {
+      "$oid": "000000000000000000100057"
+    },
+    "quanHeVoiChuHo": "Chủ hộ",
+    "ngayDangKyThuongTru": {
+      "$date": "2023-01-01T00:00:00.000Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "0000000000000000002001af"
+    },
+    "hoTen": "Trần Thành viên 87-1",
+    "ngaySinh": {
+      "$date": "2000-01-01T00:00:00.000Z"
+    },
+    "gioiTinh": "Nữ",
+    "hoKhau": {
+      "$oid": "000000000000000000100057"
+    },
+    "quanHeVoiChuHo": "Thành viên gia đình",
+    "ngayDangKyThuongTru": {
+      "$date": "2023-01-01T00:00:00.000Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "0000000000000000002001b3"
+    },
+    "hoTen": "Lê Văn Chi 88",
+    "ngaySinh": {
+      "$date": "1980-01-01T00:00:00.000Z"
+    },
+    "gioiTinh": "Nam",
+    "hoKhau": {
+      "$oid": "000000000000000000100058"
+    },
+    "quanHeVoiChuHo": "Chủ hộ",
+    "ngayDangKyThuongTru": {
+      "$date": "2023-01-01T00:00:00.000Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "0000000000000000002001b4"
+    },
+    "hoTen": "Lê Thành viên 88-1",
+    "ngaySinh": {
+      "$date": "2000-01-01T00:00:00.000Z"
+    },
+    "gioiTinh": "Nữ",
+    "hoKhau": {
+      "$oid": "000000000000000000100058"
+    },
+    "quanHeVoiChuHo": "Thành viên gia đình",
+    "ngayDangKyThuongTru": {
+      "$date": "2023-01-01T00:00:00.000Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "0000000000000000002001b5"
+    },
+    "hoTen": "Lê Thành viên 88-2",
+    "ngaySinh": {
+      "$date": "2000-01-01T00:00:00.000Z"
+    },
+    "gioiTinh": "Nam",
+    "hoKhau": {
+      "$oid": "000000000000000000100058"
+    },
+    "quanHeVoiChuHo": "Thành viên gia đình",
+    "ngayDangKyThuongTru": {
+      "$date": "2023-01-01T00:00:00.000Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "0000000000000000002001b8"
+    },
+    "hoTen": "Phạm Văn Dũng 89",
+    "ngaySinh": {
+      "$date": "1980-01-01T00:00:00.000Z"
+    },
+    "gioiTinh": "Nam",
+    "hoKhau": {
+      "$oid": "000000000000000000100059"
+    },
+    "quanHeVoiChuHo": "Chủ hộ",
+    "ngayDangKyThuongTru": {
+      "$date": "2023-01-01T00:00:00.000Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "0000000000000000002001b9"
+    },
+    "hoTen": "Phạm Thành viên 89-1",
+    "ngaySinh": {
+      "$date": "2000-01-01T00:00:00.000Z"
+    },
+    "gioiTinh": "Nữ",
+    "hoKhau": {
+      "$oid": "000000000000000000100059"
+    },
+    "quanHeVoiChuHo": "Thành viên gia đình",
+    "ngayDangKyThuongTru": {
+      "$date": "2023-01-01T00:00:00.000Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "0000000000000000002001ba"
+    },
+    "hoTen": "Phạm Thành viên 89-2",
+    "ngaySinh": {
+      "$date": "2000-01-01T00:00:00.000Z"
+    },
+    "gioiTinh": "Nam",
+    "hoKhau": {
+      "$oid": "000000000000000000100059"
+    },
+    "quanHeVoiChuHo": "Thành viên gia đình",
+    "ngayDangKyThuongTru": {
+      "$date": "2023-01-01T00:00:00.000Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "0000000000000000002001bb"
+    },
+    "hoTen": "Phạm Thành viên 89-3",
+    "ngaySinh": {
+      "$date": "2000-01-01T00:00:00.000Z"
+    },
+    "gioiTinh": "Nữ",
+    "hoKhau": {
+      "$oid": "000000000000000000100059"
+    },
+    "quanHeVoiChuHo": "Thành viên gia đình",
+    "ngayDangKyThuongTru": {
+      "$date": "2023-01-01T00:00:00.000Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "0000000000000000002001bd"
+    },
+    "hoTen": "Hoàng Văn Giang 90",
+    "ngaySinh": {
+      "$date": "1980-01-01T00:00:00.000Z"
+    },
+    "gioiTinh": "Nam",
+    "hoKhau": {
+      "$oid": "00000000000000000010005a"
+    },
+    "quanHeVoiChuHo": "Chủ hộ",
+    "ngayDangKyThuongTru": {
+      "$date": "2023-01-01T00:00:00.000Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "0000000000000000002001be"
+    },
+    "hoTen": "Hoàng Thành viên 90-1",
+    "ngaySinh": {
+      "$date": "2000-01-01T00:00:00.000Z"
+    },
+    "gioiTinh": "Nữ",
+    "hoKhau": {
+      "$oid": "00000000000000000010005a"
+    },
+    "quanHeVoiChuHo": "Thành viên gia đình",
+    "ngayDangKyThuongTru": {
+      "$date": "2023-01-01T00:00:00.000Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "0000000000000000002001bf"
+    },
+    "hoTen": "Hoàng Thành viên 90-2",
+    "ngaySinh": {
+      "$date": "2000-01-01T00:00:00.000Z"
+    },
+    "gioiTinh": "Nam",
+    "hoKhau": {
+      "$oid": "00000000000000000010005a"
+    },
+    "quanHeVoiChuHo": "Thành viên gia đình",
+    "ngayDangKyThuongTru": {
+      "$date": "2023-01-01T00:00:00.000Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "0000000000000000002001c0"
+    },
+    "hoTen": "Hoàng Thành viên 90-3",
+    "ngaySinh": {
+      "$date": "2000-01-01T00:00:00.000Z"
+    },
+    "gioiTinh": "Nữ",
+    "hoKhau": {
+      "$oid": "00000000000000000010005a"
+    },
+    "quanHeVoiChuHo": "Thành viên gia đình",
+    "ngayDangKyThuongTru": {
+      "$date": "2023-01-01T00:00:00.000Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "0000000000000000002001c1"
+    },
+    "hoTen": "Hoàng Thành viên 90-4",
+    "ngaySinh": {
+      "$date": "2000-01-01T00:00:00.000Z"
+    },
+    "gioiTinh": "Nam",
+    "hoKhau": {
+      "$oid": "00000000000000000010005a"
+    },
+    "quanHeVoiChuHo": "Thành viên gia đình",
+    "ngayDangKyThuongTru": {
+      "$date": "2023-01-01T00:00:00.000Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "0000000000000000002001c2"
+    },
+    "hoTen": "Nguyễn Văn An 91",
+    "ngaySinh": {
+      "$date": "1980-01-01T00:00:00.000Z"
+    },
+    "gioiTinh": "Nam",
+    "hoKhau": {
+      "$oid": "00000000000000000010005b"
+    },
+    "quanHeVoiChuHo": "Chủ hộ",
+    "ngayDangKyThuongTru": {
+      "$date": "2023-01-01T00:00:00.000Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "0000000000000000002001c7"
+    },
+    "hoTen": "Trần Văn Bình 92",
+    "ngaySinh": {
+      "$date": "1980-01-01T00:00:00.000Z"
+    },
+    "gioiTinh": "Nam",
+    "hoKhau": {
+      "$oid": "00000000000000000010005c"
+    },
+    "quanHeVoiChuHo": "Chủ hộ",
+    "ngayDangKyThuongTru": {
+      "$date": "2023-01-01T00:00:00.000Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "0000000000000000002001c8"
+    },
+    "hoTen": "Trần Thành viên 92-1",
+    "ngaySinh": {
+      "$date": "2000-01-01T00:00:00.000Z"
+    },
+    "gioiTinh": "Nữ",
+    "hoKhau": {
+      "$oid": "00000000000000000010005c"
+    },
+    "quanHeVoiChuHo": "Thành viên gia đình",
+    "ngayDangKyThuongTru": {
+      "$date": "2023-01-01T00:00:00.000Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "0000000000000000002001cc"
+    },
+    "hoTen": "Lê Văn Chi 93",
+    "ngaySinh": {
+      "$date": "1980-01-01T00:00:00.000Z"
+    },
+    "gioiTinh": "Nam",
+    "hoKhau": {
+      "$oid": "00000000000000000010005d"
+    },
+    "quanHeVoiChuHo": "Chủ hộ",
+    "ngayDangKyThuongTru": {
+      "$date": "2023-01-01T00:00:00.000Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "0000000000000000002001cd"
+    },
+    "hoTen": "Lê Thành viên 93-1",
+    "ngaySinh": {
+      "$date": "2000-01-01T00:00:00.000Z"
+    },
+    "gioiTinh": "Nữ",
+    "hoKhau": {
+      "$oid": "00000000000000000010005d"
+    },
+    "quanHeVoiChuHo": "Thành viên gia đình",
+    "ngayDangKyThuongTru": {
+      "$date": "2023-01-01T00:00:00.000Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "0000000000000000002001ce"
+    },
+    "hoTen": "Lê Thành viên 93-2",
+    "ngaySinh": {
+      "$date": "2000-01-01T00:00:00.000Z"
+    },
+    "gioiTinh": "Nam",
+    "hoKhau": {
+      "$oid": "00000000000000000010005d"
+    },
+    "quanHeVoiChuHo": "Thành viên gia đình",
+    "ngayDangKyThuongTru": {
+      "$date": "2023-01-01T00:00:00.000Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "0000000000000000002001d1"
+    },
+    "hoTen": "Phạm Văn Dũng 94",
+    "ngaySinh": {
+      "$date": "1980-01-01T00:00:00.000Z"
+    },
+    "gioiTinh": "Nam",
+    "hoKhau": {
+      "$oid": "00000000000000000010005e"
+    },
+    "quanHeVoiChuHo": "Chủ hộ",
+    "ngayDangKyThuongTru": {
+      "$date": "2023-01-01T00:00:00.000Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "0000000000000000002001d2"
+    },
+    "hoTen": "Phạm Thành viên 94-1",
+    "ngaySinh": {
+      "$date": "2000-01-01T00:00:00.000Z"
+    },
+    "gioiTinh": "Nữ",
+    "hoKhau": {
+      "$oid": "00000000000000000010005e"
+    },
+    "quanHeVoiChuHo": "Thành viên gia đình",
+    "ngayDangKyThuongTru": {
+      "$date": "2023-01-01T00:00:00.000Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "0000000000000000002001d3"
+    },
+    "hoTen": "Phạm Thành viên 94-2",
+    "ngaySinh": {
+      "$date": "2000-01-01T00:00:00.000Z"
+    },
+    "gioiTinh": "Nam",
+    "hoKhau": {
+      "$oid": "00000000000000000010005e"
+    },
+    "quanHeVoiChuHo": "Thành viên gia đình",
+    "ngayDangKyThuongTru": {
+      "$date": "2023-01-01T00:00:00.000Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "0000000000000000002001d4"
+    },
+    "hoTen": "Phạm Thành viên 94-3",
+    "ngaySinh": {
+      "$date": "2000-01-01T00:00:00.000Z"
+    },
+    "gioiTinh": "Nữ",
+    "hoKhau": {
+      "$oid": "00000000000000000010005e"
+    },
+    "quanHeVoiChuHo": "Thành viên gia đình",
+    "ngayDangKyThuongTru": {
+      "$date": "2023-01-01T00:00:00.000Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "0000000000000000002001d6"
+    },
+    "hoTen": "Hoàng Văn Giang 95",
+    "ngaySinh": {
+      "$date": "1980-01-01T00:00:00.000Z"
+    },
+    "gioiTinh": "Nam",
+    "hoKhau": {
+      "$oid": "00000000000000000010005f"
+    },
+    "quanHeVoiChuHo": "Chủ hộ",
+    "ngayDangKyThuongTru": {
+      "$date": "2023-01-01T00:00:00.000Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "0000000000000000002001d7"
+    },
+    "hoTen": "Hoàng Thành viên 95-1",
+    "ngaySinh": {
+      "$date": "2000-01-01T00:00:00.000Z"
+    },
+    "gioiTinh": "Nữ",
+    "hoKhau": {
+      "$oid": "00000000000000000010005f"
+    },
+    "quanHeVoiChuHo": "Thành viên gia đình",
+    "ngayDangKyThuongTru": {
+      "$date": "2023-01-01T00:00:00.000Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "0000000000000000002001d8"
+    },
+    "hoTen": "Hoàng Thành viên 95-2",
+    "ngaySinh": {
+      "$date": "2000-01-01T00:00:00.000Z"
+    },
+    "gioiTinh": "Nam",
+    "hoKhau": {
+      "$oid": "00000000000000000010005f"
+    },
+    "quanHeVoiChuHo": "Thành viên gia đình",
+    "ngayDangKyThuongTru": {
+      "$date": "2023-01-01T00:00:00.000Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "0000000000000000002001d9"
+    },
+    "hoTen": "Hoàng Thành viên 95-3",
+    "ngaySinh": {
+      "$date": "2000-01-01T00:00:00.000Z"
+    },
+    "gioiTinh": "Nữ",
+    "hoKhau": {
+      "$oid": "00000000000000000010005f"
+    },
+    "quanHeVoiChuHo": "Thành viên gia đình",
+    "ngayDangKyThuongTru": {
+      "$date": "2023-01-01T00:00:00.000Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "0000000000000000002001da"
+    },
+    "hoTen": "Hoàng Thành viên 95-4",
+    "ngaySinh": {
+      "$date": "2000-01-01T00:00:00.000Z"
+    },
+    "gioiTinh": "Nam",
+    "hoKhau": {
+      "$oid": "00000000000000000010005f"
+    },
+    "quanHeVoiChuHo": "Thành viên gia đình",
+    "ngayDangKyThuongTru": {
+      "$date": "2023-01-01T00:00:00.000Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "0000000000000000002001db"
+    },
+    "hoTen": "Nguyễn Văn An 96",
+    "ngaySinh": {
+      "$date": "1980-01-01T00:00:00.000Z"
+    },
+    "gioiTinh": "Nam",
+    "hoKhau": {
+      "$oid": "000000000000000000100060"
+    },
+    "quanHeVoiChuHo": "Chủ hộ",
+    "ngayDangKyThuongTru": {
+      "$date": "2023-01-01T00:00:00.000Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "0000000000000000002001e0"
+    },
+    "hoTen": "Trần Văn Bình 97",
+    "ngaySinh": {
+      "$date": "1980-01-01T00:00:00.000Z"
+    },
+    "gioiTinh": "Nam",
+    "hoKhau": {
+      "$oid": "000000000000000000100061"
+    },
+    "quanHeVoiChuHo": "Chủ hộ",
+    "ngayDangKyThuongTru": {
+      "$date": "2023-01-01T00:00:00.000Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "0000000000000000002001e1"
+    },
+    "hoTen": "Trần Thành viên 97-1",
+    "ngaySinh": {
+      "$date": "2000-01-01T00:00:00.000Z"
+    },
+    "gioiTinh": "Nữ",
+    "hoKhau": {
+      "$oid": "000000000000000000100061"
+    },
+    "quanHeVoiChuHo": "Thành viên gia đình",
+    "ngayDangKyThuongTru": {
+      "$date": "2023-01-01T00:00:00.000Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "0000000000000000002001e5"
+    },
+    "hoTen": "Lê Văn Chi 98",
+    "ngaySinh": {
+      "$date": "1980-01-01T00:00:00.000Z"
+    },
+    "gioiTinh": "Nam",
+    "hoKhau": {
+      "$oid": "000000000000000000100062"
+    },
+    "quanHeVoiChuHo": "Chủ hộ",
+    "ngayDangKyThuongTru": {
+      "$date": "2023-01-01T00:00:00.000Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "0000000000000000002001e6"
+    },
+    "hoTen": "Lê Thành viên 98-1",
+    "ngaySinh": {
+      "$date": "2000-01-01T00:00:00.000Z"
+    },
+    "gioiTinh": "Nữ",
+    "hoKhau": {
+      "$oid": "000000000000000000100062"
+    },
+    "quanHeVoiChuHo": "Thành viên gia đình",
+    "ngayDangKyThuongTru": {
+      "$date": "2023-01-01T00:00:00.000Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "0000000000000000002001e7"
+    },
+    "hoTen": "Lê Thành viên 98-2",
+    "ngaySinh": {
+      "$date": "2000-01-01T00:00:00.000Z"
+    },
+    "gioiTinh": "Nam",
+    "hoKhau": {
+      "$oid": "000000000000000000100062"
+    },
+    "quanHeVoiChuHo": "Thành viên gia đình",
+    "ngayDangKyThuongTru": {
+      "$date": "2023-01-01T00:00:00.000Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "0000000000000000002001ea"
+    },
+    "hoTen": "Phạm Văn Dũng 99",
+    "ngaySinh": {
+      "$date": "1980-01-01T00:00:00.000Z"
+    },
+    "gioiTinh": "Nam",
+    "hoKhau": {
+      "$oid": "000000000000000000100063"
+    },
+    "quanHeVoiChuHo": "Chủ hộ",
+    "ngayDangKyThuongTru": {
+      "$date": "2023-01-01T00:00:00.000Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "0000000000000000002001eb"
+    },
+    "hoTen": "Phạm Thành viên 99-1",
+    "ngaySinh": {
+      "$date": "2000-01-01T00:00:00.000Z"
+    },
+    "gioiTinh": "Nữ",
+    "hoKhau": {
+      "$oid": "000000000000000000100063"
+    },
+    "quanHeVoiChuHo": "Thành viên gia đình",
+    "ngayDangKyThuongTru": {
+      "$date": "2023-01-01T00:00:00.000Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "0000000000000000002001ec"
+    },
+    "hoTen": "Phạm Thành viên 99-2",
+    "ngaySinh": {
+      "$date": "2000-01-01T00:00:00.000Z"
+    },
+    "gioiTinh": "Nam",
+    "hoKhau": {
+      "$oid": "000000000000000000100063"
+    },
+    "quanHeVoiChuHo": "Thành viên gia đình",
+    "ngayDangKyThuongTru": {
+      "$date": "2023-01-01T00:00:00.000Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "0000000000000000002001ed"
+    },
+    "hoTen": "Phạm Thành viên 99-3",
+    "ngaySinh": {
+      "$date": "2000-01-01T00:00:00.000Z"
+    },
+    "gioiTinh": "Nữ",
+    "hoKhau": {
+      "$oid": "000000000000000000100063"
+    },
+    "quanHeVoiChuHo": "Thành viên gia đình",
+    "ngayDangKyThuongTru": {
+      "$date": "2023-01-01T00:00:00.000Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "0000000000000000002001ef"
+    },
+    "hoTen": "Hoàng Văn Giang 100",
+    "ngaySinh": {
+      "$date": "1980-01-01T00:00:00.000Z"
+    },
+    "gioiTinh": "Nam",
+    "hoKhau": {
+      "$oid": "000000000000000000100064"
+    },
+    "quanHeVoiChuHo": "Chủ hộ",
+    "ngayDangKyThuongTru": {
+      "$date": "2023-01-01T00:00:00.000Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "0000000000000000002001f0"
+    },
+    "hoTen": "Hoàng Thành viên 100-1",
+    "ngaySinh": {
+      "$date": "2000-01-01T00:00:00.000Z"
+    },
+    "gioiTinh": "Nữ",
+    "hoKhau": {
+      "$oid": "000000000000000000100064"
+    },
+    "quanHeVoiChuHo": "Thành viên gia đình",
+    "ngayDangKyThuongTru": {
+      "$date": "2023-01-01T00:00:00.000Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "0000000000000000002001f1"
+    },
+    "hoTen": "Hoàng Thành viên 100-2",
+    "ngaySinh": {
+      "$date": "2000-01-01T00:00:00.000Z"
+    },
+    "gioiTinh": "Nam",
+    "hoKhau": {
+      "$oid": "000000000000000000100064"
+    },
+    "quanHeVoiChuHo": "Thành viên gia đình",
+    "ngayDangKyThuongTru": {
+      "$date": "2023-01-01T00:00:00.000Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "0000000000000000002001f2"
+    },
+    "hoTen": "Hoàng Thành viên 100-3",
+    "ngaySinh": {
+      "$date": "2000-01-01T00:00:00.000Z"
+    },
+    "gioiTinh": "Nữ",
+    "hoKhau": {
+      "$oid": "000000000000000000100064"
+    },
+    "quanHeVoiChuHo": "Thành viên gia đình",
+    "ngayDangKyThuongTru": {
+      "$date": "2023-01-01T00:00:00.000Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "0000000000000000002001f3"
+    },
+    "hoTen": "Hoàng Thành viên 100-4",
+    "ngaySinh": {
+      "$date": "2000-01-01T00:00:00.000Z"
+    },
+    "gioiTinh": "Nam",
+    "hoKhau": {
+      "$oid": "000000000000000000100064"
+    },
+    "quanHeVoiChuHo": "Thành viên gia đình",
+    "ngayDangKyThuongTru": {
+      "$date": "2023-01-01T00:00:00.000Z"
+    }
+  }
+]
