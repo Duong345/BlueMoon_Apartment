@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Thông tin cá nhân | BlueMoon Apartment</title>
+  <style>
+    body{margin:0;min-height:100vh;display:grid;place-items:center;padding:24px;background:#eef3f8;font-family:Arial,sans-serif;color:#17223b}.card{box-sizing:border-box;width:min(680px,100%);padding:32px;background:#fff;border-radius:16px;box-shadow:0 12px 35px #17345c1c}h1{margin-top:0;color:#174b8b}.grid{display:grid;grid-template-columns:1fr 1fr;gap:0 16px}label{display:block;margin:14px 0;font-weight:600}input{box-sizing:border-box;width:100%;margin-top:7px;padding:11px;border:1px solid #b8c4d1;border-radius:8px;font:inherit}button,a{display:inline-block;padding:11px 17px;border:0;border-radius:8px;background:#1769aa;color:#fff;text-decoration:none;font:inherit;cursor:pointer}.back{margin-left:8px;background:#60758b}.error,.success{padding:12px;border-radius:8px}.error{background:#ffe7e7;color:#8b1d1d}.success{background:#e0f5e8;color:#145c32}@media(max-width:600px){.grid{grid-template-columns:1fr}}
+  </style>
+</head>
+<body>
+  <main class="card">
+    <h1>Thông tin cá nhân</h1>
+    <% if (success) { %><p class="success"><%= success %></p><% } %>
+    <% if (errors.length) { %><ul class="error"><% errors.forEach(error => { %><li><%= error %></li><% }) %></ul><% } %>
+    <form method="post" action="/cudan/capnhat-thongtin">
+      <div class="grid">
+        <label>Họ và tên<input name="name" value="<%= profile.name %>" required maxlength="100"></label>
+        <label>Căn hộ<input name="apartment" value="<%= profile.apartment %>" required maxlength="20" placeholder="A-1201"></label>
+        <label>Ngày sinh<input type="date" name="dateOfBirth" value="<%= profile.dateOfBirth || '' %>"></label>
+        <label>Số điện thoại<input name="phone" value="<%= profile.phone %>" inputmode="tel"></label>
+        <label>Email<input type="email" name="email" value="<%= profile.email %>"></label>
+        <label>CCCD/CMND<input name="idNumber" value="<%= profile.idNumber %>" inputmode="numeric"></label>
+        <label>Mật khẩu mới<input type="password" name="password" autocomplete="new-password"></label>
+        <label>Xác nhận mật khẩu<input type="password" name="passwordConfirm" autocomplete="new-password"></label>
+      </div>
+      <button type="submit">Lưu thay đổi</button><a class="back" href="/cudan/dashboard">Quay lại</a>
+    </form>
+  </main>
+</body>
+</html>

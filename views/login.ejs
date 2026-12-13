@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Đăng nhập | BlueMoon Apartment</title>
+  <style>
+    body{margin:0;min-height:100vh;display:grid;place-items:center;background:#eef3f8;font-family:Arial,sans-serif;color:#17223b}.card{width:min(400px,calc(100% - 48px));padding:32px;background:#fff;border-radius:16px;box-shadow:0 12px 35px #17345c1c}h1{margin-top:0;color:#174b8b}label{display:block;margin:16px 0;font-weight:600}input{box-sizing:border-box;width:100%;margin-top:7px;padding:11px;border:1px solid #b8c4d1;border-radius:8px;font:inherit}button{width:100%;padding:11px;border:0;border-radius:8px;background:#1769aa;color:#fff;font:inherit;cursor:pointer}.error{padding:12px;border-radius:8px;background:#ffe7e7;color:#8b1d1d}
+  </style>
+</head>
+<body>
+  <main class="card">
+    <h1>Đăng nhập</h1>
+    <% if (error) { %><p class="error"><%= error %></p><% } %>
+    <form method="post" action="/login">
+      <label>Tên đăng nhập<input name="username" autocomplete="username" required></label>
+      <label>Mật khẩu<input type="password" name="password" autocomplete="current-password" required></label>
+      <button type="submit">Đăng nhập</button>
+    </form>
+  </main>
+</body>
+</html>

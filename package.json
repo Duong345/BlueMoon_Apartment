@@ -1,0 +1,26 @@
+{
+  "name": "bluemoon-apartment-tv1",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Phần 1: xác thực, phân quyền và hồ sơ cư dân",
+  "main": "src/index.js",
+  "scripts": {
+    "start": "node src/index.js",
+    "dev": "nodemon src/index.js"
+  },
+  "dependencies": {
+    "bcryptjs": "3.0.2",
+    "dotenv": "17.2.3",
+    "ejs": "3.1.10",
+    "express": "5.1.0",
+    "express-session": "1.18.2",
+    "mongoose": "9.13.4"
+  },
+  "devDependencies": {
+    "nodemon": "3.1.11"
+  },
+  "engines": {
+    "node": ">=18.0.0",
+    "npm": ">=9.0.0"
+  }
+}
