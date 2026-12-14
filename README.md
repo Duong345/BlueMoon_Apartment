@@ -4,10 +4,11 @@
 
 ## Chức năng hiện có
 
-- **Kế toán/quản trị:** xem dashboard, tạo, sửa, xóa khoản thu bắt buộc hoặc tự nguyện; ghi nhận nộp phí và xem thống kê giao dịch. Khoản thu có giao dịch liên quan không thể xóa trực tiếp.
-- **Tổ trưởng:** xem và thêm hộ khẩu, nhân khẩu; đăng ký tạm trú/tạm vắng, xem thống kê dân cư và biến động; xem và phản hồi phản ánh của cư dân. Khi thêm hộ khẩu, biểu mẫu yêu cầu ngày sinh và giới tính chủ hộ để tạo nhân khẩu chủ hộ.
-- **Tổ phó:** dashboard và thống kê dân cư.
-- **Cư dân:** xem khoản thu, ghi nhận thanh toán, xem/cập nhật thông tin cá nhân và gửi phản ánh.
+- **Kế toán/quản trị:** xem dashboard, tạo, sửa, xóa khoản thu bắt buộc hoặc tự nguyện; ghi nhận nộp phí và xem thống kê giao dịch. Khoản thu có giao dịch liên quan không thể xóa trực tiếp. Tài khoản này đăng nhập bằng `ketoan`; không có tên đăng nhập `admin`.
+- **Tổ trưởng:** xem và thêm hộ khẩu, nhân khẩu; đăng ký tạm trú/tạm vắng, xem thống kê dân cư và biến động; xem và phản hồi phản ánh của cư dân. Khi thêm hộ khẩu, biểu mẫu yêu cầu ngày sinh và giới tính chủ hộ để tạo nhân khẩu chủ hộ. Tổ trưởng cấp, sửa và xóa tài khoản tổ phó, kế toán và cư dân tại `/toquan/tai-khoan`; cư dân không tự đăng ký.
+- **Tổ phó:** dashboard và thống kê dân cư. Tổ phó không truy cập trang cấp tài khoản.
+- **Cư dân:** xem khoản thu, ghi nhận thanh toán, xem/cập nhật thông tin cá nhân và gửi phản ánh. Tài khoản cư dân chỉ dùng được khi đã liên kết hồ sơ cư dân và căn hộ.
+- Một số danh sách (hộ khẩu, nhân khẩu, tạm trú/tạm vắng, khoản thu, thống kê thanh toán, phản ánh) chia trang trên giao diện, thường 20 mục/trang. Danh sách tài khoản chia 10 mục/trang và có ô tìm kiếm.
 - Một số chức năng có API JSON bên cạnh giao diện web. Các phương thức thanh toán trong ứng dụng là thông tin ghi nhận, không nên hiểu là đã tích hợp cổng thanh toán thực.
 
 Một số trang hoặc số liệu còn mang tính minh họa; không phải toàn bộ route đều hoàn thiện. Xem phần lưu ý bên dưới trước khi sử dụng.
@@ -18,7 +19,8 @@ Một số trang hoặc số liệu còn mang tính minh họa; không phải to
 - JWT cho một số API; PDFKit và Puppeteer có trong phụ thuộc dự án.
 - Jest, Supertest và `mongodb-memory-server` cho kiểm thử; Nodemon cho phát triển.
 - `src/index.js`: ứng dụng, middleware và các route; `src/config.js`: kết nối MongoDB, model và khởi tạo dữ liệu mẫu.
-- `views/`: giao diện EJS; `public/`: tài nguyên tĩnh; `tests/`: kiểm thử; các thư mục đánh số chứa tài liệu đồ án.
+- `views/`: giao diện EJS; `public/`: tài nguyên tĩnh (gồm `pagination.js`); `tests/`: kiểm thử; các thư mục đánh số chứa tài liệu đồ án.
+- `database/seed-linked-demo.js`: tạo bộ dữ liệu minh họa liên kết trên **database rỗng**.
 
 ## Yêu cầu
 
@@ -48,15 +50,15 @@ Cài MongoDB Community Server theo hướng dẫn chính thức phù hợp với
 - **macOS:** khởi động dịch vụ MongoDB theo cách đã cài, chẳng hạn qua Homebrew Services nếu dùng Homebrew.
 - **Linux:** khởi động dịch vụ `mongod` bằng trình quản lý dịch vụ của bản phân phối, chẳng hạn `sudo systemctl start mongod` nếu dịch vụ có tên đó.
 
-Nếu có `mongosh`, kiểm tra kết nối cục bộ bằng `mongosh "mongodb://127.0.0.1:27017"`. Database `BlueMoonApartment` được MongoDB tạo khi ứng dụng ghi dữ liệu; không cần tạo thủ công trước.
+Nếu có `mongosh`, kiểm tra kết nối cục bộ bằng `mongosh "mongodb://127.0.0.1:27017"`. Database được MongoDB tạo khi ứng dụng ghi dữ liệu; không cần tạo thủ công trước.
 
 ### 3. Cấu hình môi trường
 
-Ứng dụng nạp `.env` tại thư mục gốc qua `dotenv`. Có thể bỏ qua file này để dùng giá trị mặc định, hoặc tạo `.env` với nội dung ví dụ:
+Ứng dụng nạp `.env` tại thư mục gốc qua `dotenv`. Nếu không đặt `MONGODB_URI`, mặc định trong mã là `mongodb://127.0.0.1:27017/BlueMoonApartment` và cổng `5000`. Bộ demo hiện dùng `BlueMoonSample` trên cổng `5001`:
 
 ```dotenv
-MONGODB_URI=mongodb://127.0.0.1:27017/BlueMoonApartment
-PORT=5000
+MONGODB_URI=mongodb://127.0.0.1:27017/BlueMoonSample
+PORT=5001
 ```
 
 `MONGODB_URI` chọn server và database; `PORT` chọn cổng HTTP. Với MongoDB có xác thực hoặc chạy ở nơi khác, dùng URI tương ứng và không chia sẻ thông tin xác thực. `.gitignore` hiện **không bỏ qua `.env`**: không commit file chứa thông tin nhạy cảm. Các khóa session/JWT hiện được đặt trong mã nguồn, không được cấu hình bởi các biến trên.
@@ -73,39 +75,71 @@ Hoặc chạy chế độ phát triển tự khởi động lại khi mã thay �
 npm run dev
 ```
 
-Sau khi thấy thông báo kết nối database và máy chủ đang chạy, mở <http://localhost:5000> rồi vào `/login`. Nhấn `Ctrl+C` để dừng. Khi không kết nối được MongoDB, ứng dụng báo lỗi và không mở cổng; kiểm tra dịch vụ, URI và quyền truy cập. Nếu cổng 5000 đã được sử dụng, đổi `PORT` trong `.env` rồi khởi động lại.
+Sau khi thấy thông báo kết nối database và máy chủ đang chạy, mở <http://localhost:5001> rồi vào `/login`. Nhấn `Ctrl+C` để dừng. Khi không kết nối được MongoDB, ứng dụng báo lỗi và không mở cổng; kiểm tra dịch vụ, URI và quyền truy cập. Nếu cổng đã được sử dụng, đổi `PORT` rồi khởi động lại.
 
 ## Tài khoản demo
 
-Đăng nhập tại `/login` bằng một trong các tên người dùng sau; mật khẩu demo chung là `123456789`.
+Đăng nhập tại `/login`. Không có form đăng ký; cư dân được tổ trưởng cấp tài khoản sau khi đã có nhân khẩu thuộc hộ khẩu.
+
+Các tài khoản viết cố định trong mã nguồn dùng mật khẩu demo `123456789`:
 
 | Tên đăng nhập | Vai trò giao diện |
 | --- | --- |
-| `ketoan` | Kế toán/quản trị |
+| `ketoan` | Kế toán/quản trị (`role` session là `admin`) |
 | `totruong` | Tổ trưởng |
 | `topho` | Tổ phó |
-| `cudan1` | Cư dân |
+| `cudan1` | Cư dân (tài khoản cũ, căn hộ cố định `A0101`, không bắt buộc bản ghi trong database) |
 
-Các tài khoản trong bảng trên là tài khoản demo của bản mẫu.
+Khi khởi động, ứng dụng có thể tạo bản ghi `Admin` trong collection `users` nếu chưa có user `role: admin`. Bản ghi này **không có `username`**, nên không dùng để đăng nhập.
 
-Để tạo hai tài khoản cư dân liên kết với căn hộ trên database phát triển đang chạy, dùng
-`npm run seed:resident-demo`. Lệnh dùng `MONGODB_URI` của ứng dụng và giữ hồ sơ đã lưu khi chạy lại.
+### Cấp tài khoản bởi tổ trưởng
+
+Đăng nhập `totruong`, mở **Quản lý tài khoản** (`/toquan/tai-khoan`):
+
+- **Tổ phó / kế toán:** nhập họ tên, tên đăng nhập và mật khẩu ban đầu.
+- **Cư dân:** chọn nhân khẩu đã thuộc hộ khẩu và chọn căn hộ; họ tên lấy từ nhân khẩu. Mỗi nhân khẩu chỉ được cấp một tài khoản. Địa chỉ hộ khẩu hiện là chuỗi, chưa liên kết ObjectId với căn hộ, nên tổ trưởng phải tự đối chiếu khi chọn căn hộ.
+- Có thể sửa mật khẩu; tổ phó và kế toán đổi vai trò cho nhau. Không chuyển tài khoản cư dân sang vai trò khác và không đổi tên cư dân tại đây.
+- Không xóa tài khoản đã gắn giao dịch, phản ánh hoặc dữ liệu nghiệp vụ khác. Phiên đăng nhập cũ hết hiệu lực khi tài khoản bị xóa hoặc đổi vai trò.
+
+Tên đăng nhập: 3–50 ký tự (`a-z`, `0-9`, `.`, `_`, `-`). Mật khẩu tối thiểu 8 ký tự. Không dùng các tên demo `totruong`, `topho`, `ketoan`, `cudan1`.
+
+### Tài khoản cư dân liên kết trong database
+
+Hai tài khoản demo cũ vẫn tạo được bằng `npm run seed:resident-demo` (giữ hồ sơ đã có khi chạy lại; mật khẩu mặc định `BlueMoonDemo2026!` hoặc `DEMO_RESIDENT_PASSWORD` nếu đặt trước lần seed đầu):
 
 | Tên đăng nhập | Hồ sơ | Căn hộ |
 | --- | --- | --- |
 | `demo.cudan1` | Nguyễn Minh An | A101 |
 | `demo.cudan2` | Trần Thu Bình | B204 |
 
-Hai tài khoản liên kết dùng mật khẩu demo `BlueMoonDemo2026!`, hoặc giá trị
-`DEMO_RESIDENT_PASSWORD` nếu đã đặt trước lần seed đầu tiên. Giao diện đăng nhập và
-`POST /api/login` đều hỗ trợ hai tài khoản này.
-
-Dashboard, lịch sử nộp phí và phản ánh của tài khoản liên kết dùng ID cư dân và căn hộ.
-Các bản ghi cũ thiếu hai ID vẫn được lưu trong database và hiển thị ở màn hình nghiệp vụ của ban quản lý.
+Bộ seed liên kết `database/seed-linked-demo.js` tạo thêm `cudan.001` … `cudan.100`, mật khẩu `BlueMoonDemo2026!`. Dashboard, lịch sử nộp phí và phản ánh của tài khoản liên kết dùng ID cư dân và căn hộ. Các bản ghi cũ thiếu hai ID vẫn lưu trong database và hiện ở màn hình ban quản lý.
 
 ## Dữ liệu mẫu và seed
 
 Khi kết nối database, `src/config.js` tự kiểm tra và tạo một số tài khoản, căn hộ, hồ sơ cư dân, yêu cầu bảo trì và khoản thu mẫu nếu các collection tương ứng chưa có dữ liệu. Một phần dữ liệu được tạo ngẫu nhiên; dữ liệu nộp tiền mẫu có điều kiện khởi tạo riêng, nên không mặc định mọi collection đều có dữ liệu ngay lần chạy đầu. Việc này ghi vào database trong `MONGODB_URI`; chỉ dùng database phát triển riêng.
+
+### Bộ dữ liệu liên kết (khuyến nghị cho demo)
+
+`database/seed-linked-demo.js` tạo dữ liệu minh họa **đã liên kết** hộ khẩu–nhân khẩu–căn hộ–tài khoản cư dân–khoản thu–nộp phí–phản ánh. Script **từ chối chạy nếu database đích đã có document** và không xóa dữ liệu. Chỉ dùng database phát triển, không dùng dữ liệu cá nhân thật.
+
+Ví dụ tạo lại database demo rỗng rồi nhập (PowerShell):
+
+```sh
+node database/seed-linked-demo.js "mongodb://127.0.0.1:27017/BlueMoonSample"
+```
+
+Trước đó phải xóa hoặc chọn database chưa có document. Chạy ứng dụng với cùng URI:
+
+```sh
+# PowerShell
+$env:MONGODB_URI = "mongodb://127.0.0.1:27017/BlueMoonSample"
+$env:PORT = "5001"
+npm run dev
+```
+
+Bộ này gồm khoảng 100 hộ khẩu (mỗi hộ 1–5 nhân khẩu), 100 căn hộ, 100 tài khoản cư dân `cudan.001`–`cudan.100`, 24 khoản thu, 300 giao dịch nộp phí, 100 phản ánh, cùng tạm trú/tạm vắng, biến động, thông báo và yêu cầu bảo trì minh họa. Tên và địa chỉ là dữ liệu giả.
+
+### Bản xuất JSON cũ
 
 File `database/bluemoon-current.json` là bản xuất các document từ database dự án tại thời điểm tạo file, bao gồm 100 hộ khẩu và 311 nhân khẩu cùng các collection khác. File có thể chứa dữ liệu và mật khẩu demo: chỉ chia sẻ khi nội dung phù hợp; không dùng dữ liệu cá nhân thật. Bản xuất lưu document và kiểu dữ liệu BSON, không sao lưu index hay cấu hình database.
 
@@ -154,11 +188,14 @@ npm run test:stats
 npm run test:utils
 ```
 
+Các kiểm thử cấp/sửa/xóa tài khoản nằm trong `tests/routes/account-issuance.test.js` và `tests/routes/account-crud.test.js`; chạy bằng `npx jest tests/routes/account-issuance.test.js tests/routes/account-crud.test.js`.
+
 Báo cáo coverage được ghi vào `coverage/`. Không giả định mọi kiểm thử đều là kiểm thử tích hợp đầy đủ: đọc từng file trong `tests/` để biết phạm vi và dữ liệu sử dụng.
 
 ## Lưu ý và giới hạn
 
 - Thông tin đăng nhập demo, khóa JWT và session được hard-code; session dùng cấu hình mặc định trong bộ nhớ và cookie không bật `secure`. Không đưa ứng dụng ra Internet hoặc dùng dữ liệu cá nhân thật khi chưa sửa xác thực, phân quyền và cấu hình bảo mật.
-- Khởi động có thể tự ghi dữ liệu mẫu vào database. Một số route xóa/reset dữ liệu; tránh dùng database có dữ liệu quan trọng. Sao lưu trước khi thử nghiệm.
+- Khởi động có thể tự ghi dữ liệu mẫu vào database. `seed-linked-demo.js` không xóa database; việc xóa database phải làm thủ công và chỉ trên database phát triển. Một số route xóa/reset dữ liệu; tránh dùng database có dữ liệu quan trọng. Sao lưu trước khi thử nghiệm.
+- Phân trang trên nhiều trang danh sách chạy ở trình duyệt: máy chủ vẫn tải toàn bộ danh sách rồi chia trang. Trang phản ánh ban quản lý phân trang phía máy chủ (20 mục/trang).
 - Một số thống kê dashboard có giá trị dự phòng hoặc placeholder, không phải báo cáo nghiệp vụ đáng tin cậy. Một số route tham chiếu template không có trong `views/`, nên có thể trả lỗi khi truy cập; cần kiểm tra mã nguồn trước khi dựa vào chức năng đó.
 - Dự án có nhiều route trùng nhau trong `src/index.js`; thứ tự đăng ký route Express ảnh hưởng handler được thực thi. Việc import file này cũng khởi động kết nối database và server, cần lưu ý khi viết test.
