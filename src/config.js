@@ -21,6 +21,12 @@ const UserSchema = new mongoose.Schema({
         type: String,
         required: true
     },
+    nhanKhau: {
+        type: mongoose.Schema.Types.ObjectId,
+        ref: 'nhankhau',
+        unique: true,
+        sparse: true
+    },
     email: {
         type: String
     },
@@ -33,7 +39,7 @@ const UserSchema = new mongoose.Schema({
     },
     role: {
         type: String,
-        enum: ['admin', 'cudan'],
+        enum: ['admin', 'cudan', 'topho'],
         default: 'admin'
     },
     createdAt: {

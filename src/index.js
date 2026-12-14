@@ -5,6 +5,9 @@ const session = require('express-session');
 const puppeteer = require('puppeteer'); 
 const PDFDocument = require('pdfkit');
 const jwt = require('jsonwebtoken');
+const bcrypt = require('bcrypt');
+const mongoose = require('mongoose');
+const crypto = require('crypto');
 const SECRET = 'my-jwt-secret';
 const {
     connectDatabase,
@@ -49,6 +52,18 @@ app.use(express.static("public"));
 // View engine
 app.set("view engine", "ejs");
 app.set("views", path.join(__dirname, "../views"));
+
+// Tài khoản đã xóa hoặc đổi quyền không được tiếp tục dùng phiên cũ.
+app.use(async (req, res, next) => {
+    if (!req.session.userId || !mongoose.isValidObjectId(req.session.userId)) return next();
+    try {
+        const user = await UserCollection.findById(req.session.userId).select('role').lean();
+        if (user && user.role === req.session.role) return next();
+        return req.session.destroy(() => res.redirect('/login'));
+    } catch (error) {
+        return next(error);
+    }
+});
 
 // Make user info available to all views and set current path
 app.use((req, res, next) => {
@@ -141,6 +156,13 @@ app.post("/login", async (req, res) => {
             await startResidentSession(req, residentUser);
             return res.redirect('/cudan/dashboard');
         }
+        if (typeof username === 'string' && typeof password === 'string') {
+            const staff = await UserCollection.findOne({ username: username.trim().toLowerCase(), role: { $in: ['admin', 'topho'] } });
+            if (staff && await bcrypt.compare(password, staff.password)) {
+                await startResidentSession(req, staff);
+                return res.redirect(staff.role === 'topho' ? '/topho/dashboard' : '/admin/dashboard');
+            }
+        }
 
         return res.render("login", { error: "Tài khoản hoặc mật khẩu không chính xác" });
     } catch (error) {
@@ -163,6 +185,12 @@ app.post("/api/login", async (req, res) => {
             if (residentUser) {
                 await startResidentSession(req, residentUser);
                 user = { id: residentUser.id, name: residentUser.name, role: residentUser.role };
+            } else if (typeof username === 'string' && typeof password === 'string') {
+                const staff = await UserCollection.findOne({ username: username.trim().toLowerCase(), role: { $in: ['admin', 'topho'] } });
+                if (staff && await bcrypt.compare(password, staff.password)) {
+                    await startResidentSession(req, staff);
+                    user = { id: staff.id, name: staff.name, role: staff.role };
+                }
             }
         } catch (error) {
             console.error("API login error:", error);
@@ -1562,6 +1590,127 @@ app.post("/api/toquan/bao-cao/respond", ensureAuthenticated, ensureToQuan, async
     }
 });
 // Dashboard quản lý hộ khẩu
+async function renderAccountManagement(req, res, error = null, status = 200) {
+    const [residents, apartments, accounts] = await Promise.all([
+        NhanKhauCollection.find().populate('hoKhau').sort({ hoTen: 1 }).lean(),
+        ApartmentCollection.find().sort({ number: 1 }).lean(),
+        UserCollection.find({ username: { $exists: true } }).select('name username role').sort({ username: 1 }).lean()
+    ]);
+    const success = req.session.accountSuccess;
+    delete req.session.accountSuccess;
+    if (!req.session.accountCsrf) req.session.accountCsrf = crypto.randomBytes(32).toString('hex');
+    return res.status(status).render('toquan-tai-khoan', { residents, apartments, accounts, error, success, csrfToken: req.session.accountCsrf });
+}
+
+app.get('/toquan/tai-khoan', ensureAuthenticated, ensureToQuan, async (req, res) => {
+    try {
+        await renderAccountManagement(req, res);
+    } catch (error) {
+        console.error('Error loading accounts:', error);
+        res.status(500).send('Không thể tải danh sách tài khoản.');
+    }
+});
+
+app.post('/toquan/tai-khoan', ensureAuthenticated, ensureToQuan, async (req, res) => {
+    let createdUser;
+    try {
+        if (!req.session.accountCsrf || req.body.csrfToken !== req.session.accountCsrf) {
+            return res.status(403).send('Yêu cầu không hợp lệ.');
+        }
+        const { role, password, nhanKhauId, apartmentId } = req.body;
+        const username = typeof req.body.username === 'string' ? req.body.username.trim().toLowerCase() : '';
+        let name = typeof req.body.name === 'string' ? req.body.name.trim() : '';
+        if (!['cudan', 'topho', 'ketoan'].includes(role) || !/^[a-z0-9._-]{3,50}$/.test(username) ||
+            typeof password !== 'string' || password.length < 8 || Buffer.byteLength(password, 'utf8') > 72 ||
+            ['totruong', 'topho', 'ketoan', 'cudan1'].includes(username)) {
+            return await renderAccountManagement(req, res, 'Thông tin không hợp lệ: tên đăng nhập 3–50 ký tự và mật khẩu từ 8 ký tự (tối đa 72 byte); không dùng tên tài khoản demo.', 400);
+        }
+        let person, apartment;
+        if (role === 'cudan') {
+            if (!mongoose.isValidObjectId(nhanKhauId) || !mongoose.isValidObjectId(apartmentId)) {
+                return await renderAccountManagement(req, res, 'Hãy chọn nhân khẩu và căn hộ hợp lệ.', 400);
+            }
+            [person, apartment] = await Promise.all([
+                NhanKhauCollection.findById(nhanKhauId).populate('hoKhau'),
+                ApartmentCollection.findById(apartmentId)
+            ]);
+            if (!person || !person.hoKhau || !apartment) {
+                return await renderAccountManagement(req, res, 'Nhân khẩu, hộ khẩu hoặc căn hộ không tồn tại.', 400);
+            }
+            name = person.hoTen;
+        } else if (!name) {
+            return await renderAccountManagement(req, res, 'Hãy nhập họ tên người được cấp tài khoản.', 400);
+        }
+        const data = { username, name, password: await bcrypt.hash(password, 10), role: role === 'ketoan' ? 'admin' : role, position: role === 'ketoan' ? 'Kế toán' : role === 'topho' ? 'Tổ phó' : 'Cư dân' };
+        if (person) data.nhanKhau = person._id;
+        createdUser = await UserCollection.create(data);
+        if (person) {
+            await ResidentCollection.create({ user: createdUser._id, apartment: apartment._id, fullName: person.hoTen, gender: person.gioiTinh, birthdate: person.ngaySinh, idNumber: person.cccd });
+        }
+        req.session.accountSuccess = 'Đã cấp tài khoản thành công.';
+        return res.redirect('/toquan/tai-khoan');
+    } catch (error) {
+        if (createdUser) await UserCollection.deleteOne({ _id: createdUser._id });
+        if (error.code === 11000) return await renderAccountManagement(req, res, 'Tên đăng nhập hoặc nhân khẩu đã được cấp tài khoản.', 400);
+        console.error('Error creating account:', error);
+        return res.status(500).send('Không thể cấp tài khoản.');
+    }
+});
+
+app.post('/toquan/tai-khoan/:id/edit', ensureAuthenticated, ensureToQuan, async (req, res) => {
+    try {
+        if (!req.session.accountCsrf || req.body.csrfToken !== req.session.accountCsrf) return res.status(403).send('Yêu cầu không hợp lệ.');
+        if (!mongoose.isValidObjectId(req.params.id)) return res.status(404).send('Không tìm thấy tài khoản.');
+        const account = await UserCollection.findOne({ _id: req.params.id, username: { $exists: true } });
+        if (!account) return res.status(404).send('Không tìm thấy tài khoản.');
+        const { role, password } = req.body;
+        const name = typeof req.body.name === 'string' ? req.body.name.trim() : '';
+        if (!name || !['cudan', 'topho', 'ketoan'].includes(role) ||
+            (account.role === 'cudan') !== (role === 'cudan') ||
+            (password && (typeof password !== 'string' || password.length < 8 || Buffer.byteLength(password, 'utf8') > 72))) {
+            return await renderAccountManagement(req, res, 'Thông tin không hợp lệ hoặc không thể chuyển đổi vai trò cư dân.', 400);
+        }
+        if (account.role === 'cudan' && name !== account.name) {
+            return await renderAccountManagement(req, res, 'Tên cư dân được lấy từ hồ sơ nhân khẩu và không thể sửa tại đây.', 400);
+        }
+        account.name = name;
+        account.role = role === 'ketoan' ? 'admin' : role;
+        account.position = role === 'ketoan' ? 'Kế toán' : role === 'topho' ? 'Tổ phó' : 'Cư dân';
+        if (password) account.password = await bcrypt.hash(password, 10);
+        await account.save();
+        req.session.accountSuccess = 'Đã cập nhật tài khoản.';
+        return res.redirect('/toquan/tai-khoan');
+    } catch (error) {
+        console.error('Error updating account:', error);
+        return res.status(500).send('Không thể cập nhật tài khoản.');
+    }
+});
+
+app.post('/toquan/tai-khoan/:id/delete', ensureAuthenticated, ensureToQuan, async (req, res) => {
+    try {
+        if (!req.session.accountCsrf || req.body.csrfToken !== req.session.accountCsrf) return res.status(403).send('Yêu cầu không hợp lệ.');
+        if (!mongoose.isValidObjectId(req.params.id)) return res.status(404).send('Không tìm thấy tài khoản.');
+        const account = await UserCollection.findOne({ _id: req.params.id, username: { $exists: true } });
+        if (!account) return res.status(404).send('Không tìm thấy tài khoản.');
+        const resident = await ResidentCollection.findOne({ user: account._id });
+        const referencedUser = await Promise.all([
+            NoticeCollection.exists({ postedBy: account._id }),
+            KhoanThuCollection.exists({ createdBy: account._id }),
+            mongoose.model('maintenanceRequests').exists({ $or: [{ requestedBy: account._id }, { assignedTo: account._id }, { 'notes.addedBy': account._id }] })
+        ]);
+        if (referencedUser.some(Boolean) || (resident && (await NopTienCollection.exists({ residentId: resident._id }) || await FeedbackCollection.exists({ residentId: resident._id }) || await PaymentCollection.exists({ resident: resident._id })))) {
+            return await renderAccountManagement(req, res, 'Không thể xóa tài khoản đã liên quan đến dữ liệu nghiệp vụ; dữ liệu lịch sử cần được giữ lại.', 400);
+        }
+        if (resident) await resident.deleteOne();
+        await account.deleteOne();
+        req.session.accountSuccess = 'Đã xóa tài khoản.';
+        return res.redirect('/toquan/tai-khoan');
+    } catch (error) {
+        console.error('Error deleting account:', error);
+        return res.status(500).send('Không thể xóa tài khoản.');
+    }
+});
+
 app.get("/toquan/dashboard", ensureAuthenticated, ensureToQuan, async (req, res) => {
     try {
         // Lấy số liệu thống kê từ database
@@ -5069,7 +5218,7 @@ app.post("/cudan/feedback/submit", ensureAuthenticated, ensureCuDan, async (req,
 app.get("/toquan/bao-cao", ensureAuthenticated, ensureToQuan, async (req, res) => {
     try {
         const page = parseInt(req.query.page) || 1;
-        const limit = 12; // Items per page
+        const limit = 20; // Items per page
         const skip = (page - 1) * limit;
         
         // Count by status for statistics

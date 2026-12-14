@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quản lý tài khoản - BlueMoon</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background: #f8f9fc; color: #333; }
+        .sidebar { width: 250px; height: 100vh; background: linear-gradient(180deg, #264653 0%, #1d3a47 100%); position: fixed; top: 0; left: 0; color: white; box-shadow: 0 0 20px rgba(0,0,0,.15); z-index: 100; transition: width .3s; }
+        .sidebar-header { padding: 25px; font-size: 28px; font-weight: bold; text-align: center; border-bottom: 1px solid rgba(255,255,255,.1); background: rgba(255,255,255,.05); letter-spacing: 1px; }
+        .sidebar-menu { padding: 25px 0; overflow-y: auto; max-height: calc(100vh - 180px); }
+        .menu-item { display: flex; align-items: center; padding: 16px 25px; font-size: 17px; cursor: pointer; transition: all .3s; color: rgba(255,255,255,.85); text-decoration: none; border-left: 3px solid transparent; }
+        .menu-item:hover { color: white; background-color: rgba(42,157,143,.2); transform: translateX(3px); }
+        .menu-item.active { color: white; background: linear-gradient(90deg, rgba(42,157,143,.2) 0%, rgba(42,157,143,0) 100%); border-left: 3px solid #2a9d8f; font-weight: 500; }
+        .menu-item i { margin-right: 15px; width: 24px; text-align: center; font-size: 18px; opacity: .9; }
+        .logout-btn { position: absolute; bottom: 20px; width: 100%; padding: 16px 25px; cursor: pointer; transition: all .3s; display: flex; align-items: center; font-size: 17px; color: rgba(255,255,255,.85); border-top: 1px solid rgba(255,255,255,.05); }
+        .logout-btn:hover { background-color: rgba(231,111,81,.2); color: white; }
+        .logout-btn i { margin-right: 15px; font-size: 18px; }
+        .main-content { margin-left: 250px; padding: 25px; }
+        .page-title, .card-title { color: #264653; }
+        .page-title i, .card-title i { color: #2a9d8f; }
+        .content-card { background: white; border-radius: 12px; box-shadow: 0 4px 15px rgba(0,0,0,.08); padding: 24px; }
+        .account-actions { display: flex; align-items: flex-start; gap: 6px; }
+        .account-actions details { min-width: 0; }
+        .account-actions details[open] { min-width: 180px; }
+        .btn-primary { background-color: #2a9d8f; border-color: #2a9d8f; }
+        .btn-primary:hover { background-color: #248a7c; border-color: #248a7c; }
+        @media (max-width: 768px) {
+            .sidebar { width: 200px; }
+            .main-content { margin-left: 200px; }
+        }
+        @media (max-width: 576px) {
+            .sidebar { width: 70px; }
+            .sidebar-header { font-size: 18px; padding: 15px 0; }
+            .menu-item span, .logout-btn span { display: none; }
+            .menu-item i, .logout-btn i { margin-right: 0; }
+            .main-content { margin-left: 70px; padding: 15px; }
+        }
+    </style>
+</head>
+<body>
+    <nav class="sidebar" aria-label="Điều hướng tổ quản lý">
+        <div class="sidebar-header">BLUEMOON</div>
+        <div class="sidebar-menu">
+            <a href="/toquan/dashboard" class="menu-item"><i class="fas fa-tachometer-alt"></i><span>Trang chủ</span></a>
+            <a href="/toquan/hokhau-nhankhau" class="menu-item"><i class="fas fa-house-user"></i><span>Quản lý hộ khẩu</span></a>
+            <a href="/toquan/tai-khoan" class="menu-item active" aria-current="page"><i class="fas fa-user-plus"></i><span>Quản lý tài khoản</span></a>
+            <a href="/toquan/thongke" class="menu-item"><i class="fas fa-chart-bar"></i><span>Thống kê</span></a>
+            <a href="/toquan/bao-cao" class="menu-item"><i class="fas fa-file-alt"></i><span>Phản ánh của cư dân</span></a>
+        </div>
+        <div class="logout-btn">
+            <a href="/logout" style="color: inherit; text-decoration: none; display: flex; align-items: center; width: 100%;">
+                <i class="fas fa-sign-out-alt"></i><span>ĐĂNG XUẤT</span>
+            </a>
+        </div>
+    </nav>
+    <main class="main-content">
+        <h1 class="page-title h3 mb-2"><i class="fas fa-user-plus me-2"></i>Quản lý tài khoản</h1>
+        <p class="text-muted mb-4">Tạo tài khoản và xem danh sách tài khoản hiện có.</p>
+        <% if (error) { %><div class="alert alert-danger" role="alert"><%= error %></div><% } %>
+        <% if (success) { %><div class="alert alert-success" role="status"><%= success %></div><% } %>
+        <div class="row g-4">
+            <div class="col-lg-5">
+                <section class="content-card h-100">
+                    <h2 class="card-title h5 mb-4"><i class="fas fa-user-plus me-2"></i>Tạo tài khoản</h2>
+                    <form action="/toquan/tai-khoan" method="post">
+                        <input type="hidden" name="csrfToken" value="<%= csrfToken %>">
+                        <div class="mb-3">
+                            <label for="role" class="form-label">Vai trò</label>
+                            <select id="role" name="role" class="form-select" required>
+                                <option value="cudan">Cư dân</option>
+                                <option value="topho">Tổ phó</option>
+                                <option value="ketoan">Kế toán</option>
+                            </select>
+                        </div>
+                        <div class="mb-3">
+                            <label for="name" class="form-label">Họ tên</label>
+                            <input id="name" name="name" class="form-control" autocomplete="name" required>
+                        </div>
+                        <div class="mb-3">
+                            <label for="username" class="form-label">Tên đăng nhập</label>
+                            <input id="username" name="username" class="form-control" autocomplete="username" minlength="3" maxlength="50" pattern="[A-Za-z0-9._-]+" required>
+                            <div class="form-text">3–50 ký tự, chỉ dùng chữ không dấu, số, dấu chấm, gạch dưới hoặc gạch ngang.</div>
+                        </div>
+                        <div class="mb-3">
+                            <label for="password" class="form-label">Mật khẩu</label>
+                            <input id="password" name="password" type="password" class="form-control" autocomplete="new-password" minlength="8" required>
+                            <div class="form-text">Ít nhất 8 ký tự, tối đa 72 byte.</div>
+                        </div>
+                        <div id="resident-fields" class="mb-3">
+                            <label for="nhanKhauId" class="form-label">Nhân khẩu</label>
+                            <select id="nhanKhauId" name="nhanKhauId" class="form-select" required>
+                                <option value="">Chọn nhân khẩu</option>
+                                <% residents.forEach(resident => { %>
+                                    <option value="<%= resident._id %>" data-household="<%= resident.hoKhau && resident.hoKhau.soHoKhau || '' %>" data-address="<%= resident.hoKhau && resident.hoKhau.diaChi || '' %>"><%= resident.hoTen %><%= resident.cccd ? ' - ' + resident.cccd : '' %></option>
+                                <% }); %>
+                            </select>
+                            <div class="form-text">Chọn nhân khẩu đã có trong hệ thống cho tài khoản cư dân.</div>
+                            <div class="mt-3 p-3 bg-light rounded" aria-live="polite">
+                                <div><strong>Hộ khẩu:</strong> <span id="household">Chưa chọn nhân khẩu</span></div>
+                                <div><strong>Địa chỉ hộ khẩu:</strong> <span id="address">Chưa chọn nhân khẩu</span></div>
+                            </div>
+                            <label for="apartmentId" class="form-label mt-3">Căn hộ</label>
+                            <select id="apartmentId" name="apartmentId" class="form-select" required>
+                                <option value="">Chọn căn hộ</option>
+                                <% apartments.forEach(apartment => { %>
+                                    <option value="<%= apartment._id %>"><%= apartment.number %> - Tòa <%= apartment.block %>, tầng <%= apartment.floor %></option>
+                                <% }); %>
+                            </select>
+                            <div class="form-text">Căn hộ được chọn riêng, không suy ra từ địa chỉ hộ khẩu.</div>
+                        </div>
+                        <button type="submit" class="btn btn-primary"><i class="fas fa-plus me-2"></i>Tạo tài khoản</button>
+                    </form>
+                </section>
+            </div>
+            <div class="col-lg-7">
+                <section class="content-card h-100">
+                    <div class="d-flex flex-wrap align-items-center justify-content-between gap-3 mb-4">
+                        <h2 class="card-title h5 mb-0"><i class="fas fa-users me-2"></i>Danh sách tài khoản</h2>
+                        <input id="account-search" type="search" class="form-control w-auto" placeholder="Tìm tài khoản, họ tên, vai trò..." aria-label="Tìm kiếm tài khoản">
+                    </div>
+                    <div class="table-responsive">
+                        <table class="table table-hover align-middle">
+                            <thead><tr><th scope="col">Tên đăng nhập</th><th scope="col">Họ tên</th><th scope="col">Vai trò</th><th scope="col">Thao tác</th></tr></thead>
+                            <tbody id="account-rows">
+                                <% if (accounts.length) { %>
+                                    <% accounts.forEach(account => { %>
+                                        <tr class="account-row">
+                                            <td><%= account.username %></td>
+                                            <td><%= account.name || '—' %></td>
+                                            <td><%= ({ cudan: 'Cư dân', topho: 'Tổ phó', admin: 'Kế toán', ketoan: 'Kế toán', totruong: 'Tổ trưởng' })[account.role] || account.role %></td>
+                                            <td>
+                                              <div class="account-actions">
+                                                <% if (['cudan', 'topho', 'admin', 'ketoan'].includes(account.role)) { %>
+                                                    <details>
+                                                        <summary class="btn btn-sm btn-outline-primary">Sửa</summary>
+                                                        <form action="/toquan/tai-khoan/<%= encodeURIComponent(account._id) %>/edit" method="post" class="mt-2">
+                                                            <input type="hidden" name="csrfToken" value="<%= csrfToken %>">
+                                                            <label class="form-label" for="edit-name-<%= account._id %>">Họ tên</label>
+                                                            <input id="edit-name-<%= account._id %>" name="name" class="form-control form-control-sm mb-2" value="<%= account.name || '' %>" <%= account.role === 'cudan' ? 'readonly' : '' %> required>
+                                                            <label class="form-label" for="edit-password-<%= account._id %>">Mật khẩu mới (để trống nếu không đổi)</label>
+                                                            <input id="edit-password-<%= account._id %>" name="password" type="password" class="form-control form-control-sm mb-2" autocomplete="new-password" minlength="8">
+                                                            <% if (account.role === 'cudan') { %>
+                                                                <input type="hidden" name="role" value="cudan">
+                                                                <div class="form-text mb-2">Tên lấy từ hồ sơ nhân khẩu; vai trò cư dân không thể thay đổi tại đây.</div>
+                                                            <% } else { %>
+                                                                <label class="form-label" for="edit-role-<%= account._id %>">Vai trò</label>
+                                                                <select id="edit-role-<%= account._id %>" name="role" class="form-select form-select-sm mb-2">
+                                                                    <option value="topho" <%= account.role === 'topho' ? 'selected' : '' %>>Tổ phó</option>
+                                                                    <option value="ketoan" <%= account.role === 'admin' || account.role === 'ketoan' ? 'selected' : '' %>>Kế toán</option>
+                                                                </select>
+                                                            <% } %>
+                                                            <button type="submit" class="btn btn-sm btn-primary">Lưu</button>
+                                                        </form>
+                                                    </details>
+                                                <% } %>
+                                                <form action="/toquan/tai-khoan/<%= encodeURIComponent(account._id) %>/delete" method="post" onsubmit="return confirm('Bạn có chắc muốn xóa tài khoản này?');">
+                                                    <input type="hidden" name="csrfToken" value="<%= csrfToken %>">
+                                                    <button type="submit" class="btn btn-sm btn-outline-danger">Xóa</button>
+                                                </form>
+                                              </div>
+                                            </td>
+                                        </tr>
+                                    <% }); %>
+                                <% } else { %>
+                                    <tr><td colspan="4" class="text-center text-muted">Chưa có tài khoản.</td></tr>
+                                <% } %>
+                            </tbody>
+                        </table>
+                    </div>
+                    <p id="account-no-results" class="text-muted mb-0" hidden>Không tìm thấy tài khoản phù hợp.</p>
+                    <nav id="account-pagination" class="d-none align-items-center gap-2 mt-3" aria-label="Phân trang tài khoản">
+                        <button type="button" id="account-prev" class="btn btn-sm btn-outline-secondary">Trước</button>
+                        <span id="account-page" aria-live="polite"></span>
+                        <button type="button" id="account-next" class="btn btn-sm btn-outline-secondary">Sau</button>
+                    </nav>
+                </section>
+            </div>
+        </div>
+    </main>
+    <script>
+        const role = document.getElementById('role');
+        const residentFields = document.getElementById('resident-fields');
+        const resident = document.getElementById('nhanKhauId');
+        const apartment = document.getElementById('apartmentId');
+        function updateResidentFields() {
+            const isResident = role.value === 'cudan';
+            residentFields.hidden = !isResident;
+            document.getElementById('name').required = !isResident;
+            document.getElementById('name').disabled = isResident;
+            resident.disabled = !isResident;
+            resident.required = isResident;
+            apartment.disabled = !isResident;
+            apartment.required = isResident;
+        }
+        function updateHousehold() {
+            const option = resident.selectedOptions[0];
+            document.getElementById('household').textContent = resident.value ? (option.dataset.household || 'Chưa có thông tin') : 'Chưa chọn nhân khẩu';
+            document.getElementById('address').textContent = resident.value ? (option.dataset.address || 'Chưa có thông tin') : 'Chưa chọn nhân khẩu';
+        }
+        role.addEventListener('change', updateResidentFields);
+        resident.addEventListener('change', updateHousehold);
+        updateResidentFields();
+        updateHousehold();
+
+        const accountRows = Array.from(document.querySelectorAll('.account-row'));
+        const accountPagination = document.getElementById('account-pagination');
+        const accountPrev = document.getElementById('account-prev');
+        const accountNext = document.getElementById('account-next');
+        const accountPage = document.getElementById('account-page');
+        const accountSearch = document.getElementById('account-search');
+        const noResults = document.getElementById('account-no-results');
+        const pageSize = 10;
+        let currentAccountPage = 1;
+        function showAccountPage() {
+            const query = accountSearch.value.trim().toLocaleLowerCase('vi');
+            const matches = accountRows.filter(row => Array.from(row.cells).slice(0, 3)
+                .some(cell => cell.textContent.toLocaleLowerCase('vi').includes(query)));
+            const accountPageCount = Math.max(1, Math.ceil(matches.length / pageSize));
+            currentAccountPage = Math.min(currentAccountPage, accountPageCount);
+            const visible = new Set(matches.slice((currentAccountPage - 1) * pageSize, currentAccountPage * pageSize));
+            accountRows.forEach(row => { row.hidden = !visible.has(row); });
+            noResults.hidden = !accountRows.length || matches.length > 0;
+            accountPage.textContent = `Trang ${currentAccountPage} / ${accountPageCount} · ${matches.length} tài khoản`;
+            accountPrev.disabled = currentAccountPage === 1;
+            accountNext.disabled = currentAccountPage === accountPageCount;
+        }
+        if (accountRows.length) {
+            accountPagination.classList.replace('d-none', 'd-flex');
+            accountPrev.addEventListener('click', () => { currentAccountPage--; showAccountPage(); });
+            accountNext.addEventListener('click', () => { currentAccountPage++; showAccountPage(); });
+            accountSearch.addEventListener('input', () => { currentAccountPage = 1; showAccountPage(); });
+            showAccountPage();
+        }
+    </script>
+</body>
+</html>
